@@ -1,0 +1,43 @@
+{
+  "provider": "OpenAI",
+  "model": "gpt-5.4-mini",
+  "generated_at": "2026-10-15T22:30:14+00:00",
+  "context_hash": "3cd1ecf815e6f58945a15bccf6286852afefeda0394acb76c69ad442f0bfa85f",
+  "prompt_version": "pallipalli-explanations-v4",
+  "request": {
+    "scope": "campaign",
+    "campaign_id": 10,
+    "question": ""
+  },
+  "explanation": {
+    "answer": "",
+    "cautions": [
+      "All money and gain figures are synthetic evaluation units, not real revenue or profit.",
+      "Campaign 10’s final channel is push, but the log has no direct push pilot; its effect is model-based transfer from SMS pilots.",
+      "The log does not show final per-campaign uncertainty or the full rejected-candidate ranking, so this is an evidence-based interpretation, not proof it was the unique best choice."
+    ],
+    "headline": "Campaign 10: push plan for HIGH tariff_8 → tariff_20",
+    "insights": [
+      {
+        "evidence_ids": [
+          "campaign:10",
+          "pilot:7",
+          "pilot:8",
+          "pilot:9",
+          "pilot:10",
+          "pilot:12",
+          "pilot:13",
+          "pilot:14"
+        ],
+        "meaning": "Campaign 10 targets HIGH tariff_8 → tariff_20 and is the only selected push campaign with repeated matching direct SMS pilots on the same source-tariff transition. Those seven SMS pilots show the uncertainty on that transition narrowing over time, ending at mean 0.026 with posterior SD 0.031 at pilot #14. This supports the planner’s use of recorded transition evidence, while the final push channel itself is still model-transferred rather than directly tested.",
+        "title": "Recorded transition evidence exists, but push is modeled"
+      }
+    ],
+    "next_actions": [
+      "Check whether the HIGH tariff_8 → tariff_20 transition remains positive under a fresh SMS holdout, since the last direct mean was still only 0.026 with SD 0.031.",
+      "Compare this push campaign’s modeled per-contact score with other zero-cost candidates using the recorded planner outputs, not gross lift totals.",
+      "Audit whether the planned 2,417 vs scored 2,871 contact mismatch changes any downstream deduped portfolio accounting for campaign 10."
+    ],
+    "summary": "Campaign 10 is a push campaign on HIGH tariff_8 → tariff_20. It has repeated matching SMS transition evidence, but the final push effect is transferred from SMS rather than directly pilot-validated. The recorded log supports the plan as defensible under the heuristic, not as a proven globally optimal choice."
+  }
+}

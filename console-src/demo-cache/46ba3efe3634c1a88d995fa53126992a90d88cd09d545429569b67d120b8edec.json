@@ -1,0 +1,128 @@
+{
+  "provider": "OpenAI",
+  "model": "gpt-5.4-mini",
+  "generated_at": "2026-10-15T22:29:00+00:00",
+  "context_hash": "46ba3efe3634c1a88d995fa53126992a90d88cd09d545429569b67d120b8edec",
+  "prompt_version": "pallipalli-explanations-v4",
+  "request": {
+    "scope": "portfolio",
+    "campaign_id": null,
+    "question": ""
+  },
+  "explanation": {
+    "answer": "",
+    "cautions": [
+      "Money figures are synthetic evaluation units, not real revenue or profit.",
+      "The log omits full rejected-candidate ranking and final posterior uncertainty, so it supports interpretation, not proof of optimality.",
+      "All 19 pilots used SMS; digital_ads and push final campaigns rely on model-based channel transfer.",
+      "Campaign 10's last direct mean (.026) and SD (.031) are only the last direct checkpoint; do not claim it passed a final threshold."
+    ],
+    "headline": "Recorded ten-campaign plan: evidence coverage, modeled gain, and limits",
+    "insights": [
+      {
+        "evidence_ids": [
+          "policy"
+        ],
+        "meaning": "The planner policy used conservative scoring: historical priors, pilot-updated beliefs, mean-minus-one-SD for main planning, a softer zero-cost branch, and a cap of ten final campaigns. This is a heuristic policy description, not proof that the recorded plan is globally optimal.",
+        "title": "Policy mechanics that shaped the recorded plan"
+      },
+      {
+        "evidence_ids": [
+          "portfolio",
+          "limits",
+          "learning"
+        ],
+        "meaning": "The portfolio used all 15,000 contact events, with 3,725 contacts spent on learning and 11,275 left for the final plan. Because contacts are the binding constraint, extra money alone cannot reach additional people under the same cap. The final scorer spent 96,544 and left 3,456 unused.",
+        "title": "Portfolio result and the binding contact constraint"
+      },
+      {
+        "evidence_ids": [
+          "campaign:1",
+          "pilot:11"
+        ],
+        "meaning": "Campaign 1 targets LOW tariff_13 → tariff_8 in digital_ads. There is matching pilot evidence for tariff_13 in SMS, while the final digital_ads channel is model-transferred rather than directly tested. The planner printed a positive risk-adjusted estimate, which is consistent with selection under the policy.",
+        "title": "C1: LOW tariff_13 → tariff_8, with transferred digital_ads effect"
+      },
+      {
+        "evidence_ids": [
+          "campaign:2",
+          "pilot:2"
+        ],
+        "meaning": "Campaign 2 groups MID tariff_13, tariff_3, tariff_12, tariff_15, tariff_9 → tariff_8 in digital_ads. Only tariff_13 has a matching pilot; the other source tariffs are untested here. This is partial direct coverage plus model transfer for the final channel.",
+        "title": "C2: MID group → tariff_8, partial direct coverage"
+      },
+      {
+        "evidence_ids": [
+          "campaign:3",
+          "pilot:5"
+        ],
+        "meaning": "Campaign 3 sends LOW tariff_8, tariff_14, tariff_4 → tariff_9 in digital_ads. Tariff_8 has matching pilot evidence; tariff_14 and tariff_4 do not. The plan uses one tested source and two untested ones, with the final channel effect transferred to digital_ads.",
+        "title": "C3: LOW group → tariff_9, partial direct coverage"
+      },
+      {
+        "evidence_ids": [
+          "campaign:4",
+          "pilot:1"
+        ],
+        "meaning": "Campaign 4 is MID tariff_4, tariff_11 → tariff_8 in SMS. Tariff_4 has direct pilot evidence; tariff_11 does not. This is partial direct coverage, but unlike the digital_ads campaigns, the final channel is the same SMS channel used in the pilot.",
+        "title": "C4: MID tariff_4, tariff_11 → tariff_8, partial direct coverage"
+      },
+      {
+        "evidence_ids": [
+          "campaign:5"
+        ],
+        "meaning": "Campaign 5 is LOW tariff_10 → tariff_9 in SMS and has no matching direct pilot in the log. The recorded model still assigned a positive risk-adjusted estimate and selected it. That supports a model-based, not pilot-validated, inclusion.",
+        "title": "C5: LOW tariff_10 → tariff_9, no matching pilot"
+      },
+      {
+        "evidence_ids": [
+          "campaign:6",
+          "pilot:6"
+        ],
+        "meaning": "Campaign 6 is MID tariff_8 → tariff_10 in SMS and has a matching pilot for the same source-target transition. The direct SMS evidence supports the transition within the same channel, with the printed planner estimate remaining a conservative model score.",
+        "title": "C6: MID tariff_8 → tariff_10, full direct SMS match"
+      },
+      {
+        "evidence_ids": [
+          "campaign:7"
+        ],
+        "meaning": "Campaign 7 is LOW tariff_11 → tariff_8 in SMS and has no matching direct pilot. The log therefore supports only a model-based estimate for this selection, not observed direct validation.",
+        "title": "C7: LOW tariff_11 → tariff_8, no matching pilot"
+      },
+      {
+        "evidence_ids": [
+          "campaign:8"
+        ],
+        "meaning": "Campaign 8 is MID tariff_10 → tariff_11 in SMS and also lacks a matching direct pilot. Its inclusion is consistent with the policy's positive printed estimate, but the log does not show a direct test for this transition.",
+        "title": "C8: MID tariff_10 → tariff_11, no matching pilot"
+      },
+      {
+        "evidence_ids": [
+          "campaign:9"
+        ],
+        "meaning": "Campaign 9 is MID tariff_14 → tariff_9 in push. No direct pilot exists for this transition, and push was not directly piloted at all; the effect is model-based transfer. The log supports the planned zero-cost channel use, but not a traced final branch.",
+        "title": "C9: MID tariff_14 → tariff_9, push effect transferred"
+      },
+      {
+        "evidence_ids": [
+          "campaign:10",
+          "uncertainty",
+          "portfolio"
+        ],
+        "meaning": "Campaign 10 is HIGH tariff_8 → tariff_20 in push. The source transition has repeated SMS pilot evidence, and those repeated measurements narrowed uncertainty from SD .065 at pilot #7 to .031 at pilot #14. The final push channel itself is transferred, not directly piloted, and the plan's recorded contacts differed from the planner's earlier allocation.",
+        "title": "C10: HIGH tariff_8 → tariff_20, repeated evidence and transferred push"
+      }
+    ],
+    "next_actions": [
+      "Quantify how much of the modeled portfolio gain comes from direct-match campaigns versus model-transferred channels, without treating gross receipts as additive profit.",
+      "Review the four campaigns without matching direct pilots (5, 7, 8 and 9), and test whether their estimates are stable under alternative conservative thresholds.",
+      "Separate SMS-trained evidence from final-channel transfer in future reporting, especially for digital_ads and push, so channel and transition effects are not conflated.",
+      "Consider reallocating existing contacts to improve value. Expanding total contact events requires a higher cap; unused money alone cannot increase the current allowance."
+    ],
+    "summary": "The record explains a defensible ten-campaign portfolio: 19 SMS pilots consumed 24.8% of contact capacity, then the planner used conservative scores to fill the 10-campaign cap. The portfolio scored 5,301,006 modeled synthetic net gain and 3.519% growth vs baseline, but the log does not prove global optimality or reveal the full rejected ranking."
+  },
+  "source_review": {
+    "reviewed_at": "2026-10-15T22:30:48+00:00",
+    "note": "Corrected the no-direct-pilot count to four (C5, C7, C8, C9) and clarified that reallocating existing contacts may improve value. Other generated text is unchanged."
+  }
+}

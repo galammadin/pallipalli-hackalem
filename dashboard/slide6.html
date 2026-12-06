@@ -1,0 +1,1077 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="PalliPalli prototype analyst console: replay and inspect an existing synthetic evaluation. No live agent execution.">
+<title>PalliPalli Console · Recorded decision replay</title>
+<style>
+:root{color-scheme:dark;--bg:#0d1217;--panel:#151d25;--panel2:#1b2630;--line:#2b3944;--muted:#99aab8;--text:#eff4f7;--yellow:#f3cd46;--green:#83d0ac;--red:#ea978e;--blue:#8cb8d9;--ink:#172017;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text)}button,input,select{font:inherit}button,a,input,select{touch-action:manipulation}button,select{color:var(--text)}button,a{cursor:pointer}button{border:1px solid var(--line);border-radius:7px;padding:8px 13px;background:var(--panel2)}button:hover{border-color:var(--muted)}button:disabled{opacity:.45;cursor:default}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:3px}a{color:var(--yellow)}.primary{background:var(--yellow);color:var(--ink);border-color:var(--yellow);font-weight:650}.ghost{background:transparent}.small{font-size:12px}.muted{color:var(--muted)}.mono{font-variant-numeric:tabular-nums}.app{max-width:1540px;margin:auto;padding:0 28px 20px}.topbar{display:flex;gap:18px;align-items:center;justify-content:space-between;min-height:84px;border-bottom:1px solid var(--line);flex-wrap:wrap}.brand{font-size:21px;font-weight:680;letter-spacing:-.7px;white-space:nowrap}.brand:before{content:"";width:18px;height:18px;display:inline-block;border-radius:4px;background:var(--yellow);margin-right:10px}.brand span{font-weight:400;color:var(--muted);margin-left:9px}.recorded{font-size:11px;border:1px solid var(--line);border-radius:20px;padding:6px 9px;color:var(--muted);letter-spacing:.035em}.head-left,.head-right,.tabs,.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.tabs{gap:4px}.tab{background:transparent;border-color:transparent;border-radius:0;padding:27px 19px;color:var(--muted)}.tab[aria-selected=true]{color:var(--text);border-bottom:3px solid var(--yellow)}.view-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;padding:22px 0 17px}.eyebrow{font-size:11px;color:var(--yellow);text-transform:uppercase;letter-spacing:.13em;margin:0 0 6px}h1{font-size:29px;font-weight:620;letter-spacing:-.9px;line-height:1.15;margin:0 0 7px}h2{font-size:15px;font-weight:600;margin:0}h3{font-size:13px;margin:0 0 9px}.view-heading p{margin:0;color:var(--muted);font-size:13px}.resources{display:grid;grid-template-columns:repeat(3,minmax(140px,1fr));gap:10px;width:min(540px,48%)}.resource{padding:11px 13px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}.resource-label{font-size:11px;color:var(--muted)}.resource-value{font-size:20px;font-weight:600;margin:4px 0 7px;letter-spacing:-.5px;white-space:nowrap}.resource-value span{font-size:12px;font-weight:400;color:var(--muted)}.meter{height:4px;background:#2b3944;border-radius:4px;overflow:hidden}.meter-fill{height:100%;width:0;background:var(--yellow);transition:width .1s ease}.meter-fill.blue{background:var(--blue)}.replay-layout{display:grid;grid-template-columns:minmax(0,1.68fr) minmax(315px,1fr);gap:18px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:17px;min-width:0}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}.matrix-panel{padding:15px 17px 12px}.matrix-head{margin-bottom:5px}.matrix-head small{color:var(--muted);font-size:11px}.matrix{width:100%;display:block;height:425px}.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:11px;color:var(--muted);margin-top:8px}.legend i{width:9px;height:9px;border-radius:2px;display:inline-block;margin-right:5px;background:#2a3742}.legend .pos{background:var(--green)}.legend .neg{background:var(--red)}.legend .final{background:var(--yellow)}.map-note{font-size:10px;color:var(--muted);margin:7px 0 0}.right-stack{display:flex;flex-direction:column;gap:12px}.event-panel{min-height:232px;position:relative;overflow:hidden}.event-kicker{font-size:11px;color:var(--yellow);letter-spacing:.09em;text-transform:uppercase}.event-title{font-size:24px;line-height:1.2;letter-spacing:-.7px;font-weight:600;margin:10px 0 9px}.event-body{font-size:13px;color:var(--muted);line-height:1.55;margin:0 0 13px;min-height:38px}.event-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.event-stats div{border-top:1px solid var(--line);padding-top:9px}.event-stats small{display:block;font-size:10px;color:var(--muted);margin-bottom:5px}.event-stats strong{font-size:17px;font-weight:550}.effect-line{margin-top:12px;font-size:12px;color:var(--muted)}.effect-line strong{color:var(--text)}.chart-panel{padding-bottom:12px}.uncertainty-chart{width:100%;height:104px;display:block}.chart-note{font-size:10px;color:var(--muted);margin-top:2px}.trust{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:9px}.trust div{background:var(--panel2);border-radius:5px;padding:7px 8px}.trust small{color:var(--muted);font-size:10px;display:block}.trust strong{font-size:13px;font-weight:500}.final-result{font-size:44px;letter-spacing:-1.8px;color:var(--yellow);line-height:1.05;margin:13px 0 8px;font-weight:650}.quarter-result{color:var(--yellow);font-size:50px;line-height:1.05;margin:10px 0;font-weight:650;letter-spacing:-2px}.playback{margin:16px 0 0;border:1px solid var(--line);border-radius:9px;background:var(--panel);padding:13px 16px}.controls{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.play-button{min-width:95px}.timeline{flex:1;min-width:130px;accent-color:var(--yellow);margin:0 8px}.time{font-size:12px;min-width:80px;font-variant-numeric:tabular-nums;color:var(--muted)}.speed{background:var(--panel2);border:1px solid var(--line);border-radius:5px;padding:6px;font-size:12px}.beats{display:flex;justify-content:space-between;color:var(--muted);font-size:10px;margin:9px 0 0 148px}.beat{border:0;padding:0;font-size:10px;background:none;color:var(--muted)}.beat:hover{color:var(--yellow)}.footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:13px 0 0;color:var(--muted);font-size:10px}.plan-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 17px}.plan-kpi{border:1px solid var(--line);background:var(--panel);padding:14px 16px;border-radius:8px}.plan-kpi strong{display:block;font-size:26px;letter-spacing:-.5px;font-weight:600;margin:4px 0}.plan-kpi small{font-size:11px;color:var(--muted)}.plan-layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(320px,1fr);gap:18px;align-items:start}.table-wrap{overflow-x:auto}.campaign-table{border-collapse:collapse;width:100%;text-align:left;font-size:12px}.campaign-table th{font-size:10px;color:var(--muted);font-weight:500;padding:8px 9px 11px;border-bottom:1px solid var(--line)}.campaign-table td{padding:11px 9px;border-bottom:1px solid var(--line);vertical-align:top}.campaign-table tr:last-child td{border:0}.campaign-table tr.selected{background:#263328}.row-button{padding:0;background:none;border:0;text-align:left;color:var(--text);font-size:12px;text-decoration:underline;text-decoration-color:#5c6d60;text-underline-offset:3px}.row-button:hover{border:0;color:var(--yellow)}.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.source-tariffs{display:block;max-width:170px;line-height:1.45;color:var(--muted);font-size:10px;margin-top:3px}.channel{font-size:10px;padding:3px 6px;border:1px solid var(--line);border-radius:4px;display:inline-block;white-space:nowrap}.evidence-tag{font-size:10px;white-space:nowrap;color:var(--blue)}.evidence-tag.indirect{color:var(--muted)}.table-note{font-size:10px;line-height:1.5;color:var(--muted);margin:12px 0 0}.detail-title{font-size:22px;line-height:1.25;letter-spacing:-.6px;margin:6px 0 14px}.detail-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;margin:0 0 12px}.detail-metric{padding:10px;background:var(--panel2);border-radius:5px}.detail-metric small{font-size:10px;color:var(--muted);display:block}.detail-metric strong{font-size:17px;display:block;margin-top:5px}.detail-section{padding:12px 0;border-top:1px solid var(--line)}.detail-section p{font-size:12px;line-height:1.55;color:var(--muted);margin:4px 0}.detail-section strong{font-weight:550;color:var(--text)}.pilot-links{display:flex;gap:6px;flex-wrap:wrap;margin:9px 0}.pilot-link{font-size:11px;padding:5px 8px}.receipt{font-size:10px;line-height:1.5;color:var(--muted);font-family:ui-monospace,SFMono-Regular,monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#111920;padding:10px;border-radius:4px}.dialog{width:min(850px,92vw);max-height:86vh;overflow:auto;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text);padding:23px}.dialog::backdrop{background:#000a}.dialog-head{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:18px}.dialog p,.dialog li{font-size:13px;line-height:1.6;color:var(--muted)}.dialog pre{white-space:pre-wrap;font-size:10px;background:#10171d;padding:14px;line-height:1.6;overflow-wrap:anywhere}.source-links{display:flex;gap:15px;flex-wrap:wrap;font-size:12px;margin:12px 0}.stage-flash{animation:pulseFrame .18s ease-out}@keyframes pulseFrame{0%{box-shadow:0 0 0 1px var(--yellow)}100%{box-shadow:none}}.hidden,[hidden]{display:none!important}.slide-mode .app{max-width:1500px;padding:0 20px 8px}.slide-mode .topbar{min-height:56px}.slide-mode .brand{font-size:17px}.slide-mode .tab{padding:16px 14px}.slide-mode .recorded{font-size:9px;padding:4px 7px}.slide-mode .head-right .source-button{display:none}.slide-mode .view-heading{padding:12px 0 10px}.slide-mode h1{font-size:23px}.slide-mode .view-heading p{font-size:11px}.slide-mode .resource{padding:8px 11px}.slide-mode .resource-value{font-size:18px;margin:2px 0 5px}.slide-mode .resource-label{font-size:10px}.slide-mode .matrix{height:335px}.slide-mode .matrix-panel{padding:10px 14px}.slide-mode .replay-layout{gap:13px;grid-template-columns:minmax(0,1.75fr) minmax(280px,1fr)}.slide-mode .panel-head{margin-bottom:4px}.slide-mode .right-stack{gap:9px}.slide-mode .event-panel{min-height:187px;padding:13px 15px}.slide-mode .event-title{font-size:21px;margin:7px 0}.slide-mode .event-body{font-size:11px;min-height:32px;margin:0 0 8px}.slide-mode .event-stats strong{font-size:15px}.slide-mode .event-stats small{font-size:9px}.slide-mode .effect-line{font-size:10px;margin-top:9px}.slide-mode .chart-panel{padding:11px 14px}.slide-mode .uncertainty-chart{height:65px}.slide-mode .trust{margin-top:5px}.slide-mode .trust div{padding:5px 6px}.slide-mode .trust small{font-size:9px}.slide-mode .chart-note{font-size:9px}.slide-mode .legend{margin-top:2px;font-size:9px}.slide-mode .map-note{font-size:9px;margin-top:3px}.slide-mode .playback{padding:8px 12px;margin-top:9px}.slide-mode .controls button{padding:6px 10px;font-size:11px}.slide-mode .beats{margin-top:5px}.slide-mode .footer{margin-top:7px;font-size:9px}.slide-mode .quarter-result{font-size:41px;margin:7px 0}.slide-mode .final-result{font-size:38px;margin:8px 0}.slide-mode .event-kicker{font-size:9px}
+@media(min-width:1600px){.matrix{height:490px}.event-panel{min-height:270px}.uncertainty-chart{height:130px}.slide-mode .matrix{height:460px}.slide-mode .event-panel{min-height:240px}.slide-mode .uncertainty-chart{height:110px}}
+@media(max-width:1000px){.app{padding:0 18px 18px}.head-right{gap:7px}.brand{font-size:19px}.brand span{display:none}.view-heading{flex-direction:column}.resources{width:100%;max-width:none}.replay-layout{grid-template-columns:minmax(0,1.6fr) minmax(270px,1fr);gap:12px}.panel{padding:12px}.matrix{height:405px}.event-title{font-size:22px}.plan-layout{grid-template-columns:1fr}.plan-detail{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}.plan-detail>.detail-title,.plan-detail>.eyebrow{grid-column:1/-1}.slide-mode .view-heading{flex-direction:row}.slide-mode .resources{width:48%}.slide-mode .matrix{height:325px}.slide-mode .replay-layout{grid-template-columns:minmax(0,1.45fr) minmax(260px,1fr)}}
+@media(max-width:720px){.topbar{padding:13px 0;gap:6px;min-height:0}.tabs{order:3;width:100%;border-top:1px solid var(--line);margin-top:8px}.tab{padding:12px 20px}.head-right button{font-size:10px;padding:7px}.recorded{font-size:9px}.view-heading{padding:17px 0 12px}h1{font-size:25px}.replay-layout,.slide-mode .replay-layout{grid-template-columns:1fr}.matrix,.slide-mode .matrix{height:365px}.event-panel{min-height:0}.right-stack{display:grid;grid-template-columns:1fr 1fr;gap:10px}.event-title{font-size:19px}.event-stats{grid-template-columns:1fr}.event-stats div{display:flex;gap:9px;align-items:center;padding-top:5px}.event-stats small{margin:0}.event-stats strong{font-size:14px}.trust{grid-template-columns:repeat(2,1fr)}.controls{gap:6px}.timeline{flex-basis:45%;margin:0 3px}.beats{margin-left:0}.footer .shortcut-note{display:none}.plan-kpis{grid-template-columns:repeat(2,1fr)}.plan-detail{display:block}.slide-mode .view-heading{flex-direction:column}.slide-mode .resources{width:100%}.source-button{display:none}}
+@media(max-width:440px){.app{padding-left:12px;padding-right:12px}.recorded{display:none}.resources{gap:5px;grid-template-columns:repeat(3,minmax(0,1fr))}.resource{padding:9px}.resource-value{font-size:17px}.resource-value span{display:block;font-size:10px}.right-stack{grid-template-columns:1fr}.resource-label{font-size:10px}.event-stats{grid-template-columns:repeat(3,1fr)}.event-stats div{display:block}.matrix{height:340px}.time{min-width:65px;font-size:10px}.beats{gap:9px;flex-wrap:wrap}.footer{font-size:9px}.table-wrap{margin-right:-5px}.campaign-table{min-width:560px}.plan-kpi strong{font-size:22px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}.meter-fill{transition:none}}
+.ai-panel{margin:18px 0 0;padding:21px;background:linear-gradient(115deg,#1e2a27,var(--panel) 53%);border-color:#465241}.ai-header{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;margin-bottom:18px}.ai-header h2{font-size:22px;letter-spacing:-.5px;margin:0 0 6px}.ai-header p{margin:0;color:var(--muted);font-size:12px;line-height:1.5}.ai-connection{display:flex;align-items:center;gap:8px;white-space:nowrap;font-size:11px;color:var(--muted)}.ai-dot{height:7px;width:7px;border-radius:50%;background:var(--muted)}.ai-dot.ready{background:var(--green)}.ai-layout{display:grid;grid-template-columns:minmax(240px,.8fr) minmax(0,1.7fr);gap:27px}.ai-questions{border-right:1px solid var(--line);padding-right:25px}.ai-actions{display:flex;flex-wrap:wrap;gap:7px}.ai-actions button{font-size:12px;padding:9px 11px}.ai-suggestions{display:flex;gap:6px;flex-wrap:wrap;margin:13px 0}.ai-suggestions button{font-size:10px;text-align:left;padding:6px 8px;color:var(--muted);background:transparent}.ai-questions label{font-size:11px;color:var(--muted);display:block;margin:12px 0 7px}.ai-questions textarea{font:inherit;font-size:12px;line-height:1.5;width:100%;resize:vertical;min-height:78px;background:#10181e;border:1px solid var(--line);border-radius:6px;color:var(--text);padding:10px}.ai-questions textarea:focus-visible{outline:2px solid var(--blue)}.ai-form-footer{display:flex;align-items:center;justify-content:space-between;gap:9px;margin-top:8px}.ai-form-footer small{font-size:10px;color:var(--muted)}.ai-fine{font-size:10px!important;line-height:1.6!important;color:var(--muted);margin:13px 0 0}.ai-result{min-width:0}.ai-placeholder{padding:22px 0 15px}.ai-placeholder h3{font-size:18px;margin:0 0 10px;font-weight:550}.ai-placeholder p{font-size:13px;line-height:1.65;color:var(--muted);max-width:620px;margin:0 0 15px}.ai-empty-points{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:24px}.ai-empty-points div{border-top:1px solid #475247;padding-top:11px;font-size:11px;color:var(--muted);line-height:1.5}.ai-empty-points strong{display:block;color:var(--text);font-weight:550;font-size:12px;margin-bottom:5px}.ai-status{font-size:12px;line-height:1.55;color:var(--muted);margin:0 0 12px}.ai-status.error{color:var(--red)}.ai-report-title{font-size:21px!important;line-height:1.25;letter-spacing:-.4px;font-weight:570!important}.ai-report-summary{font-size:13px;line-height:1.7;color:var(--text);margin:10px 0 17px}.ai-report-meta{font-size:10px;color:var(--muted);margin:0 0 10px;line-height:1.5}.ai-insight{padding:13px 0;border-top:1px solid var(--line)}.ai-insight h4{font-size:13px;font-weight:600;margin:0 0 5px}.ai-insight p,.ai-answer{font-size:12px;line-height:1.65;color:var(--muted);white-space:pre-line;margin:0 0 7px}.ai-answer{color:var(--text);padding:12px 14px;border-left:2px solid var(--yellow);background:#202b29;border-radius:0 5px 5px 0}.ai-sources{display:flex;gap:5px;flex-wrap:wrap}.ai-sources button{font-size:10px;padding:4px 7px;background:transparent;color:var(--blue)}.ai-report-bottom{display:grid;grid-template-columns:1fr 1fr;gap:22px;border-top:1px solid var(--line);padding-top:14px;margin-top:8px}.ai-report-bottom h4{font-size:12px;margin:0 0 8px}.ai-report-bottom ul{padding-left:16px;margin:0}.ai-report-bottom li{font-size:11px;line-height:1.65;color:var(--muted);margin-bottom:6px}.ai-pending{display:flex;gap:10px;align-items:center;padding:25px 0;font-size:13px;color:var(--muted)}.ai-spinner{height:18px;width:18px;border:2px solid var(--line);border-top-color:var(--yellow);border-radius:50%;animation:aiSpin 1s linear infinite}@keyframes aiSpin{to{transform:rotate(360deg)}}.ai-detail-button{margin-top:11px;font-size:11px}.slide-mode .ai-panel{padding:17px}.ai-result:focus{outline:none}
+#ai-output{max-height:560px;overflow:auto;padding-right:8px;scrollbar-color:#53634e transparent;scrollbar-width:thin}#ai-output:focus-visible{outline:2px solid var(--blue);outline-offset:5px}
+@media(max-width:900px){.ai-layout{grid-template-columns:1fr;gap:20px}.ai-questions{border-right:0;border-bottom:1px solid var(--line);padding:0 0 19px}.ai-header{flex-wrap:wrap;gap:11px}.ai-questions textarea{min-height:62px}.ai-empty-points{margin-top:15px}}
+@media(max-width:520px){.ai-panel{padding:16px}.ai-report-bottom,.ai-empty-points{grid-template-columns:1fr;gap:12px}.ai-header h2{font-size:20px}.ai-connection{white-space:normal}.ai-report-title{font-size:19px!important}#ai-output{max-height:650px}}
+
+/* Use the full map height for the uncertainty plot on side-by-side layouts. */
+@media(min-width:721px){.right-stack>.chart-panel{flex:1;display:flex;flex-direction:column}.right-stack .uncertainty-chart{flex:1 0 auto}}
+
+/* Campaign workspace: one primary list and three compact evidence cards. */
+.plan-kpis{grid-template-columns:1.18fr .9fr 1.13fr .94fr;gap:10px;margin-bottom:14px}.plan-kpi{padding:12px 15px}.plan-kpi:first-child{border-color:#635b35;background:linear-gradient(125deg,#25291e,var(--panel))}.plan-kpi:first-child strong{color:var(--yellow)}
+.plan-layout{grid-template-columns:minmax(0,1.52fr) minmax(355px,1fr);gap:14px;align-items:stretch}.campaign-list{padding:15px}.campaign-list .panel-head{margin-bottom:7px}.campaign-table th{padding:6px 8px 9px}.campaign-table td{padding:7px 8px}.source-tariffs{margin-top:2px;line-height:1.35}.table-note{margin-top:10px}.estimate-notes summary,.source-disclosure summary{cursor:pointer;color:var(--muted);font-size:10px;line-height:1.5}.estimate-notes summary:hover,.source-disclosure summary:hover{color:var(--text)}.estimate-notes p{margin:7px 0 0}
+.plan-detail{display:flex;flex-direction:column;gap:10px;min-width:0}.plan-detail>.panel{padding:14px 15px}.plan-detail h3{font-size:12px;margin:0}.plan-detail .panel-head{margin-bottom:8px}.detail-title{font-size:21px;margin:4px 0 11px}.detail-grid{gap:8px;margin:0}.detail-metric{padding:8px 10px}.detail-metric small{font-size:9px}.detail-metric strong{font-size:18px;margin-top:4px}.detail-evidence p,.detail-execution p{font-size:11px;line-height:1.55;color:var(--muted);margin:0 0 7px}.detail-evidence strong{color:var(--text);font-weight:550}.detail-evidence .pilot-links{margin:8px 0}.detail-evidence .pilot-links:empty{display:none}.pilot-link{padding:4px 7px;font-size:10px}.checkpoint-note{padding-top:8px;border-top:1px solid var(--line);margin-top:8px!important;margin-bottom:0!important}.detail-execution{display:flex;flex-direction:column;flex:1}.source-disclosure{border-top:1px solid var(--line);padding-top:8px;margin-top:2px}.source-disclosure[open] summary{margin-bottom:8px}.source-disclosure .receipt{margin-top:8px}.ai-detail-button{margin-top:auto;padding-top:8px;align-self:flex-start;font-size:10px}.source-disclosure+.ai-detail-button{margin-top:10px}.ai-panel{margin-top:14px;padding:18px}.ai-header{margin-bottom:14px}
+@media(max-width:1000px){.plan-layout{grid-template-columns:1fr}.plan-detail{display:grid;grid-template-columns:1fr 1fr;gap:10px}.detail-overview{grid-column:1}.detail-evidence{grid-column:2;grid-row:1/3}.detail-execution{grid-column:1}.plan-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.plan-detail{display:flex;flex-direction:column}.plan-layout{gap:10px}.campaign-list{padding:12px}.ai-panel{margin-top:10px;padding:15px}.campaign-table{min-width:560px}.detail-title{font-size:20px}}
+/* Campaign evidence map. Uses the console palette and adds no motion loop. */
+.workspace-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  margin:0 0 12px;min-width:0;
+}
+.workspace-bar h2{font-size:15px;font-weight:600;margin:0;letter-spacing:-.15px}
+.workspace-modes{
+  display:inline-flex;align-items:center;gap:3px;padding:3px;
+  border:1px solid var(--line);border-radius:8px;background:#111920;
+}
+.workspace-modes button{
+  padding:7px 12px;border:1px solid transparent;border-radius:5px;
+  background:transparent;color:var(--muted);font-size:11px;line-height:1.2;
+  white-space:nowrap;
+}
+.workspace-modes button:hover{color:var(--text);border-color:#46535b}
+.workspace-modes button[aria-pressed="true"]{
+  color:var(--text);background:#28322b;border-color:#526048;
+}
+.workspace-modes button:focus-visible{
+  outline:2px solid var(--blue);outline-offset:3px;
+}
+.plan-layout.map-active{
+  grid-template-columns:minmax(0,1.75fr) minmax(330px,.9fr);
+  align-items:start;
+}
+.map-panel{min-width:0;padding:16px;overflow:hidden}
+.map-toolbar{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding:0 1px 12px;min-width:0;
+}
+.map-title{min-width:0}
+.map-title h2{font-size:15px;font-weight:600;margin:0 0 5px;letter-spacing:-.2px}
+.map-title p{margin:0;color:var(--muted);font-size:11px;line-height:1.5}
+.map-toolbar select{
+  flex:0 0 auto;max-width:100%;min-width:133px;
+  padding:7px 28px 7px 9px;border:1px solid var(--line);border-radius:6px;
+  background:var(--panel2,#1b2630);color:var(--text);font-size:11px;
+}
+.map-toolbar select:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.map-filter-label{display:flex;flex:0 1 150px;min-width:0;max-width:100%}
+.map-filter-label select{width:100%;min-width:0;max-width:100%}
+.sr-only{
+  position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;
+  overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;
+}
+.map-options{
+  display:flex;align-items:center;flex-wrap:wrap;gap:7px;
+  padding:0 1px 11px;min-width:0;
+}
+.map-options button{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  font-size:10px;line-height:1.2;padding:7px 9px;min-height:30px;
+  color:var(--muted);background:transparent;
+}
+.map-options button:hover{color:var(--text);border-color:#6c7a67}
+.map-options button[aria-pressed="true"]{
+  color:#f8e49b;border-color:#817546;background:#2b3025;
+}
+.map-options button span{
+  display:inline-flex;align-items:center;justify-content:center;min-width:16px;
+  min-height:16px;padding:1px 4px;background:#2d3941;border-radius:4px;
+  color:var(--text);font-size:9px;font-variant-numeric:tabular-nums;
+}
+.map-options #map-filter-count{
+  margin-left:auto;max-width:100%;font-size:10px;line-height:1.5;
+  overflow-wrap:anywhere;
+}
+.plan-layout.map-empty{grid-template-columns:1fr}
+.map-stage{
+  position:relative;min-width:0;width:100%;overflow:hidden;
+  border:1px solid #29363f;border-radius:8px;
+  background-color:#10181e;
+  background-image:radial-gradient(circle,rgba(153,170,184,.13) .7px,transparent .9px);
+  background-size:22px 22px;background-position:10px 10px;
+  isolation:isolate;
+}
+.map-stage svg#campaign-network{display:block;width:100%;height:auto;overflow:visible}
+.map-stage:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.map-stage .network-regions{pointer-events:none}
+.map-stage .network-regions ellipse{
+  fill:#22313a;fill-opacity:.2;stroke:#4a606d;stroke-opacity:.24;
+  stroke-width:1;stroke-dasharray:4 6;vector-effect:non-scaling-stroke;
+}
+.map-stage .network-regions text{
+  fill:#81939f;fill-opacity:.72;font-family:inherit;font-size:10px;
+  font-weight:500;letter-spacing:1.4px;stroke:none;
+}
+.map-stage .network-calibration{
+  fill:none;stroke:#6b8391;stroke-opacity:.16;stroke-width:.8;
+  vector-effect:non-scaling-stroke;pointer-events:none;
+  transition:stroke-opacity .18s ease;
+}
+.map-stage .network-calibration.is-muted{stroke-opacity:.035}
+.map-stage .network-edge{
+  fill:none;stroke:#566572;stroke-width:1.15;stroke-opacity:.43;
+  vector-effect:non-scaling-stroke;pointer-events:none;
+  transition:stroke-opacity .18s ease,stroke .18s ease;
+}
+.map-stage .network-edge.is-shared{
+  stroke:#6f8a9b;stroke-width:1;stroke-dasharray:3 6;stroke-opacity:.47;
+}
+.map-stage .network-edge.is-partial{stroke-dasharray:none}
+.map-stage .network-edge.is-active{
+  stroke:var(--yellow);stroke-width:1.8;stroke-opacity:.85;
+}
+.map-stage .network-edge.is-shared.is-active{
+  stroke:var(--blue);stroke-width:1.45;stroke-opacity:.8;
+}
+.map-stage .network-edge.is-muted{stroke-opacity:.09}
+.map-stage .network-campaign{cursor:pointer;outline:none}
+.map-stage .campaign-hit,.map-stage .pilot-hit{
+  fill:transparent;stroke:none;fill-opacity:1;stroke-opacity:0;
+}
+.map-stage .campaign-halo{
+  fill:var(--yellow);fill-opacity:.035;stroke:var(--yellow);
+  stroke-opacity:.1;stroke-width:1;vector-effect:non-scaling-stroke;
+  pointer-events:none;transition:fill-opacity .18s ease,stroke-opacity .18s ease;
+}
+.map-stage .campaign-core{
+  fill:var(--yellow);fill-opacity:.16;stroke:#c4ad59;stroke-opacity:.85;
+  stroke-width:1.5;vector-effect:non-scaling-stroke;
+  transition:fill-opacity .18s ease,stroke .18s ease,stroke-opacity .18s ease;
+}
+.map-stage .network-campaign.has-no-pilot .campaign-core{stroke-dasharray:4 3}
+.map-stage .network-campaign:hover .campaign-core{
+  fill-opacity:.28;stroke:var(--yellow);stroke-opacity:1;
+}
+.map-stage .network-campaign:hover .campaign-halo{fill-opacity:.06;stroke-opacity:.24}
+.map-stage .network-campaign.is-selected .campaign-core{
+  fill-opacity:1;stroke:var(--yellow);stroke-opacity:1;stroke-width:2.3;
+}
+.map-stage .network-campaign.is-selected .campaign-halo{
+  fill-opacity:.07;stroke-opacity:.34;stroke-width:1.2;
+}
+.map-stage .network-campaign:focus-visible .campaign-halo{
+  fill-opacity:.04;stroke:var(--blue);stroke-opacity:1;stroke-width:2.5;
+  stroke-dasharray:4 3;
+}
+.map-stage .node-label{
+  fill:var(--text);font-family:inherit;font-size:13px;font-weight:600;
+  letter-spacing:-.15px;pointer-events:none;stroke:none;fill-opacity:1;
+}
+.map-stage .node-sub{
+  fill:var(--muted);font-family:inherit;font-size:10px;font-weight:400;
+  letter-spacing:0;pointer-events:none;stroke:none;fill-opacity:1;
+}
+.map-stage .network-campaign.is-selected .node-label{fill:#fff2b4}
+.map-stage .network-campaign.is-muted{opacity:.52}
+.map-stage .network-campaign.is-muted:hover,
+.map-stage .network-campaign.is-muted:focus-visible{opacity:.7}
+.map-stage .network-campaign.is-filtered{
+  opacity:.08;pointer-events:none;
+}
+.map-stage .network-campaign.is-filtered:hover,
+.map-stage .network-campaign.is-filtered:focus-visible{opacity:.08}
+.map-stage .campaign-id{
+  fill:var(--yellow);fill-opacity:1;stroke:none;font-family:inherit;
+  font-size:11px;font-weight:650;letter-spacing:0;pointer-events:none;
+}
+.map-stage .network-campaign.is-selected .campaign-id{fill:var(--ink,#151a15)}
+.map-context .map-selection-summary{padding:0;border:0;background:none;margin-top:9px}
+.map-context .map-campaign-list{margin-top:12px}
+.map-empty .map-stage,.map-empty .map-legend{display:none}
+.map-empty #map-empty-message{padding:22px 12px;border:1px dashed var(--line);border-radius:7px;font-size:12px}
+.map-stage .network-pilot{
+  fill:var(--green);fill-opacity:.73;stroke:#b3ddc9;stroke-opacity:.5;
+  stroke-width:.8;vector-effect:non-scaling-stroke;cursor:pointer;outline:none;
+  transition:opacity .18s ease,fill-opacity .18s ease,stroke-opacity .18s ease;
+}
+.map-stage .network-pilot.is-negative{
+  fill:var(--red);stroke:#edb6af;
+}
+.map-stage .network-pilot.is-linked{
+  fill-opacity:1;stroke-opacity:.95;stroke-width:1.5;
+}
+.map-stage .network-pilot.is-muted{opacity:.2}
+.map-stage .network-pilot[aria-hidden="true"]{pointer-events:none}
+.map-stage .network-pilot text{
+  fill:var(--muted);fill-opacity:1;stroke:none;font-family:inherit;
+  font-size:10px;font-weight:500;letter-spacing:0;pointer-events:none;
+}
+.map-stage .network-pilot.is-linked text{fill:var(--text)}
+.map-stage .network-pilot:focus-visible .pilot-core{
+  stroke:var(--blue);stroke-width:2.5;stroke-opacity:1;
+}
+.map-stage .network-pilot:hover .pilot-core{stroke-opacity:1;fill-opacity:1}
+.map-stage .network-pilot .node-label{
+  fill:var(--muted);font-size:10px;font-weight:500;
+}
+.map-stage .network-pilot.is-linked .node-label{fill:var(--text)}
+.map-stage .network-model{pointer-events:none}
+.map-stage circle.network-model,
+.map-stage rect.network-model,
+.map-stage .network-model circle,
+.map-stage .network-model rect{
+  fill:#24343f;stroke:#68879b;stroke-width:1.2;stroke-opacity:.85;
+  vector-effect:non-scaling-stroke;
+}
+.map-stage .network-model .node-label{fill:#c3d9e7;font-size:12px}
+.map-stage .network-model .node-sub{fill:#8fa7b7;font-size:10px}
+.map-stage .network-model .model-inner{fill:#182831;stroke:#4b6879;stroke-opacity:.7}
+.map-stage .network-model text{
+  fill:#c3d9e7;stroke:none;font-family:inherit;font-size:12px;font-weight:550;
+  letter-spacing:0;
+}
+.map-stage .network-model .model-caption{fill:#8fa7b7;font-size:10px;font-weight:400}
+.map-legend{
+  display:flex;align-items:center;flex-wrap:wrap;gap:8px 15px;
+  padding:11px 1px 0;color:var(--muted);font-size:10px;line-height:1.5;
+}
+.map-legend>span{display:inline-flex;align-items:center;gap:6px}
+.map-legend i{
+  display:inline-block;flex:0 0 auto;width:7px;height:7px;border-radius:50%;
+  background:#8b9ba6;font-style:normal;
+}
+.map-legend i.campaign{width:9px;height:9px;background:var(--yellow)}
+.map-legend i.pilot{background:var(--green)}
+.map-legend i.negative{background:var(--red)}
+.map-legend i.shared{width:9px;height:9px;background:#68879b;border-radius:2px}
+.map-legend i.edge{
+  width:19px;height:0;border-radius:0;background:none;border-top:1px solid #8fa2ae;
+}
+.map-legend i.edge.is-partial{border-top-style:dashed}
+.map-legend i.edge.is-shared{border-top:1px dashed var(--blue)}
+.map-footnote{
+  margin:9px 1px 0;font-size:10px;line-height:1.6;color:var(--muted);
+  overflow-wrap:anywhere;
+}
+.map-selection-summary{
+  margin:10px 0 0;padding:10px 11px;border:1px solid #3e4b3b;border-radius:6px;
+  background:#1b2722;color:var(--muted);font-size:11px;line-height:1.55;
+  overflow-wrap:anywhere;
+}
+.map-selection-summary:empty{display:none}
+.map-selection-summary strong{font-weight:550;color:var(--text)}
+.map-selection-summary p{margin:0}
+.map-selection-summary>strong{display:block;margin:0 0 4px}
+.map-selection-summary>span{display:block}
+.map-selection-summary>small{
+  display:block;margin:5px 0 0;color:#a5bac8;font-size:10px;line-height:1.5;
+}
+.map-pilot-detail{
+  display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin:10px 0 0;
+  padding:11px;border:1px solid #3c5361;border-radius:6px;background:#18232b;
+}
+.map-pilot-detail p{
+  flex:0 0 100%;margin:0 0 2px;color:var(--muted);font-size:11px;
+  line-height:1.6;overflow-wrap:anywhere;
+}
+.map-pilot-detail button{padding:6px 9px;font-size:10px;min-height:30px}
+.map-pilot-detail button:first-of-type{color:#b8d5e7;border-color:#486071}
+.map-campaign-list{
+  display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin:10px 0 0;
+}
+.map-campaign-list button{
+  min-width:34px;min-height:30px;padding:5px 8px;border-radius:5px;
+  border:1px solid var(--line);background:#151f26;color:var(--muted);
+  font-size:10px;line-height:1.2;font-variant-numeric:tabular-nums;
+}
+.map-campaign-list button:hover{color:var(--text);border-color:#758066}
+.map-campaign-list button[aria-pressed="true"]{
+  color:#f8e49b;background:#303529;border-color:#91804c;
+}
+.map-campaign-list button:focus-visible{
+  outline:2px solid var(--blue);outline-offset:3px;
+}
+.slide-mode .map-panel{padding:12px}
+.slide-mode .map-toolbar{padding-bottom:10px}
+.slide-mode .map-legend{gap:6px 12px;padding-top:9px}
+@media(max-width:1000px){
+  .plan-layout.map-active{grid-template-columns:1fr}
+  .map-panel{padding:14px}
+}
+@media(max-width:720px){
+  .workspace-bar{align-items:flex-start;gap:10px}
+  .workspace-bar h2{padding-top:8px;font-size:14px}
+  .workspace-modes button{padding:8px 10px;min-height:34px}
+  .map-toolbar{flex-wrap:wrap;gap:10px;padding-bottom:11px}
+  .map-title h2{font-size:14px}
+  .map-toolbar select{min-height:36px}
+  .map-options button,.map-pilot-detail button{min-height:36px}
+  .map-stage{overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+  .map-stage svg#campaign-network{min-width:680px}
+  .map-campaign-list{gap:6px}
+  .map-campaign-list button{min-width:38px;min-height:36px}
+  .map-legend{gap:7px 12px}
+}
+@media(max-width:440px){
+  .map-panel{padding:11px}
+  .workspace-bar{flex-wrap:wrap;gap:8px}
+  .workspace-bar h2{padding-top:0}
+  .map-title p{font-size:10px}
+  .map-selection-summary{padding:9px;font-size:10px}
+  .map-options #map-filter-count{margin-left:0;flex-basis:100%}
+}
+@media(prefers-reduced-motion:reduce){
+  .map-stage .network-edge,.map-stage .campaign-core,.map-stage .campaign-halo,
+  .map-stage .network-pilot,.map-stage .network-calibration{transition:none}
+}
+
+/* Recorded-plan launch rehearsal. Visual states do not imply real delivery. */
+.workspace-actions{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:9px;min-width:0}
+.launch-preview-shortcuts{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.launch-preview-shortcuts button{font-size:10px;padding:6px 10px}
+.launch-button{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  min-height:35px;padding:8px 12px;font-size:11px;line-height:1.25;white-space:nowrap;
+}
+.launch-button:disabled{cursor:default}
+.launch-pill{
+  display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;
+  padding:2px 5px;border:1px solid currentColor;border-radius:4px;
+  font-size:8px;font-weight:650;line-height:1.15;letter-spacing:.05em;
+  text-transform:uppercase;opacity:.8;
+}
+.launch-center{margin:14px 0 0;padding:17px;min-width:0}
+#execution-view .launch-center{margin-top:0}
+.launch-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin:0 0 14px;min-width:0}
+.launch-heading h2{font-size:18px;font-weight:600;letter-spacing:-.35px;margin:0 0 5px}
+.launch-heading p{font-size:11px;line-height:1.55;color:var(--muted);margin:0;max-width:670px}
+.launch-state,.launch-status{
+  display:inline-flex;align-items:center;gap:5px;width:fit-content;max-width:100%;
+  padding:4px 7px;border:1px solid #5e563b;border-radius:5px;
+  background:#29281e;color:var(--yellow);font-size:10px;font-weight:500;line-height:1.25;
+  overflow-wrap:anywhere;
+}
+.launch-state{flex:0 0 auto;padding:5px 8px;white-space:nowrap}
+.launch-state[data-state="queued"],.launch-status[data-state="queued"]{
+  color:#e4ca74;background:#29281e;border-color:#5e563b;
+}
+.launch-state[data-state="running"],.launch-state[data-state="simulating"],.launch-status[data-state="simulating"]{
+  color:#afd3ed;background:#1c2b37;border-color:#42647b;
+}
+.launch-state[data-state="complete"],.launch-state[data-state="simulated"],.launch-status[data-state="simulated"]{
+  color:#a1d8ba;background:#1c2e26;border-color:#456653;
+}
+.launch-state[data-state="cancelled"],.launch-status[data-state="cancelled"]{
+  color:#a7b1b9;background:#222a30;border-color:#48545e;
+}
+.launch-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:0 0 12px}
+.launch-metrics>div{min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:#111a21}
+.launch-metrics small{display:block;font-size:10px;color:var(--muted);line-height:1.4}
+.launch-metrics strong{display:block;font-size:23px;font-weight:600;letter-spacing:-.5px;line-height:1.2;margin:5px 0 3px;font-variant-numeric:tabular-nums}
+.launch-channels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:0 0 12px}
+.launch-channel{min-width:0;padding:11px 12px;background:#1a252e;border:1px solid #33434f;border-radius:7px}
+.launch-channel h3{font-size:12px;line-height:1.3;font-weight:600;margin:0 0 7px}
+.launch-channel .count,.launch-channel>strong{display:block;font-size:21px;font-weight:550;line-height:1.15;letter-spacing:-.3px;font-variant-numeric:tabular-nums}
+.launch-channel small{display:block;font-size:10px;line-height:1.5;color:var(--muted);margin-top:5px;overflow-wrap:anywhere}
+.channel-state{display:block;margin-top:9px;padding-top:7px;border-top:1px solid #34434e;font-size:10px;color:var(--muted);line-height:1.4}
+.channel-state[data-state="queued"]{color:#e4ca74}
+.channel-state[data-state="simulating"]{color:var(--blue)}
+.channel-state[data-state="simulated"]{color:var(--green)}
+.channel-state[data-state="cancelled"]{color:#a7b1b9}
+.launch-channel[data-channel="voice"],.launch-channel[data-channel="call"]{background:#19242c;border-color:#40515e}
+.launch-channel>button{margin-top:9px;padding:6px 9px;font-size:10px;min-height:30px}
+.launch-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin:0 0 12px}
+.launch-center>.launch-toolbar{justify-content:space-between;gap:9px 14px}
+.launch-toolbar>.actions{gap:7px}
+.launch-toolbar button{padding:7px 10px;min-height:32px;font-size:11px;line-height:1.2}
+.launch-toolbar small,.launch-toolbar .muted{font-size:10px;line-height:1.45;color:var(--muted)}
+.launch-progress{height:5px;overflow:hidden;background:#2b3944;border-radius:5px;margin:0 0 13px}
+.launch-progress>div,.launch-progress>span,.launch-progress .meter-fill{display:block;height:100%;background:var(--blue);border-radius:inherit;transition:width .24s ease}
+.launch-progress[data-state="simulated"]>div,.launch-progress[data-state="simulated"]>span{background:var(--green)}
+.launch-progress[data-state="cancelled"]>div,.launch-progress[data-state="cancelled"]>span{background:#788994}
+progress.launch-progress{display:block;width:100%;border:0;appearance:none;color:var(--blue)}
+progress.launch-progress::-webkit-progress-bar{background:#2b3944;border-radius:5px}
+progress.launch-progress::-webkit-progress-value{background:var(--blue);border-radius:5px}
+progress.launch-progress::-moz-progress-bar{background:var(--blue);border-radius:5px}
+.launch-table-wrap{min-width:0;width:100%;overflow-x:auto;border:1px solid var(--line);border-radius:7px;overscroll-behavior-x:contain}
+.launch-table{border-collapse:collapse;width:100%;min-width:590px;text-align:left;font-size:11px}
+.launch-table th{padding:9px 11px;background:#121c24;border-bottom:1px solid var(--line);font-size:10px;font-weight:500;color:var(--muted);white-space:nowrap}
+.launch-table td{padding:9px 11px;vertical-align:middle;border-bottom:1px solid #2a3741;line-height:1.45}
+.launch-table tbody tr:last-child td{border-bottom:0}
+.launch-table td:first-child{font-weight:500}
+.launch-table td small{display:block;color:var(--muted);font-size:10px;margin-top:2px}
+.launch-table .num{text-align:right;font-variant-numeric:tabular-nums}
+.launch-table td:last-child{text-align:right;white-space:nowrap}
+.launch-table button{font-size:10px;padding:5px 8px;min-height:28px;line-height:1.2}
+.launch-table tr[data-state="simulating"]{background:#1b2832}
+.launch-table tr[data-state="simulated"] .launch-status{color:#a1d8ba;background:#1c2e26;border-color:#456653}
+.launch-activity{margin:11px 0 0;border-top:1px solid var(--line);padding-top:10px;min-width:0}
+.launch-activity summary{cursor:pointer;font-size:11px;color:var(--muted);line-height:1.5;width:fit-content;max-width:100%}
+.launch-activity summary:hover{color:var(--text)}
+.launch-activity summary:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.launch-activity[open] summary{margin-bottom:8px;color:var(--text)}
+.launch-audit{margin:0;padding:0 0 0 21px;max-height:185px;overflow:auto;font-size:10px;color:var(--muted);line-height:1.6;scrollbar-gutter:stable}
+.launch-audit li{padding:3px 5px;overflow-wrap:anywhere}
+.launch-audit time{color:#b1c0ca;font-variant-numeric:tabular-nums;margin-right:7px}
+.launch-audit strong{color:var(--text);font-weight:500}
+.launch-footer{margin:10px 0 0;font-size:10px;color:var(--muted);line-height:1.6;overflow-wrap:anywhere}
+.launch-footer strong{font-weight:550;color:#dec779}
+.launch-dialog{width:min(780px,92vw);max-width:92vw;padding:22px}
+.launch-dialog .dialog-head{margin-bottom:13px}
+.launch-dialog .dialog-head h2{font-size:19px;font-weight:600;letter-spacing:-.35px}
+.launch-dialog .dialog-head button{font-size:11px;min-height:32px;padding:7px 10px}
+.launch-dialog>label,#launch-message-editor>label{
+  display:block;margin:12px 0 7px;font-size:11px;line-height:1.4;color:var(--muted);
+}
+.launch-dialog>select{
+  display:block;width:100%;min-width:0;max-width:100%;padding:9px 11px;
+  background:#111d26;border:1px solid #3c505d;border-radius:6px;
+  color:var(--text);font:inherit;font-size:12px;line-height:1.4;
+}
+.launch-dialog>select:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+#launch-message-editor{min-width:0}
+#launch-draft{
+  display:block;width:100%;max-width:100%;min-height:148px;max-height:320px;
+  padding:11px;border:1px solid #3c505d;border-radius:6px;background:#0f1921;
+  color:var(--text);font:inherit;font-size:12px;line-height:1.7;resize:vertical;
+}
+#launch-draft:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+#launch-draft[readonly]{background:#17212a;color:#bac7d0}
+#launch-message-editor>.launch-toolbar{margin:9px 0 0;justify-content:space-between;align-items:flex-start}
+#launch-draft-status{flex:1 1 230px;min-width:0}
+#launch-call-preview{min-width:0}
+#launch-call-preview>h3{margin:15px 0 6px;font-size:13px;font-weight:600}
+#launch-call-preview>p{font-size:11px;margin:0 0 10px;line-height:1.6}
+#launch-call-preview>.launch-toolbar{margin:10px 0 0;align-items:flex-start}
+#launch-voice-status{flex:1 1 210px;min-width:0}
+.launch-preview-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:13px 0;min-width:0}
+.launch-preview-card{min-width:0;padding:13px;background:#111c24;border:1px solid #334550;border-radius:7px}
+.launch-preview-card h3{font-size:12px;font-weight:600;margin:0 0 9px;line-height:1.4}
+.launch-preview-card label{display:block;font-size:10px;line-height:1.5;color:var(--muted);margin:0 0 6px}
+.launch-preview-card textarea{
+  display:block;width:100%;max-width:100%;min-height:132px;max-height:300px;
+  padding:10px;border:1px solid #3a4b56;border-radius:5px;background:#0e171e;
+  color:var(--text);font:inherit;font-size:12px;line-height:1.65;resize:vertical;
+}
+.launch-preview-card textarea:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.launch-preview-card textarea:disabled{color:var(--muted);opacity:1;cursor:default}
+.launch-preview-card[data-channel="voice"]{background:#17232d;border-color:#426071}
+.launch-preview-card small{font-size:10px;line-height:1.6;color:var(--muted)}
+.launch-preview-card button{font-size:11px;padding:7px 10px;min-height:32px}
+.launch-preview-content{min-width:0;padding:11px;border:1px solid #334550;border-radius:6px;background:#101a22;color:var(--text);font-size:12px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
+.launch-preview-content pre,.launch-dialog pre.launch-preview-content{margin:0;padding:0;background:transparent;color:inherit;font:inherit;line-height:inherit;white-space:pre-wrap;overflow-wrap:anywhere}
+.launch-dialog pre.launch-preview-content{padding:11px;background:#101a22}
+.launch-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0;min-width:0}
+.launch-facts>div,.launch-facts>dl{min-width:0;padding:9px 10px;border:1px solid var(--line);border-radius:5px;background:#18242d}
+.launch-facts dl{margin:0}
+.launch-facts dt{font-size:10px;color:var(--muted);line-height:1.4;margin:0 0 5px}
+.launch-facts dd{font-size:12px;color:var(--text);line-height:1.45;margin:0;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.launch-alert{padding:10px 12px;margin:11px 0;border-left:2px solid #bdac61;border-radius:0 5px 5px 0;background:#27281f;color:#c7c6b7;font-size:11px;line-height:1.65;overflow-wrap:anywhere}
+.launch-dialog .launch-alert{font-size:11px;color:#c7c6b7}
+.launch-alert strong{color:#e4d99e;font-weight:550}
+.slide-mode .launch-center{padding:14px}
+@media(max-width:1000px){
+  .workspace-bar{flex-wrap:wrap;row-gap:10px}
+  .workspace-bar>div:first-child{flex:1 1 100%;min-width:0}
+  .workspace-actions{gap:7px}
+  .workspace-bar>.workspace-actions{flex:1 1 100%;justify-content:flex-start}
+  .launch-channels{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:720px){
+  .workspace-bar{align-items:flex-start}
+  .workspace-actions{justify-content:flex-start;gap:8px}
+  .launch-center{padding:14px;margin-top:11px}
+  .launch-heading{flex-wrap:wrap;gap:9px;margin-bottom:12px}
+  .launch-heading h2{font-size:17px}
+  .launch-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .launch-metrics>div{padding:9px 10px}
+  .launch-metrics strong{font-size:21px}
+  .launch-toolbar button,.launch-button{min-height:36px}
+  .launch-channel>button{min-height:36px}
+  .launch-dialog>select{min-height:40px}
+  .launch-table td,.launch-table th{padding:8px 9px}
+  .launch-table button{min-height:34px}
+  .launch-dialog{padding:17px}
+  .launch-preview-grid{grid-template-columns:1fr;gap:10px}
+  .launch-facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:440px){
+  .workspace-actions{width:100%;justify-content:space-between}
+  .workspace-actions .workspace-modes{flex:0 0 auto}
+  .launch-button{padding:8px 10px;font-size:10px}
+  .launch-center{padding:11px}
+  .launch-channels{gap:7px}
+  .launch-channel{padding:10px}
+  .launch-channel h3{font-size:11px}
+  .launch-channel .count,.launch-channel>strong{font-size:19px}
+  .launch-state{white-space:normal}
+  .launch-dialog{max-width:94vw;width:94vw;padding:14px}
+  .launch-dialog .dialog-head{gap:9px}
+  .launch-dialog .dialog-head h2{font-size:17px}
+  .launch-preview-card{padding:11px}
+}
+@media(prefers-reduced-motion:reduce){
+  .launch-progress>div,.launch-progress>span,.launch-progress .meter-fill{transition:none}
+}
+
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <header class="topbar">
+    <div class="head-left"><div class="brand">PalliPalli<span>Console</span></div><span class="recorded">PROTOTYPE · RECORDED RUN</span></div>
+    <nav class="tabs" role="tablist" aria-label="Console view"><button class="tab" id="tab-replay" role="tab" aria-selected="true" aria-controls="replay-view">Replay</button><button class="tab" id="tab-plan" role="tab" aria-selected="false" aria-controls="plan-view">Plan</button><button class="tab" id="tab-execution" role="tab" aria-selected="false" aria-controls="execution-view">Execution</button></nav>
+    <div class="head-right"><button class="ghost source-button" id="open-source">Source &amp; notes</button><button class="ghost" id="slide-toggle">Compact view</button><button class="ghost" id="fullscreen" aria-label="Toggle fullscreen">Full screen</button></div>
+  </header>
+  <main>
+    <section id="replay-view" role="tabpanel" aria-labelledby="tab-replay">
+      <div class="view-heading"><div><div class="eyebrow">Campaign analysis / decision replay</div><h1 id="phase-heading">540 hypotheses. One limited budget.</h1><p id="phase-subtitle">Watch observations change beliefs, then become a campaign plan.</p></div><div class="resources"><div class="resource"><div class="resource-label">Communication spend</div><div class="resource-value mono" id="money-value">0 <span>/ 100,000</span></div><div class="meter"><div class="meter-fill" id="money-fill"></div></div></div><div class="resource"><div class="resource-label">Contact events</div><div class="resource-value mono" id="contacts-value">0 <span>/ 15,000</span></div><div class="meter"><div class="meter-fill blue" id="contacts-fill"></div></div></div><div class="resource"><div class="resource-label">Pilots / final campaigns</div><div class="resource-value mono" id="counts-value">0 / 0</div><div class="small muted" id="count-note">20 pilots · 10 finals maximum</div></div></div></div>
+      <div class="replay-layout">
+        <section class="panel matrix-panel"><div class="panel-head matrix-head"><h2>Where the agent looks</h2><small>27 total cells · 21 tariff slots</small></div><svg class="matrix" id="matrix" role="img" aria-label="Replay map of logged pilot observations and final offers"></svg><div class="legend"><span><i></i>No logged measurement</span><span><i class="pos"></i>Positive belief</span><span><i class="neg"></i>Negative belief</span><span><i class="final"></i>Final offer</span></div><p class="map-note">17 named rows are shown; 10 other cells share one gray summary row. Same-tariff offers are excluded from the 540 hypotheses.</p></section>
+        <div class="right-stack"><section class="panel event-panel" id="event-panel" aria-label="Current recorded decision"><div class="event-kicker" id="event-kicker">A fixed record, replayed slowly</div><div id="event-content"></div></section><section class="panel chart-panel"><div class="panel-head"><h2>Repeated checks narrow uncertainty</h2><span class="small muted">HIGH · 8 → 20</span></div><svg class="uncertainty-chart" id="uncertainty-chart" role="img" aria-label="Logged posterior means and one-standard-deviation bands for HIGH tariff 8 to 20"></svg><div class="chart-note" id="chart-note">Values appear only after their recorded pilot.</div><div class="trust" aria-label="Last logged historical trust"><div><small>History scale β</small><strong id="trust-beta">—</strong></div><div><small>Common bias b</small><strong id="trust-bias">—</strong></div><div><small>Mismatch τ</small><strong id="trust-tau">—</strong></div><div><small>Relative error ρ</small><strong id="trust-rho">—</strong></div></div></section></div>
+      </div>
+      <section class="playback" aria-label="Replay controls"><div class="controls"><button id="restart" class="ghost" aria-label="Restart replay">↺</button><button id="previous" class="ghost" aria-label="Previous recorded event">←</button><button id="play" class="primary play-button">Play replay</button><button id="next" class="ghost" aria-label="Next recorded event">→</button><input id="timeline" class="timeline" type="range" min="0" max="10" step="0.01" value="0" aria-label="Replay time in seconds"><span class="time" id="time-label">0:00 / 0:10</span><label class="small muted" for="speed">Speed</label><select class="speed" id="speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></div><div class="beats"><button class="beat" data-time="0">Hypotheses</button><button class="beat" data-time="1.35">Negative surprise</button><button class="beat" data-time="4.4">Recheck a promising offer</button><button class="beat" data-time="6.75">24.8% for learning</button><button class="beat" data-time="8.75">Final result</button></div></section>
+    </section>
+    <section id="plan-view" role="tabpanel" aria-labelledby="tab-plan" hidden>
+      <div class="view-heading"><div><div class="eyebrow">Analyst view / submitted campaign plan</div><h1>Inspect the evidence behind each offer.</h1><p>Actual scored audience, printed planner estimate, and matching pilot checkpoints.</p></div><a class="small" href="submission.csv" download>Download original submission.csv</a></div>
+      <div class="plan-kpis"><div class="plan-kpi"><small>Scored synthetic net gain</small><strong>5,301,006</strong><small>+3.519% vs baseline · rounded log result</small></div><div class="plan-kpi"><small>Total communication spend</small><strong>96,544</strong><small>3,456 remains from 100,000</small></div><div class="plan-kpi"><small>Contact events / unique people</small><strong>15,000 / 12,098</strong><small>Pilot and final contacts may overlap</small></div><div class="plan-kpi"><small>Completed exploration / final plan</small><strong>19 / 10</strong><small>3,725 pilot contacts · 11,275 final contacts</small></div></div>
+      <div class="workspace-bar"><div><h2>Campaign workspace</h2><span class="small muted">One portfolio. Follow the evidence or compare the numbers.</span></div><div class="workspace-actions"><div class="workspace-modes" role="group" aria-label="Campaign workspace view"><button id="view-map" aria-pressed="false">Campaign map</button><button id="view-table" aria-pressed="true">Campaign table</button></div><button class="ghost small" id="launch-preview-open">Preview messages</button><button class="primary launch-button" id="launch-all">Launch 10 campaigns <span class="launch-pill">DEMO</span></button></div></div>
+      <div class="plan-layout" id="plan-layout">
+        <section class="panel map-panel" id="campaign-map-panel" aria-labelledby="map-heading" hidden>
+          <div class="map-toolbar"><div class="map-title"><h2 id="map-heading">Evidence becomes a campaign.</h2><p>10 campaigns · 19 pilots · one shared model</p></div><label class="map-filter-label"><span class="sr-only">Filter campaigns by channel</span><select id="map-channel-filter" aria-label="Filter campaigns by channel"><option value="all">All channels</option><option value="digital_ads">Digital ads</option><option value="sms">SMS</option><option value="push">Push</option></select></label></div>
+          <div class="map-options"><button class="ghost small" id="map-gaps" aria-pressed="false">Evidence gaps <span>4</span></button><button class="ghost small" id="map-connections" aria-pressed="false">Show all connections</button><span id="map-filter-count" class="small muted" role="status"></span></div>
+          <div class="map-stage" tabindex="0" role="region" aria-label="Interactive campaign evidence network. Select a campaign circle or use the campaign buttons below."><svg id="campaign-network" viewBox="0 0 900 500" role="group" aria-label="Recorded campaign and pilot connections"></svg></div>
+          <div class="map-legend"><span><i class="campaign"></i>Campaign · size = contacts</span><span><i class="pilot"></i>Pilot feedback + / 0</span><span><i class="negative"></i>Pilot feedback −</span><span><i class="edge"></i>Matching transition</span><span><i class="edge is-shared"></i>Shared model</span></div>
+          <p id="map-empty-message" class="map-footnote" hidden>No campaigns match these filters. Change channel or turn off Evidence gaps.</p>
+          <p class="map-footnote">Recorded synthetic evidence. All pilots update shared calibration; links mark exact transition matches. Position is for readability. This view does not run a new forecast.</p>
+        </section>
+        <section class="panel campaign-list" id="campaign-table-panel"><div class="panel-head"><h2>10 final campaigns</h2><span class="small muted">Select a row for evidence</span></div><div class="table-wrap"><table class="campaign-table"><thead><tr><th>Audience → offer</th><th>Channel</th><th class="num">Contacts</th><th class="num">Cost</th><th class="num">Planner estimate*</th><th>Evidence</th></tr></thead><tbody id="campaign-rows"></tbody></table></div><details class="table-note estimate-notes"><summary>How to read the estimates and evidence</summary><p>Rounded risk-adjusted net estimate printed by the agent, not the scorer result or attributed realized profit. Final campaign uncertainty is not printed; checkpoint σ is shown where available. Printed estimates may price a different allocation from the scored audience. Per-campaign scorer gross cannot be summed without customer deduplication.</p></details></section><aside class="plan-detail" id="plan-detail" aria-label="Selected campaign evidence"></aside></div>
+      <section class="panel ai-panel" id="ai-panel" aria-labelledby="ai-heading">
+        <div class="ai-header"><div><div class="eyebrow">AI analyst / OpenAI</div><h2 id="ai-heading">From a campaign plan to a business decision.</h2><p>Understand why these offers were selected, what the result means, and what to check next.</p></div><div class="ai-connection"><span class="ai-dot" id="ai-dot"></span><span id="ai-connection">Checking connection…</span><button class="ghost small" id="ai-connect" aria-label="Refresh AI connection">↻</button></div></div>
+        <div class="ai-layout"><div class="ai-questions"><div class="ai-actions"><button class="primary" id="ai-explain-plan">Explain all 10 campaigns</button><button id="ai-explain-campaign">Explain campaign 1</button></div><div class="ai-suggestions"><button data-ai-question="What does the net gain mean for a marketing analyst, and what should we do before a real rollout?">What does this result mean?</button><button data-ai-question="Why does this plan use different communication channels? Explain the cost and evidence tradeoffs.">Why these channels?</button><button data-ai-question="Which campaigns rely most on shared historical assumptions rather than matching pilots, and what should we validate next?">Where is the evidence weakest?</button></div><form id="ai-form"><label for="ai-question">Ask about the recorded plan</label><textarea id="ai-question" maxlength="1500" placeholder="For example: Why was HIGH 8 → 20 kept after repeated pilots?"></textarea><div class="ai-form-footer"><small>Answers use the recorded evidence.</small><button type="submit" id="ai-ask">Ask analyst →</button></div></form><p class="ai-fine">OpenAI generates explanations on request. The original optimizer selected the campaigns. No new simulation is run.</p></div><div class="ai-result" id="ai-result" tabindex="-1" aria-busy="false"><p class="ai-status" id="ai-status" role="status" aria-live="polite"></p><div id="ai-output" tabindex="0" role="region" aria-label="Analyst explanation"><div class="ai-placeholder"><h3>Understand the choice behind every campaign.</h3><p>Generate a plain-English explanation of the ten-campaign portfolio, or choose a campaign above for a focused review. Every insight links back to its evidence.</p><div class="ai-empty-points"><div><strong>Selection logic</strong>Value, uncertainty, channel cost and limited contact capacity.</div><div><strong>Business meaning</strong>What the synthetic gain supports and what still needs validation.</div><div><strong>Practical next steps</strong>Evidence gaps and checks before next month’s rollout.</div></div></div></div></div></div>
+      </section>
+    </section>
+    <section id="execution-view" role="tabpanel" aria-labelledby="tab-execution" hidden>
+      <div class="view-heading"><div><div class="eyebrow">Marketing operations / campaign execution</div><h1>Launch the plan. Follow every campaign.</h1><p>Preview content, run the demo batch, and inspect its progress and activity log.</p></div><button class="ghost small" id="execution-preview-open">Preview messages</button></div>
+      <section class="panel launch-center" id="launch-center" aria-labelledby="launch-heading">
+        <div class="launch-heading"><div><div class="eyebrow">Campaign operations / demo execution</div><h2 id="launch-heading" tabindex="-1">Campaign execution</h2><p>Synthetic audiences · no messages sent, ad audiences uploaded, calls made, or charges incurred.</p></div><span class="launch-state" id="launch-run-state">Ready</span></div>
+        <p id="launch-storage-warning" class="launch-alert" role="status" hidden></p>
+        <div class="launch-metrics"><div><small>Campaigns simulated</small><strong id="launch-completed">0 / 10</strong></div><div><small>Simulated contact events</small><strong id="launch-contacts">0 / 11,275</strong></div><div><small>Queued / processing</small><strong id="launch-pending">10</strong></div><div><small>Final-batch cost · case units</small><strong>81,644</strong><small>No actual spend</small></div></div>
+        <div class="launch-progress" aria-label="Demo launch progress"><div id="launch-progress-fill"></div></div>
+        <div class="launch-channels" id="launch-channels"></div>
+        <div class="launch-toolbar"><span id="launch-run-label" class="small muted" role="status" aria-live="polite"></span><div class="actions"><button class="primary small" id="launch-start-inside">Launch 10 campaigns · Demo</button><button class="ghost small" id="launch-cancel">Stop remaining simulation</button><button class="small" id="launch-retry" hidden>Resume remaining</button><button class="ghost small" id="launch-export">Export demo manifest</button><button class="ghost small" id="launch-reset">Reset demo</button></div></div>
+        <div class="launch-table-wrap"><table class="launch-table"><thead><tr><th>Campaign / audience → offer</th><th>Channel</th><th class="num">Contact events</th><th>Demo status</th><th>Content</th></tr></thead><tbody id="launch-rows"></tbody></table></div>
+        <details class="launch-activity"><summary>Local activity log <span id="launch-event-count"></span></summary><ol class="launch-audit" id="launch-audit"></ol></details>
+        <p class="launch-footer">Only the ten final campaigns are queued. Pilots are not repeated. The 11,275 events are not a unique-recipient count. Drafts use placeholders; a real launch requires an approved audience, final content, and connected delivery providers.</p>
+      </section>
+    </section>
+  </main>
+  <footer class="footer"><span>Recorded synthetic mock · seed 42 · OpenAI explanations available in Plan</span><span class="shortcut-note">Space: play/pause · arrows: step · P: plan · R: replay · E: execution · F: full screen</span></footer>
+</div>
+<dialog class="dialog" id="source-dialog"><div class="dialog-head"><h2>Source, units and interpretation notes</h2><button id="close-source">Close</button></div><p>This console replays an already recorded evaluation. No new agent run is triggered and no contestant code is modified. Playback follows a compressed replay timeline, not the agent’s original elapsed time.</p><ul><li>The AI analyst explains the recorded plan on request through OpenAI. It did not select the historical campaigns. It receives aggregate campaign facts, pilot checkpoints and a source-backed policy summary, without customer-level records. Saved answers are labelled with their original generation time.</li><li>The submitted optimizer prioritizes conservative modeled value, allocates limited contacts, and upgrades channels when added value justifies added cost. Free push uses a softer uncertainty threshold. Compatible audiences are grouped into at most ten campaigns; this is a heuristic, not a proof of global optimality. <a href="agent-policy.txt" target="_blank" rel="noopener">Read the policy evidence</a>.</li><li>The map shows only logged pilot beliefs and selected final offers. Unprinted values stay neutral. Ten eligible row identities are not named in the log and are grouped into one neutral summary row.</li><li>Observed effects are channel-normalized ratios. The displayed ± is one posterior standard deviation at that checkpoint, not a 95% confidence interval.</li><li>“A quarter” means 3,725 / 15,000 contact events = 24.8%. Pilots spend 14,900 / 100,000 = 14.9% of the money allowance.</li><li>Printed planner estimates are risk-adjusted proxies. Scorer receipts use actual ordered, capped audiences; the last push row is capped to 2,871 contacts.</li><li>A matched pilot is direct evidence for its exact source/segment/target. Other pilots can inform shared historical calibration; they are not direct validation of every offer.</li><li>Final net is an expected synthetic evaluation result, not realized Beeline profit. The final 96,544 cost differs from the 14,900 post-pilot spend.</li></ul><div class="source-links"><a href="recorded-run.txt" download>Download recorded log</a><a href="replay-data.json" download>Download parsed evidence</a><a href="submission.csv" download>Download original CSV</a></div><p class="small" id="source-sha"></p><details><summary>Original printed log</summary><pre id="raw-log"></pre></details></dialog>
+<dialog class="dialog launch-dialog" id="launch-preview-dialog" aria-labelledby="launch-preview-heading"><div class="dialog-head"><h2 id="launch-preview-heading">Campaign content preview</h2><button id="launch-preview-close">Close</button></div><p class="launch-alert">Demo preview · templates use placeholders. No real customer details or provider connections.</p><label for="launch-preview-campaign">Campaign or channel preview</label><select id="launch-preview-campaign"></select><div class="launch-preview-shortcuts" role="group" aria-label="Preview by channel"><button class="ghost small" data-preview-channel="sms">SMS</button><button class="ghost small" data-preview-channel="push">Push</button><button class="ghost small" data-preview-channel="digital_ads">Ads</button><button class="ghost small" data-preview-channel="call">AI calling</button></div><div class="launch-facts" id="launch-preview-facts"></div><div id="launch-message-editor"><label for="launch-draft">Draft content</label><textarea id="launch-draft" maxlength="1500" rows="5"></textarea><div class="launch-toolbar"><span id="launch-draft-status" class="small muted" role="status"></span><button id="launch-save-draft">Save draft locally</button></div></div><div id="launch-call-preview" hidden><h3>AI calling workflow · scripted preview</h3><p>This plan contains no call campaigns. This sample illustrates a future voice connector.</p><div class="launch-preview-content" id="launch-call-script"></div><div class="launch-toolbar"><div class="actions"><button id="launch-listen">Listen to voice preview</button><button class="ghost" id="launch-stop-voice">Stop preview</button></div><span class="small muted" id="launch-voice-status" role="status">Browser speech preview · no phone call.</span></div></div></dialog>
+<script id="console-data" type="application/json">{"schema_version":1,"provenance":{"primary_source":"output/pallipalli_verified_demo_log.txt","primary_source_sha256":"db85fdf6f857cea43157ede183c03e8f2164f21c071c35238d2501d1bcac10d3","representation":"Deterministic parsed replay of an existing recorded run. No new agent execution.","seed":42,"seed_source":"Existing research/pallipalli_metrics.json identifies this matching run as seed 42; the text log itself does not print a seed.","precision":"All effect means, SDs, trust parameters, estimates and scorer outcomes below are rounded exactly as in the text log.","interpretation_source":"Read-only inspection of submitted agent.py explains units and risk-adjusted estimate semantics; no agent execution.","optional_static_metadata_source":"research/repos/pallipalli/customer_profile.csv, grouped by current_tariff/arpu_segment; group size>=60, matching submitted MIN_CELL_SIZE. This is metadata, not a fresh model run.","strict_log_only_rule":"If using only log observations, show 17 named rows plus 10 unlabelled eligible cells. Full 27 row labels require the separately disclosed static metadata."},"limits":{"budget":100000,"contacts":15000,"max_pilots":20,"max_final_campaigns":10,"candidate_cells":27,"candidate_hypotheses":540,"tariff_columns":21,"pilot_contact_share_policy":0.25},"units":{"effect":"Normalized channel-independent lift ratio; logged observed values equal raw SMS pilot observation divided by the SMS multiplier 0.65.","sigma":"Posterior standard deviation after that pilot, in normalized effect-ratio units. Not 95% confidence or profit probability.","money":"Synthetic evaluation units, not accounting revenue, tenge, or realized business profit.","planner_estimate":"Rounded risk-adjusted net proxy from submitted planner; does not equal scorer gross or attributed realized campaign profit.","score_gross_campaign":"Rounded modeled campaign gross before cross-campaign deduplication; do not sum to portfolio gross.","final_uncertainty":"Not printed per campaign in this log. Last direct-pilot σ is historical, not final campaign σ."},"pilots":[{"index":1,"id":"pilot_1","source_tariff":"tariff_4","segment":"MID","target_tariff":"tariff_8","cell_key":"tariff_4/MID","channel":"sms","sample_size":200,"cost":800,"observed_normalized_effect":0.149,"mean_before":0.176,"mean_after":0.152,"posterior_sd_after":0.08,"trust_after":{"beta":0.72,"bias":-0.001,"tau":0.087,"rho":0.7},"cumulative_pilot_contacts":200,"cumulative_pilot_cost":800,"budget_remaining_after_pilot":99200,"contacts_remaining_after_pilot":14800,"source_line":2,"score":{"name":"pilot_1","channel":"sms","contacts":200,"cost":800,"gross_lift_before_cross_campaign_deduplication_rounded":145131,"negative_contacts":0,"reach_cap_applied":false,"source_line":46}},{"index":2,"id":"pilot_2","source_tariff":"tariff_13","segment":"MID","target_tariff":"tariff_8","cell_key":"tariff_13/MID","channel":"sms","sample_size":200,"cost":800,"observed_normalized_effect":0.322,"mean_before":0.183,"mean_after":0.306,"posterior_sd_after":0.08,"trust_after":{"beta":0.86,"bias":0.001,"tau":0.081,"rho":0.62},"cumulative_pilot_contacts":400,"cumulative_pilot_cost":1600,"budget_remaining_after_pilot":98400,"contacts_remaining_after_pilot":14600,"source_line":3,"score":{"name":"pilot_2","channel":"sms","contacts":200,"cost":800,"gross_lift_before_cross_campaign_deduplication_rounded":161060,"negative_contacts":0,"reach_cap_applied":false,"source_line":47}},{"index":3,"id":"pilot_3","source_tariff":"tariff_8","segment":"HIGH","target_tariff":"tariff_14","cell_key":"tariff_8/HIGH","channel":"sms","sample_size":200,"cost":800,"observed_normalized_effect":-0.161,"mean_before":0.011,"mean_after":-0.104,"posterior_sd_after":0.07,"trust_after":{"beta":0.86,"bias":-0.007,"tau":0.082,"rho":0.62},"cumulative_pilot_contacts":600,"cumulative_pilot_cost":2400,"budget_remaining_after_pilot":97600,"contacts_remaining_after_pilot":14400,"source_line":4,"score":{"name":"pilot_3","channel":"sms","contacts":200,"cost":800,"gross_lift_before_cross_campaign_deduplication_rounded":8982,"negative_contacts":0,"reach_cap_applied":false,"source_line":48}},{"index":4,"id":"pilot_4","source_tariff":"tariff_8","segment":"HIGH","target_tariff":"tariff_19","cell_key":"tariff_8/HIGH","channel":"sms","sample_size":200,"cost":800,"observed_normalized_effect":-0.108,"mean_before":-0.0,"mean_after":-0.069,"posterior_sd_after":0.069,"trust_after":{"beta":0.87,"bias":-0.012,"tau":0.074,"rho":0.62},"cumulative_pilot_contacts":800,"cumulative_pilot_cost":3200,"budget_remaining_after_pilot":96800,"contacts_remaining_after_pilot":14200,"source_line":5,"score":{"name":"pilot_4","channel":"sms","contacts":200,"cost":800,"gross_lift_before_cross_campaign_deduplication_rounded":6104,"negative_contacts":0,"reach_cap_applied":false,"source_line":49}},{"index":5,"id":"pilot_5","source_tariff":"tariff_8","segment":"LOW","target_tariff":"tariff_9","cell_key":"tariff_8/LOW","channel":"sms","sample_size":200,"cost":800,"observed_normalized_effect":0.455,"mean_before":0.382,"mean_after":0.451,"posterior_sd_after":0.082,"trust_after":{"beta":0.94,"bias":-0.013,"tau":0.065,"rho":0.46},"cumulative_pilot_contacts":1000,"cumulative_pilot_cost":4000,"budget_remaining_after_pilot":96000,"contacts_remaining_after_pilot":14000,"source_line":6,"score":{"name":"pilot_5","channel":"sms","contacts":200,"cost":800,"gross_lift_before_cross_campaign_deduplication_rounded":182224,"negative_contacts":0,"reach_cap_applied":false,"source_line":50}},{"index":6,"id":"pilot_6","source_tariff":"tariff_8","segment":"MID","target_tariff":"tariff_10","cell_key":"tariff_8/MID","channel":"sms","sample_size":200,"cost":800,"observed_normalized_effect":0.095,"mean_before":0.077,"mean_after":0.086,"posterior_sd_after":0.057,"trust_after":{"beta":0.96,"bias":-0.012,"tau":0.054,"rho":0.41},"cumulative_pilot_contacts":1200,"cumulative_pilot_cost":4800,"budget_remaining_after_pilot":95200,"contacts_remaining_after_pilot":13800,"source_line":7,"score":{"name":"pilot_6","channel":"sms","contacts":200,"cost":800,"gross_lift_before_cross_campaign_deduplication_rounded":59293,"negative_contacts":0,"reach_cap_applied":false,"source_line":51}},{"index":7,"id":"pilot_7","source_tariff":"tariff_8","segment":"HIGH","target_tariff":"tariff_20","cell_key":"tariff_8/HIGH","channel":"sms","sample_size":200,"cost":800,"observed_normalized_effect":0.081,"mean_before":-0.008,"mean_after":0.043,"posterior_sd_after":0.065,"trust_after":{"beta":0.95,"bias":-0.008,"tau":0.049,"rho":0.41},"cumulative_pilot_contacts":1400,"cumulative_pilot_cost":5600,"budget_remaining_after_pilot":94400,"contacts_remaining_after_pilot":13600,"source_line":8,"score":{"name":"pilot_7","channel":"sms","contacts":200,"cost":800,"gross_lift_before_cross_campaign_deduplication_rounded":4150,"negative_contacts":0,"reach_cap_applied":false,"source_line":52}},{"index":8,"id":"pilot_8","source_tariff":"tariff_8","segment":"HIGH","target_tariff":"tariff_20","cell_key":"tariff_8/HIGH","channel":"sms","sample_size":200,"cost":800,"observed_normalized_effect":0.072,"mean_before":0.043,"mean_after":0.054,"posterior_sd_after":0.052,"trust_after":{"beta":0.95,"bias":-0.007,"tau":0.049,"rho":0.41},"cumulative_pilot_contacts":1600,"cumulative_pilot_cost":6400,"budget_remaining_after_pilot":93600,"contacts_remaining_after_pilot":13400,"source_line":9,"score":{"name":"pilot_8","channel":"sms","contacts":200,"cost":800,"gross_lift_before_cross_campaign_deduplication_rounded":4068,"negative_contacts":0,"reach_cap_applied":false,"source_line":53}},{"index":9,"id":"pilot_9","source_tariff":"tariff_8","segment":"HIGH","target_tariff":"tariff_20","cell_key":"tariff_8/HIGH","channel":"sms","sample_size":200,"cost":800,"observed_normalized_effect":0.102,"mean_before":0.054,"mean_after":0.067,"posterior_sd_after":0.045,"trust_after":{"beta":0.94,"bias":-0.006,"tau":0.049,"rho":0.41},"cumulative_pilot_contacts":1800,"cumulative_pilot_cost":7200,"budget_remaining_after_pilot":92800,"contacts_remaining_after_pilot":13200,"source_line":10,"score":{"name":"pilot_9","channel":"sms","contacts":200,"cost":800,"gross_lift_before_cross_campaign_deduplication_rounded":3907,"negative_contacts":0,"reach_cap_applied":false,"source_line":54}},{"index":10,"id":"pilot_10","source_tariff":"tariff_8","segment":"HIGH","target_tariff":"tariff_20","cell_key":"tariff_8/HIGH","channel":"sms","sample_size":200,"cost":800,"observed_normalized_effect":0.045,"mean_before":0.067,"mean_after":0.062,"posterior_sd_after":0.04,"trust_after":{"beta":0.94,"bias":-0.006,"tau":0.049,"rho":0.41},"cumulative_pilot_contacts":2000,"cumulative_pilot_cost":8000,"budget_remaining_after_pilot":92000,"contacts_remaining_after_pilot":13000,"source_line":11,"score":{"name":"pilot_10","channel":"sms","contacts":200,"cost":800,"gross_lift_before_cross_campaign_deduplication_rounded":3878,"negative_contacts":0,"reach_cap_applied":false,"source_line":55}},{"index":11,"id":"pilot_11","source_tariff":"tariff_13","segment":"LOW","target_tariff":"tariff_8","cell_key":"tariff_13/LOW","channel":"sms","sample_size":125,"cost":500,"observed_normalized_effect":0.615,"mean_before":0.468,"mean_after":0.596,"posterior_sd_after":0.101,"trust_after":{"beta":1.0,"bias":-0.007,"tau":0.046,"rho":0.33},"cumulative_pilot_contacts":2125,"cumulative_pilot_cost":8500,"budget_remaining_after_pilot":91500,"contacts_remaining_after_pilot":12875,"source_line":12,"score":{"name":"pilot_11","channel":"sms","contacts":125,"cost":500,"gross_lift_before_cross_campaign_deduplication_rounded":145228,"negative_contacts":0,"reach_cap_applied":false,"source_line":56}},{"index":12,"id":"pilot_12","source_tariff":"tariff_8","segment":"HIGH","target_tariff":"tariff_20","cell_key":"tariff_8/HIGH","channel":"sms","sample_size":200,"cost":800,"observed_normalized_effect":-0.08,"mean_before":0.062,"mean_after":0.037,"posterior_sd_after":0.036,"trust_after":{"beta":1.0,"bias":-0.009,"tau":0.044,"rho":0.33},"cumulative_pilot_contacts":2325,"cumulative_pilot_cost":9300,"budget_remaining_after_pilot":90700,"contacts_remaining_after_pilot":12675,"source_line":13,"score":{"name":"pilot_12","channel":"sms","contacts":200,"cost":800,"gross_lift_before_cross_campaign_deduplication_rounded":3971,"negative_contacts":0,"reach_cap_applied":false,"source_line":57}},{"index":13,"id":"pilot_13","source_tariff":"tariff_8","segment":"HIGH","target_tariff":"tariff_20","cell_key":"tariff_8/HIGH","channel":"sms","sample_size":200,"cost":800,"observed_normalized_effect":-0.0,"mean_before":0.037,"mean_after":0.031,"posterior_sd_after":0.033,"trust_after":{"beta":1.0,"bias":-0.01,"tau":0.043,"rho":0.33},"cumulative_pilot_contacts":2525,"cumulative_pilot_cost":10100,"budget_remaining_after_pilot":89900,"contacts_remaining_after_pilot":12475,"source_line":14,"score":{"name":"pilot_13","channel":"sms","contacts":200,"cost":800,"gross_lift_before_cross_campaign_deduplication_rounded":4121,"negative_contacts":0,"reach_cap_applied":false,"source_line":58}},{"index":14,"id":"pilot_14","source_tariff":"tariff_8","segment":"HIGH","target_tariff":"tariff_20","cell_key":"tariff_8/HIGH","channel":"sms","sample_size":200,"cost":800,"observed_normalized_effect":-0.012,"mean_before":0.031,"mean_after":0.026,"posterior_sd_after":0.031,"trust_after":{"beta":1.01,"bias":-0.01,"tau":0.043,"rho":0.33},"cumulative_pilot_contacts":2725,"cumulative_pilot_cost":10900,"budget_remaining_after_pilot":89100,"contacts_remaining_after_pilot":12275,"source_line":15,"score":{"name":"pilot_14","channel":"sms","contacts":200,"cost":800,"gross_lift_before_cross_campaign_deduplication_rounded":4031,"negative_contacts":0,"reach_cap_applied":false,"source_line":59}},{"index":15,"id":"pilot_15","source_tariff":"tariff_8","segment":"HIGH","target_tariff":"tariff_18","cell_key":"tariff_8/HIGH","channel":"sms","sample_size":200,"cost":800,"observed_normalized_effect":0.109,"mean_before":-0.008,"mean_after":0.057,"posterior_sd_after":0.064,"trust_after":{"beta":0.99,"bias":-0.005,"tau":0.041,"rho":0.33},"cumulative_pilot_contacts":2925,"cumulative_pilot_cost":11700,"budget_remaining_after_pilot":88300,"contacts_remaining_after_pilot":12075,"source_line":16,"score":{"name":"pilot_15","channel":"sms","contacts":200,"cost":800,"gross_lift_before_cross_campaign_deduplication_rounded":2013,"negative_contacts":0,"reach_cap_applied":false,"source_line":60}},{"index":16,"id":"pilot_16","source_tariff":"tariff_8","segment":"HIGH","target_tariff":"tariff_18","cell_key":"tariff_8/HIGH","channel":"sms","sample_size":200,"cost":800,"observed_normalized_effect":-0.012,"mean_before":0.057,"mean_after":0.032,"posterior_sd_after":0.051,"trust_after":{"beta":1.0,"bias":-0.007,"tau":0.039,"rho":0.33},"cumulative_pilot_contacts":3125,"cumulative_pilot_cost":12500,"budget_remaining_after_pilot":87500,"contacts_remaining_after_pilot":11875,"source_line":17,"score":{"name":"pilot_16","channel":"sms","contacts":200,"cost":800,"gross_lift_before_cross_campaign_deduplication_rounded":1987,"negative_contacts":0,"reach_cap_applied":false,"source_line":61}},{"index":17,"id":"pilot_17","source_tariff":"tariff_8","segment":"HIGH","target_tariff":"tariff_18","cell_key":"tariff_8/HIGH","channel":"sms","sample_size":200,"cost":800,"observed_normalized_effect":-0.029,"mean_before":0.032,"mean_after":0.016,"posterior_sd_after":0.044,"trust_after":{"beta":1.0,"bias":-0.008,"tau":0.038,"rho":0.33},"cumulative_pilot_contacts":3325,"cumulative_pilot_cost":13300,"budget_remaining_after_pilot":86700,"contacts_remaining_after_pilot":11675,"source_line":18,"score":{"name":"pilot_17","channel":"sms","contacts":200,"cost":800,"gross_lift_before_cross_campaign_deduplication_rounded":2007,"negative_contacts":0,"reach_cap_applied":false,"source_line":62}},{"index":18,"id":"pilot_18","source_tariff":"tariff_8","segment":"HIGH","target_tariff":"tariff_5","cell_key":"tariff_8/HIGH","channel":"sms","sample_size":200,"cost":800,"observed_normalized_effect":0.047,"mean_before":-0.008,"mean_after":0.021,"posterior_sd_after":0.063,"trust_after":{"beta":1.0,"bias":-0.006,"tau":0.035,"rho":0.32},"cumulative_pilot_contacts":3525,"cumulative_pilot_cost":14100,"budget_remaining_after_pilot":85900,"contacts_remaining_after_pilot":11475,"source_line":19,"score":{"name":"pilot_18","channel":"sms","contacts":200,"cost":800,"gross_lift_before_cross_campaign_deduplication_rounded":0,"negative_contacts":0,"reach_cap_applied":false,"source_line":63}},{"index":19,"id":"pilot_19","source_tariff":"tariff_8","segment":"HIGH","target_tariff":"tariff_5","cell_key":"tariff_8/HIGH","channel":"sms","sample_size":200,"cost":800,"observed_normalized_effect":0.036,"mean_before":0.021,"mean_after":0.026,"posterior_sd_after":0.051,"trust_after":{"beta":0.99,"bias":-0.006,"tau":0.035,"rho":0.32},"cumulative_pilot_contacts":3725,"cumulative_pilot_cost":14900,"budget_remaining_after_pilot":85100,"contacts_remaining_after_pilot":11275,"source_line":20,"score":{"name":"pilot_19","channel":"sms","contacts":200,"cost":800,"gross_lift_before_cross_campaign_deduplication_rounded":0,"negative_contacts":0,"reach_cap_applied":false,"source_line":64}}],"campaigns":[{"index":1,"id":"low_tariff_13_to_tariff_8_digital_ads","segment":"LOW","source_tariffs":["tariff_13"],"target_tariff":"tariff_8","channel":"digital_ads","cell_keys":["tariff_13/LOW"],"planner_estimate_per_contact_rounded":1246,"planner_estimate_total_rounded":312657,"direct_pilot_indices":[11],"direct_tested_source_tariffs":["tariff_13"],"source_tariffs_without_matching_pilot":[],"evidence_kind":"direct","last_direct_pilot_belief":{"index":11,"mean_after":0.596,"posterior_sd_after":0.101},"confidence_display":"Direct pilot · σ at pilot #11","final_posterior_sd":null,"evidence_explanation":"Matching pilot evidence: #11. Pilots used SMS; the selected channel uses model-based channel transfer. The printed planner estimate is risk-adjusted; the log does not expose final per-campaign uncertainty or a complete choice rationale.","source_line":21,"scored":{"name":"low_tariff_13_to_tariff_8_digital_ads","channel":"digital_ads","contacts":251,"cost":5522,"gross_lift_before_cross_campaign_deduplication_rounded":369062,"negative_contacts":0,"reach_cap_applied":false,"source_line":65}},{"index":2,"id":"mid_tariff_13_tariff_3_tariff_12_tariff_15_tariff_9_to_tariff_8_digital_ads","segment":"MID","source_tariffs":["tariff_13","tariff_3","tariff_12","tariff_15","tariff_9"],"target_tariff":"tariff_8","channel":"digital_ads","cell_keys":["tariff_13/MID","tariff_3/MID","tariff_12/MID","tariff_15/MID","tariff_9/MID"],"planner_estimate_per_contact_rounded":744,"planner_estimate_total_rounded":1189649,"direct_pilot_indices":[2],"direct_tested_source_tariffs":["tariff_13"],"source_tariffs_without_matching_pilot":["tariff_3","tariff_12","tariff_15","tariff_9"],"evidence_kind":"partial_direct","last_direct_pilot_belief":{"index":2,"mean_after":0.306,"posterior_sd_after":0.08},"confidence_display":"Direct pilot · σ at pilot #2","final_posterior_sd":null,"evidence_explanation":"Matching pilot evidence: #2. Direct testing covers T13 only; the other source tariffs have no matching pilot in the log. Pilots used SMS; the selected channel uses model-based channel transfer. The printed planner estimate is risk-adjusted; the log does not expose final per-campaign uncertainty or a complete choice rationale.","source_line":22,"scored":{"name":"mid_tariff_13_tariff_3_tariff_12_tariff_15_tariff_9_to_tariff_8_digital_ads","channel":"digital_ads","contacts":1598,"cost":35156,"gross_lift_before_cross_campaign_deduplication_rounded":1623083,"negative_contacts":0,"reach_cap_applied":false,"source_line":66}},{"index":3,"id":"low_tariff_8_tariff_14_tariff_4_to_tariff_9_digital_ads","segment":"LOW","source_tariffs":["tariff_8","tariff_14","tariff_4"],"target_tariff":"tariff_9","channel":"digital_ads","cell_keys":["tariff_8/LOW","tariff_14/LOW","tariff_4/LOW"],"planner_estimate_per_contact_rounded":714,"planner_estimate_total_rounded":704665,"direct_pilot_indices":[5],"direct_tested_source_tariffs":["tariff_8"],"source_tariffs_without_matching_pilot":["tariff_14","tariff_4"],"evidence_kind":"partial_direct","last_direct_pilot_belief":{"index":5,"mean_after":0.451,"posterior_sd_after":0.082},"confidence_display":"Direct pilot · σ at pilot #5","final_posterior_sd":null,"evidence_explanation":"Matching pilot evidence: #5. Direct testing covers T8 only; the other source tariffs have no matching pilot in the log. Pilots used SMS; the selected channel uses model-based channel transfer. The printed planner estimate is risk-adjusted; the log does not expose final per-campaign uncertainty or a complete choice rationale.","source_line":23,"scored":{"name":"low_tariff_8_tariff_14_tariff_4_to_tariff_9_digital_ads","channel":"digital_ads","contacts":987,"cost":21714,"gross_lift_before_cross_campaign_deduplication_rounded":1141237,"negative_contacts":0,"reach_cap_applied":false,"source_line":67}},{"index":4,"id":"mid_tariff_4_tariff_11_to_tariff_8_sms","segment":"MID","source_tariffs":["tariff_4","tariff_11"],"target_tariff":"tariff_8","channel":"sms","cell_keys":["tariff_4/MID","tariff_11/MID"],"planner_estimate_per_contact_rounded":280,"planner_estimate_total_rounded":473432,"direct_pilot_indices":[1],"direct_tested_source_tariffs":["tariff_4"],"source_tariffs_without_matching_pilot":["tariff_11"],"evidence_kind":"partial_direct","last_direct_pilot_belief":{"index":1,"mean_after":0.152,"posterior_sd_after":0.08},"confidence_display":"Direct pilot · σ at pilot #1","final_posterior_sd":null,"evidence_explanation":"Matching pilot evidence: #1. Direct testing covers T4 only; the other source tariffs have no matching pilot in the log. The printed planner estimate is risk-adjusted; the log does not expose final per-campaign uncertainty or a complete choice rationale.","source_line":24,"scored":{"name":"mid_tariff_4_tariff_11_to_tariff_8_sms","channel":"sms","contacts":1691,"cost":6764,"gross_lift_before_cross_campaign_deduplication_rounded":1040362,"negative_contacts":0,"reach_cap_applied":false,"source_line":68}},{"index":5,"id":"low_tariff_10_to_tariff_9_sms","segment":"LOW","source_tariffs":["tariff_10"],"target_tariff":"tariff_9","channel":"sms","cell_keys":["tariff_10/LOW"],"planner_estimate_per_contact_rounded":169,"planner_estimate_total_rounded":62511,"direct_pilot_indices":[],"direct_tested_source_tariffs":[],"source_tariffs_without_matching_pilot":["tariff_10"],"evidence_kind":"no_direct","last_direct_pilot_belief":null,"confidence_display":"No direct pilot · final σ not logged","final_posterior_sd":null,"evidence_explanation":"No pilot in this log directly tests this audience-to-target transition. The printed planner estimate is risk-adjusted; the log does not expose final per-campaign uncertainty or a complete choice rationale.","source_line":25,"scored":{"name":"low_tariff_10_to_tariff_9_sms","channel":"sms","contacts":370,"cost":1480,"gross_lift_before_cross_campaign_deduplication_rounded":163512,"negative_contacts":0,"reach_cap_applied":false,"source_line":69}},{"index":6,"id":"mid_tariff_8_to_tariff_10_sms","segment":"MID","source_tariffs":["tariff_8"],"target_tariff":"tariff_10","channel":"sms","cell_keys":["tariff_8/MID"],"planner_estimate_per_contact_rounded":127,"planner_estimate_total_rounded":217961,"direct_pilot_indices":[6],"direct_tested_source_tariffs":["tariff_8"],"source_tariffs_without_matching_pilot":[],"evidence_kind":"direct","last_direct_pilot_belief":{"index":6,"mean_after":0.086,"posterior_sd_after":0.057},"confidence_display":"Direct pilot · σ at pilot #6","final_posterior_sd":null,"evidence_explanation":"Matching pilot evidence: #6. The printed planner estimate is risk-adjusted; the log does not expose final per-campaign uncertainty or a complete choice rationale.","source_line":26,"scored":{"name":"mid_tariff_8_to_tariff_10_sms","channel":"sms","contacts":1720,"cost":6880,"gross_lift_before_cross_campaign_deduplication_rounded":504524,"negative_contacts":0,"reach_cap_applied":false,"source_line":70}},{"index":7,"id":"low_tariff_11_to_tariff_8_sms","segment":"LOW","source_tariffs":["tariff_11"],"target_tariff":"tariff_8","channel":"sms","cell_keys":["tariff_11/LOW"],"planner_estimate_per_contact_rounded":126,"planner_estimate_total_rounded":48639,"direct_pilot_indices":[],"direct_tested_source_tariffs":[],"source_tariffs_without_matching_pilot":["tariff_11"],"evidence_kind":"no_direct","last_direct_pilot_belief":null,"confidence_display":"No direct pilot · final σ not logged","final_posterior_sd":null,"evidence_explanation":"No pilot in this log directly tests this audience-to-target transition. The printed planner estimate is risk-adjusted; the log does not expose final per-campaign uncertainty or a complete choice rationale.","source_line":27,"scored":{"name":"low_tariff_11_to_tariff_8_sms","channel":"sms","contacts":387,"cost":1548,"gross_lift_before_cross_campaign_deduplication_rounded":196589,"negative_contacts":0,"reach_cap_applied":false,"source_line":71}},{"index":8,"id":"mid_tariff_10_to_tariff_11_sms","segment":"MID","source_tariffs":["tariff_10"],"target_tariff":"tariff_11","channel":"sms","cell_keys":["tariff_10/MID"],"planner_estimate_per_contact_rounded":85,"planner_estimate_total_rounded":55139,"direct_pilot_indices":[],"direct_tested_source_tariffs":[],"source_tariffs_without_matching_pilot":["tariff_10"],"evidence_kind":"no_direct","last_direct_pilot_belief":null,"confidence_display":"No direct pilot · final σ not logged","final_posterior_sd":null,"evidence_explanation":"No pilot in this log directly tests this audience-to-target transition. The printed planner estimate is risk-adjusted; the log does not expose final per-campaign uncertainty or a complete choice rationale.","source_line":28,"scored":{"name":"mid_tariff_10_to_tariff_11_sms","channel":"sms","contacts":645,"cost":2580,"gross_lift_before_cross_campaign_deduplication_rounded":192631,"negative_contacts":0,"reach_cap_applied":false,"source_line":72}},{"index":9,"id":"mid_tariff_14_to_tariff_9_push","segment":"MID","source_tariffs":["tariff_14"],"target_tariff":"tariff_9","channel":"push","cell_keys":["tariff_14/MID"],"planner_estimate_per_contact_rounded":63,"planner_estimate_total_rounded":47936,"direct_pilot_indices":[],"direct_tested_source_tariffs":[],"source_tariffs_without_matching_pilot":["tariff_14"],"evidence_kind":"no_direct","last_direct_pilot_belief":null,"confidence_display":"No direct pilot · final σ not logged","final_posterior_sd":null,"evidence_explanation":"No pilot in this log directly tests this audience-to-target transition. The printed planner estimate is risk-adjusted; the log does not expose final per-campaign uncertainty or a complete choice rationale.","source_line":29,"scored":{"name":"mid_tariff_14_to_tariff_9_push","channel":"push","contacts":755,"cost":0,"gross_lift_before_cross_campaign_deduplication_rounded":98120,"negative_contacts":0,"reach_cap_applied":false,"source_line":73}},{"index":10,"id":"high_tariff_8_to_tariff_20_push","segment":"HIGH","source_tariffs":["tariff_8"],"target_tariff":"tariff_20","channel":"push","cell_keys":["tariff_8/HIGH"],"planner_estimate_per_contact_rounded":41,"planner_estimate_total_rounded":100267,"direct_pilot_indices":[7,8,9,10,12,13,14],"direct_tested_source_tariffs":["tariff_8"],"source_tariffs_without_matching_pilot":[],"evidence_kind":"direct","last_direct_pilot_belief":{"index":14,"mean_after":0.026,"posterior_sd_after":0.031},"confidence_display":"Direct pilot · σ at pilot #14","final_posterior_sd":null,"evidence_explanation":"Matching pilot evidence: #7, #8, #9, #10, #12, #13, #14. Pilots used SMS; the selected channel uses model-based channel transfer. The printed planner estimate is risk-adjusted; the log does not expose final per-campaign uncertainty or a complete choice rationale.","source_line":30,"scored":{"name":"high_tariff_8_to_tariff_20_push","channel":"push","contacts":2871,"cost":0,"gross_lift_before_cross_campaign_deduplication_rounded":43762,"negative_contacts":0,"reach_cap_applied":true,"source_line":74}}],"summary":{"status":"PASS","pilot_count":19,"final_campaign_count":10,"scorer_campaign_count_including_pilots":29,"pilot_contacts":3725,"pilot_cost":14900,"final_contacts":11275,"final_campaign_cost":81644,"total_contacts":15000,"unique_customers_targeted":12098,"coverage_pct_rounded":51.6,"baseline_arpu_rounded":150641084,"gross_lift_deduplicated_rounded":5397550,"total_cost":96544,"net_gain_rounded":5301006,"growth_vs_baseline_pct_rounded":3.519,"budget_used_pct":96.544,"budget_remaining_after_pilots":85100,"budget_remaining_after_all_campaigns":3456,"risk_score_pct_mock":0.0,"distinct_tested_hypotheses":10,"distinct_tested_cells":6,"named_cells_in_log":17,"planner_estimate_total_sum_rounded":3212856},"contact_quarter_moment":{"title":"A quarter of contact capacity spent learning","pilot_contacts":3725,"contact_capacity":15000,"share_pct":24.833333333333332,"pilot_budget_share_pct":14.9,"max_policy_contacts":3750,"unused_policy_allowance_contacts":25,"safe_script":"Nineteen pilots used 3,725 contact events — 24.8% of contact capacity — and 14,900 synthetic budget units. That leaves 11,275 contacts for the final plan.","unsupported":"The log does not show a quarter of revenue, a 25% revenue increase, or 25% of money spent on pilots."},"known_cell_keys":["tariff_10/LOW","tariff_10/MID","tariff_11/LOW","tariff_11/MID","tariff_12/MID","tariff_13/LOW","tariff_13/MID","tariff_14/LOW","tariff_14/MID","tariff_15/MID","tariff_3/MID","tariff_4/LOW","tariff_4/MID","tariff_8/HIGH","tariff_8/LOW","tariff_8/MID","tariff_9/MID"],"log_only_map_rows":["tariff_10/LOW","tariff_10/MID","tariff_11/LOW","tariff_11/MID","tariff_12/MID","tariff_13/LOW","tariff_13/MID","tariff_14/LOW","tariff_14/MID","tariff_15/MID","tariff_3/MID","tariff_4/LOW","tariff_4/MID","tariff_8/HIGH","tariff_8/LOW","tariff_8/MID","tariff_9/MID","Unnamed eligible cell 1","Unnamed eligible cell 2","Unnamed eligible cell 3","Unnamed eligible cell 4","Unnamed eligible cell 5","Unnamed eligible cell 6","Unnamed eligible cell 7","Unnamed eligible cell 8","Unnamed eligible cell 9","Unnamed eligible cell 10"],"uncertainty_examples":[{"cell_key":"tariff_8/HIGH","target_tariff":"tariff_20","first_pilot":7,"last_direct_pilot":14,"first_sd":0.065,"last_sd":0.031,"relative_sd_reduction_pct":52.307692307692314,"title":"Repeat measurement narrows this offer’s uncertainty","caveat":"Measured from first logged posterior for this offer, not from initial prior. Other hypotheses’ SDs are not logged."},{"cell_key":"tariff_8/HIGH","target_tariff":"tariff_20","pilot":12,"observation":-0.08,"mean_before":0.062,"mean_after":0.037,"sd_before":0.04,"sd_after":0.036,"title":"A disappointing pilot changes the decision evidence"}],"presentation_caveats":["Prototype analyst console; replay of an existing synthetic mock evaluation, not a live production run.","The logging reveals observations and estimates, not private chain-of-thought. Say watch the agent update, test, and plan.","Log-only matrix state must not fabricate540initial beliefs or values for unobserved cells. Untested/unlogged is neutral.","Final campaign evidence links are exact transition matches in this log, not an assertion that those pilots alone caused the campaign.","A pilot with negative noisy observation can still have positive retrospective true mock gross; do not conflate the two.","Do not infer chronological revenue accumulation by adding per-campaign gross: unique subscribers are deduplicated at portfolio scoring.","The printed remaining budget85,100is the post-pilot environment balance. Final scorer spend is96,544and final unused balance3,456.","The high8-to20push planner total and contacts are not perfectly aligned with executed counts: a previously verified audit found planned2,417vs scored2,871. Use actual scored contacts and label planner estimate clearly.","Exact final per-campaign confidence percentages and full counterfactual ranking are not available in the recorded text log."],"raw_log":"[agent] ячеек: 27, гипотез для разведки: 540\n[agent] пилот tariff_4/MID → tariff_8 n=200: наблюдали +0.149, оценка +0.176 → +0.152 ± 0.080; доверие к истории β=0.72 b=-0.001 τ=0.087 ρ=0.70\n[agent] пилот tariff_13/MID → tariff_8 n=200: наблюдали +0.322, оценка +0.183 → +0.306 ± 0.080; доверие к истории β=0.86 b=+0.001 τ=0.081 ρ=0.62\n[agent] пилот tariff_8/HIGH → tariff_14 n=200: наблюдали -0.161, оценка +0.011 → -0.104 ± 0.070; доверие к истории β=0.86 b=-0.007 τ=0.082 ρ=0.62\n[agent] пилот tariff_8/HIGH → tariff_19 n=200: наблюдали -0.108, оценка -0.000 → -0.069 ± 0.069; доверие к истории β=0.87 b=-0.012 τ=0.074 ρ=0.62\n[agent] пилот tariff_8/LOW → tariff_9 n=200: наблюдали +0.455, оценка +0.382 → +0.451 ± 0.082; доверие к истории β=0.94 b=-0.013 τ=0.065 ρ=0.46\n[agent] пилот tariff_8/MID → tariff_10 n=200: наблюдали +0.095, оценка +0.077 → +0.086 ± 0.057; доверие к истории β=0.96 b=-0.012 τ=0.054 ρ=0.41\n[agent] пилот tariff_8/HIGH → tariff_20 n=200: наблюдали +0.081, оценка -0.008 → +0.043 ± 0.065; доверие к истории β=0.95 b=-0.008 τ=0.049 ρ=0.41\n[agent] пилот tariff_8/HIGH → tariff_20 n=200: наблюдали +0.072, оценка +0.043 → +0.054 ± 0.052; доверие к истории β=0.95 b=-0.007 τ=0.049 ρ=0.41\n[agent] пилот tariff_8/HIGH → tariff_20 n=200: наблюдали +0.102, оценка +0.054 → +0.067 ± 0.045; доверие к истории β=0.94 b=-0.006 τ=0.049 ρ=0.41\n[agent] пилот tariff_8/HIGH → tariff_20 n=200: наблюдали +0.045, оценка +0.067 → +0.062 ± 0.040; доверие к истории β=0.94 b=-0.006 τ=0.049 ρ=0.41\n[agent] пилот tariff_13/LOW → tariff_8 n=125: наблюдали +0.615, оценка +0.468 → +0.596 ± 0.101; доверие к истории β=1.00 b=-0.007 τ=0.046 ρ=0.33\n[agent] пилот tariff_8/HIGH → tariff_20 n=200: наблюдали -0.080, оценка +0.062 → +0.037 ± 0.036; доверие к истории β=1.00 b=-0.009 τ=0.044 ρ=0.33\n[agent] пилот tariff_8/HIGH → tariff_20 n=200: наблюдали -0.000, оценка +0.037 → +0.031 ± 0.033; доверие к истории β=1.00 b=-0.010 τ=0.043 ρ=0.33\n[agent] пилот tariff_8/HIGH → tariff_20 n=200: наблюдали -0.012, оценка +0.031 → +0.026 ± 0.031; доверие к истории β=1.01 b=-0.010 τ=0.043 ρ=0.33\n[agent] пилот tariff_8/HIGH → tariff_18 n=200: наблюдали +0.109, оценка -0.008 → +0.057 ± 0.064; доверие к истории β=0.99 b=-0.005 τ=0.041 ρ=0.33\n[agent] пилот tariff_8/HIGH → tariff_18 n=200: наблюдали -0.012, оценка +0.057 → +0.032 ± 0.051; доверие к истории β=1.00 b=-0.007 τ=0.039 ρ=0.33\n[agent] пилот tariff_8/HIGH → tariff_18 n=200: наблюдали -0.029, оценка +0.032 → +0.016 ± 0.044; доверие к истории β=1.00 b=-0.008 τ=0.038 ρ=0.33\n[agent] пилот tariff_8/HIGH → tariff_5 n=200: наблюдали +0.047, оценка -0.008 → +0.021 ± 0.063; доверие к истории β=1.00 b=-0.006 τ=0.035 ρ=0.32\n[agent] пилот tariff_8/HIGH → tariff_5 n=200: наблюдали +0.036, оценка +0.021 → +0.026 ± 0.051; доверие к истории β=0.99 b=-0.006 τ=0.035 ρ=0.32\n[agent] кампания low_tariff_13_to_tariff_8_digital_ads: ~1,246/контакт, ~312,657 итого\n[agent] кампания mid_tariff_13_tariff_3_tariff_12_tariff_15_tariff_9_to_tariff_8_digital_ads: ~744/контакт, ~1,189,649 итого\n[agent] кампания low_tariff_8_tariff_14_tariff_4_to_tariff_9_digital_ads: ~714/контакт, ~704,665 итого\n[agent] кампания mid_tariff_4_tariff_11_to_tariff_8_sms: ~280/контакт, ~473,432 итого\n[agent] кампания low_tariff_10_to_tariff_9_sms: ~169/контакт, ~62,511 итого\n[agent] кампания mid_tariff_8_to_tariff_10_sms: ~127/контакт, ~217,961 итого\n[agent] кампания low_tariff_11_to_tariff_8_sms: ~126/контакт, ~48,639 итого\n[agent] кампания mid_tariff_10_to_tariff_11_sms: ~85/контакт, ~55,139 итого\n[agent] кампания mid_tariff_14_to_tariff_9_push: ~63/контакт, ~47,936 итого\n[agent] кампания high_tariff_8_to_tariff_20_push: ~41/контакт, ~100,267 итого\n=== Результат команды: local ===\nСтатус: PASS\nBaseline ARPU (без кампаний):      150,641,084\nПрирост ARPU (gross):                5,397,550\nЗатраты на коммуникацию:                96,544\nЧИСТЫЙ РЕЗУЛЬТАТ (net):              5,301,006   (+3.519% к baseline)\nARPU после кампаний:               155,942,090\n\nКампаний: 29  |  контактов: 15,000  |  уникальных абонентов: 12,098 (51.6%)\nСредний чистый прирост на абонента: 438.2\nROI (gross lift / затраты): 55.91\nRisk score (% абонентов с отрицательным эффектом): 0.0%\nБюджет: 96,544 из 100,000 у.е. (96.5%)\n\nПо кампаниям (gross, до дедупликации между кампаниями):\n  - pilot_1 [sms]: контактов=200  cost=800  gross_lift=145,131  negative=0\n  - pilot_2 [sms]: контактов=200  cost=800  gross_lift=161,060  negative=0\n  - pilot_3 [sms]: контактов=200  cost=800  gross_lift=8,982  negative=0\n  - pilot_4 [sms]: контактов=200  cost=800  gross_lift=6,104  negative=0\n  - pilot_5 [sms]: контактов=200  cost=800  gross_lift=182,224  negative=0\n  - pilot_6 [sms]: контактов=200  cost=800  gross_lift=59,293  negative=0\n  - pilot_7 [sms]: контактов=200  cost=800  gross_lift=4,150  negative=0\n  - pilot_8 [sms]: контактов=200  cost=800  gross_lift=4,068  negative=0\n  - pilot_9 [sms]: контактов=200  cost=800  gross_lift=3,907  negative=0\n  - pilot_10 [sms]: контактов=200  cost=800  gross_lift=3,878  negative=0\n  - pilot_11 [sms]: контактов=125  cost=500  gross_lift=145,228  negative=0\n  - pilot_12 [sms]: контактов=200  cost=800  gross_lift=3,971  negative=0\n  - pilot_13 [sms]: контактов=200  cost=800  gross_lift=4,121  negative=0\n  - pilot_14 [sms]: контактов=200  cost=800  gross_lift=4,031  negative=0\n  - pilot_15 [sms]: контактов=200  cost=800  gross_lift=2,013  negative=0\n  - pilot_16 [sms]: контактов=200  cost=800  gross_lift=1,987  negative=0\n  - pilot_17 [sms]: контактов=200  cost=800  gross_lift=2,007  negative=0\n  - pilot_18 [sms]: контактов=200  cost=800  gross_lift=0  negative=0\n  - pilot_19 [sms]: контактов=200  cost=800  gross_lift=0  negative=0\n  - low_tariff_13_to_tariff_8_digital_ads [digital_ads]: контактов=251  cost=5,522  gross_lift=369,062  negative=0\n  - mid_tariff_13_tariff_3_tariff_12_tariff_15_tariff_9_to_tariff_8_digital_ads [digital_ads]: контактов=1,598  cost=35,156  gross_lift=1,623,083  negative=0\n  - low_tariff_8_tariff_14_tariff_4_to_tariff_9_digital_ads [digital_ads]: контактов=987  cost=21,714  gross_lift=1,141,237  negative=0\n  - mid_tariff_4_tariff_11_to_tariff_8_sms [sms]: контактов=1,691  cost=6,764  gross_lift=1,040,362  negative=0\n  - low_tariff_10_to_tariff_9_sms [sms]: контактов=370  cost=1,480  gross_lift=163,512  negative=0\n  - mid_tariff_8_to_tariff_10_sms [sms]: контактов=1,720  cost=6,880  gross_lift=504,524  negative=0\n  - low_tariff_11_to_tariff_8_sms [sms]: контактов=387  cost=1,548  gross_lift=196,589  negative=0\n  - mid_tariff_10_to_tariff_11_sms [sms]: контактов=645  cost=2,580  gross_lift=192,631  negative=0\n  - mid_tariff_14_to_tariff_9_push [push]: контактов=755  cost=0  gross_lift=98,120  negative=0\n  - high_tariff_8_to_tariff_20_push [push]: контактов=2,871  cost=0  gross_lift=43,762  negative=0  [обрезано общим лимитом охвата]\n\nПилотов проведено: 19 из 20\nОсталось бюджета: 85,100 из 100,000\nОсталось охвата:  11,275 из 15,000\n"}</script>
+<script>(function (root, factory) {
+  'use strict';
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.CampaignLaunchEngine = factory();
+}(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  'use strict';
+
+  // This engine only changes local DEMO state. No networking or delivery exists.
+  var VERSION = 1;
+  var EVENT_LIMIT = 200;
+  var MAX_TIME = Number.MAX_SAFE_INTEGER - 100000;
+  var ROW_STATES = ['queued', 'simulating', 'simulated', 'cancelled'];
+  var EVENT_TYPES = ['run_started', 'campaign_simulating', 'campaign_simulated',
+    'campaign_cancelled', 'run_cancelled', 'run_complete', 'run_retried'];
+
+  function fail(message) { throw new Error('Invalid demo state: ' + message); }
+  function isObject(value) { return !!value && typeof value === 'object' && !Array.isArray(value); }
+  function integer(value, min, max) {
+    return Number.isSafeInteger(value) && value >= min && value <= max;
+  }
+  function timestamp(value) {
+    if (!integer(value, 0, MAX_TIME)) fail('timestamp must be a safe nonnegative integer');
+    return value;
+  }
+  function clone(value) { return JSON.parse(JSON.stringify(value)); }
+  function freeze(value) {
+    if (value && typeof value === 'object') {
+      Object.keys(value).forEach(function (key) { freeze(value[key]); });
+      Object.freeze(value);
+    }
+    return value;
+  }
+  function exactKeys(value, keys) {
+    if (!isObject(value)) return false;
+    var actual = Object.keys(value).sort();
+    return actual.join('|') === keys.slice().sort().join('|');
+  }
+  function same(a, b) { return JSON.stringify(a) === JSON.stringify(b); }
+  function eventMessage(type, index) {
+    if (type === 'run_started') return 'DEMO simulation started. No customers or providers are contacted.';
+    if (type === 'campaign_simulating') return 'Campaign ' + index + ' is simulating in this browser only.';
+    if (type === 'campaign_simulated') return 'Campaign ' + index + ' marked simulated; no delivery occurred.';
+    if (type === 'campaign_cancelled') return 'Campaign ' + index + ' demo simulation cancelled.';
+    if (type === 'run_cancelled') return 'DEMO simulation cancelled. Already simulated rows are retained.';
+    if (type === 'run_complete') return 'DEMO simulation complete. These are simulated contacts, not deliveries.';
+    if (type === 'run_retried') return 'Cancelled demo rows requeued. Previously simulated rows will not run again.';
+    fail('unknown event');
+  }
+  function normalizedCampaigns(campaigns) {
+    if (!Array.isArray(campaigns) || !campaigns.length || campaigns.length > 100) fail('campaign list');
+    var ids = new Set();
+    var indices = new Set();
+    return campaigns.map(function (campaign) {
+      if (!isObject(campaign) || !isObject(campaign.scored)) fail('official campaign record');
+      if (typeof campaign.id !== 'string' || !/^[A-Za-z0-9_-]{1,240}$/.test(campaign.id)) fail('official campaign ID');
+      if (!integer(campaign.index, 1, 100) || indices.has(campaign.index) || ids.has(campaign.id)) fail('duplicate campaign');
+      if (typeof campaign.channel !== 'string' || !/^[a-z][a-z0-9_]{0,39}$/.test(campaign.channel)) fail('official channel');
+      if (!integer(campaign.scored.contacts, 1, 1000000) || !integer(campaign.scored.cost, 0, 1000000000)) fail('official audience or cost');
+      ids.add(campaign.id);
+      indices.add(campaign.index);
+      return { campaignId: campaign.id, index: campaign.index, channel: campaign.channel,
+        contacts: campaign.scored.contacts, cost: campaign.scored.cost };
+    });
+  }
+  function summary(official, run) {
+    var value = { totalCampaigns: official.length,
+      totalContacts: official.reduce(function (n, campaign) { return n + campaign.contacts; }, 0),
+      simulatedCampaigns: 0, simulatedContacts: 0, pendingCampaigns: 0, pendingContacts: 0,
+      cancelledCampaigns: 0, cancelledContacts: 0, queuedCampaigns: 0, simulatingCampaigns: 0 };
+    if (run) run.campaigns.forEach(function (row) {
+      if (row.status === 'simulated') { value.simulatedCampaigns++; value.simulatedContacts += row.contacts; }
+      else if (row.status === 'cancelled') { value.cancelledCampaigns++; value.cancelledContacts += row.contacts; }
+      else {
+        value.pendingCampaigns++; value.pendingContacts += row.contacts;
+        if (row.status === 'queued') value.queuedCampaigns++;
+        else value.simulatingCampaigns++;
+      }
+    });
+    return value;
+  }
+  function schedule(row, at, position, attempt) {
+    row.status = 'queued';
+    row.queuedAt = at;
+    row.queuePosition = position;
+    row.beginsAt = at + 400 + position * 700;
+    row.completesAt = row.beginsAt + 2200 + (position % 3) * 350;
+    row.simulatedAt = null;
+    row.cancelledAt = null;
+    row.attempt = attempt;
+  }
+
+  function CampaignLaunchEngine(campaigns, planFingerprint, persistedSnapshot) {
+    if (!(this instanceof CampaignLaunchEngine)) return new CampaignLaunchEngine(campaigns, planFingerprint, persistedSnapshot);
+    if (typeof planFingerprint !== 'string' || !/^[A-Za-z0-9_.:-]{1,160}$/.test(planFingerprint)) fail('plan fingerprint');
+    this._official = freeze(normalizedCampaigns(campaigns));
+    this._planKey = 'pallipalli-demo-v1:' + planFingerprint;
+    this._run = null;
+    if (persistedSnapshot !== undefined && persistedSnapshot !== null) this.restore(persistedSnapshot);
+  }
+
+  CampaignLaunchEngine.prototype.getSnapshot = function () {
+    return freeze(clone({ version: VERSION, mode: 'demo', planKey: this._planKey,
+      run: this._run, summary: summary(this._official, this._run) }));
+  };
+  CampaignLaunchEngine.prototype.getSummary = function () {
+    return freeze(summary(this._official, this._run));
+  };
+  CampaignLaunchEngine.prototype._append = function (type, at, row) {
+    var sequence = this._run.nextSequence++;
+    this._run.events.push({ id: this._run.id + ':event:' + sequence, sequence: sequence,
+      at: at, type: type, campaignId: row ? row.campaignId : null,
+      message: eventMessage(type, row ? row.index : null) });
+    if (this._run.events.length > EVENT_LIMIT) this._run.events.splice(0, this._run.events.length - EVENT_LIMIT);
+  };
+  CampaignLaunchEngine.prototype.start = function (now) {
+    timestamp(now);
+    if (this._run) return this._run.status === 'running' ? this.advance(now) : this.getSnapshot();
+    this._run = { id: 'demo-' + now, status: 'running', startedAt: now, updatedAt: now,
+      completedAt: null, attempt: 1, campaigns: this._official.map(function (official, position) {
+        var row = clone(official);
+        schedule(row, now, position, 1);
+        return row;
+      }), events: [], nextSequence: 1 };
+    this._append('run_started', now, null);
+    return this.getSnapshot();
+  };
+  CampaignLaunchEngine.prototype.advance = function (now) {
+    timestamp(now);
+    if (!this._run || this._run.status !== 'running') return this.getSnapshot();
+    now = Math.max(now, this._run.updatedAt);
+    var due = [];
+    this._run.campaigns.forEach(function (row, position) {
+      if (row.status === 'queued' && row.beginsAt <= now) due.push({ type: 'campaign_simulating', at: row.beginsAt, row: row, position: position, order: 0 });
+      if ((row.status === 'queued' || row.status === 'simulating') && row.completesAt <= now) due.push({ type: 'campaign_simulated', at: row.completesAt, row: row, position: position, order: 1 });
+    });
+    due.sort(function (a, b) { return a.at - b.at || a.order - b.order || a.position - b.position; });
+    due.forEach(function (event) {
+      if (event.type === 'campaign_simulating') event.row.status = 'simulating';
+      else { event.row.status = 'simulated'; event.row.simulatedAt = event.at; }
+      this._append(event.type, event.at, event.row);
+    }, this);
+    this._run.updatedAt = now;
+    if (this._run.campaigns.every(function (row) { return row.status === 'simulated'; })) {
+      this._run.status = 'complete';
+      this._run.completedAt = Math.max.apply(null, this._run.campaigns.map(function (row) { return row.simulatedAt; }));
+      this._append('run_complete', this._run.completedAt, null);
+    }
+    return this.getSnapshot();
+  };
+  CampaignLaunchEngine.prototype.cancel = function (now) {
+    timestamp(now);
+    this.advance(now);
+    if (!this._run || this._run.status !== 'running') return this.getSnapshot();
+    now = Math.max(now, this._run.updatedAt);
+    this._run.campaigns.forEach(function (row) {
+      if (row.status === 'queued' || row.status === 'simulating') {
+        row.status = 'cancelled';
+        row.cancelledAt = now;
+        this._append('campaign_cancelled', now, row);
+      }
+    }, this);
+    this._run.status = 'cancelled';
+    this._run.updatedAt = now;
+    this._append('run_cancelled', now, null);
+    return this.getSnapshot();
+  };
+  CampaignLaunchEngine.prototype.retryCancelled = function (now) {
+    timestamp(now);
+    if (!this._run || this._run.status !== 'cancelled') return this.getSnapshot();
+    now = Math.max(now, this._run.updatedAt);
+    this._run.attempt++;
+    var position = 0;
+    this._run.campaigns.forEach(function (row) {
+      if (row.status === 'cancelled') schedule(row, now, position++, this._run.attempt);
+    }, this);
+    this._run.status = 'running';
+    this._run.updatedAt = now;
+    this._run.completedAt = null;
+    this._append('run_retried', now, null);
+    return this.getSnapshot();
+  };
+  CampaignLaunchEngine.prototype.reset = function () {
+    this._run = null;
+    return this.getSnapshot();
+  };
+
+  CampaignLaunchEngine.prototype.restore = function (snapshot) {
+    if (!exactKeys(snapshot, ['version', 'mode', 'planKey', 'run', 'summary']) || snapshot.version !== VERSION || snapshot.mode !== 'demo' || snapshot.planKey !== this._planKey) fail('version, mode or plan mismatch');
+    var candidate;
+    try { candidate = clone(snapshot); } catch (_error) { fail('snapshot is not serializable'); }
+    var run = candidate.run;
+    if (run !== null) {
+      if (!exactKeys(run, ['id', 'status', 'startedAt', 'updatedAt', 'completedAt', 'attempt', 'campaigns', 'events', 'nextSequence'])) fail('run fields');
+      timestamp(run.startedAt); timestamp(run.updatedAt);
+      if (run.updatedAt < run.startedAt || run.id !== 'demo-' + run.startedAt || !integer(run.attempt, 1, 1000000)) fail('run identity or times');
+      if (['running', 'complete', 'cancelled'].indexOf(run.status) < 0) fail('run status');
+      if (!Array.isArray(run.campaigns) || run.campaigns.length !== this._official.length) fail('campaign count');
+      var rowMap = new Map();
+      run.campaigns.forEach(function (row, position) {
+        var official = this._official[position];
+        if (!exactKeys(row, ['campaignId', 'index', 'channel', 'contacts', 'cost', 'status', 'queuedAt', 'queuePosition', 'beginsAt', 'completesAt', 'simulatedAt', 'cancelledAt', 'attempt'])) fail('campaign fields');
+        ['campaignId', 'index', 'channel', 'contacts', 'cost'].forEach(function (key) {
+          if (row[key] !== official[key]) fail('official campaign aggregate mismatch');
+        });
+        if (ROW_STATES.indexOf(row.status) < 0 || !integer(row.attempt, 1, run.attempt) || !integer(row.queuePosition, 0, run.campaigns.length - 1)) fail('campaign status or attempt');
+        timestamp(row.queuedAt); timestamp(row.beginsAt); timestamp(row.completesAt);
+        if (row.queuedAt < run.startedAt || row.queuedAt > run.updatedAt || row.beginsAt !== row.queuedAt + 400 + row.queuePosition * 700 || row.completesAt !== row.beginsAt + 2200 + (row.queuePosition % 3) * 350) fail('campaign schedule');
+        if (row.attempt === 1 && (row.queuedAt !== run.startedAt || row.queuePosition !== position)) fail('initial campaign schedule');
+        if (row.status === 'simulated') {
+          if (row.simulatedAt !== row.completesAt || row.simulatedAt > run.updatedAt || row.cancelledAt !== null) fail('simulated checkpoint');
+        } else {
+          if (row.simulatedAt !== null) fail('unsimulated row has simulated timestamp');
+          if (row.status === 'cancelled') {
+            timestamp(row.cancelledAt);
+            if (row.cancelledAt < row.queuedAt || row.cancelledAt >= row.completesAt || row.cancelledAt > run.updatedAt) fail('cancellation checkpoint');
+          } else {
+            if (row.cancelledAt !== null) fail('active row has cancellation timestamp');
+            if (row.status === 'queued' && run.updatedAt >= row.beginsAt) fail('queued row is overdue');
+            if (row.status === 'simulating' && (run.updatedAt < row.beginsAt || run.updatedAt >= row.completesAt)) fail('simulating checkpoint');
+          }
+        }
+        rowMap.set(row.campaignId, row);
+      }, this);
+      var allSimulated = run.campaigns.every(function (row) { return row.status === 'simulated'; });
+      var anyPending = run.campaigns.some(function (row) { return row.status === 'queued' || row.status === 'simulating'; });
+      var anyCancelled = run.campaigns.some(function (row) { return row.status === 'cancelled'; });
+      if ((run.status === 'complete' && (!allSimulated || run.completedAt !== Math.max.apply(null, run.campaigns.map(function (row) { return row.simulatedAt; })))) ||
+          (run.status !== 'complete' && run.completedAt !== null) ||
+          (run.status === 'running' && (!anyPending || anyCancelled)) ||
+          (run.status === 'cancelled' && (anyPending || !anyCancelled))) fail('inconsistent run status');
+      if (!Array.isArray(run.events) || !run.events.length || run.events.length > EVENT_LIMIT || !integer(run.nextSequence, 2, Number.MAX_SAFE_INTEGER)) fail('audit log bounds');
+      var previousSequence = run.events[0].sequence - 1;
+      var previousAt = run.startedAt;
+      var simulated = new Set();
+      run.events.forEach(function (event) {
+        if (!exactKeys(event, ['id', 'sequence', 'at', 'type', 'campaignId', 'message']) || !integer(event.sequence, 1, Number.MAX_SAFE_INTEGER) || event.sequence !== previousSequence + 1 || event.id !== run.id + ':event:' + event.sequence || EVENT_TYPES.indexOf(event.type) < 0) fail('audit identity or order');
+        timestamp(event.at);
+        if (event.at < previousAt || event.at > run.updatedAt) fail('audit time order');
+        var row = event.campaignId === null ? null : rowMap.get(event.campaignId);
+        if (event.type.indexOf('campaign_') === 0 ? !row : event.campaignId !== null) fail('audit campaign ID');
+        if (event.message !== eventMessage(event.type, row ? row.index : null)) fail('audit message');
+        if (event.type === 'campaign_simulated') {
+          if (simulated.has(event.campaignId) || row.status !== 'simulated' || row.simulatedAt !== event.at) fail('duplicate or inconsistent simulated event');
+          simulated.add(event.campaignId);
+        }
+        previousSequence = event.sequence;
+        previousAt = event.at;
+      });
+      if (run.nextSequence !== previousSequence + 1) fail('next audit sequence');
+      if (run.events[0].sequence === 1 && (run.events[0].type !== 'run_started' || run.events[0].at !== run.startedAt)) fail('initial audit event');
+      var last = run.events[run.events.length - 1];
+      if (run.status === 'complete' && (last.type !== 'run_complete' || last.at !== run.completedAt)) fail('completion audit');
+      if (run.status === 'cancelled' && (last.type !== 'run_cancelled' || last.at !== run.updatedAt)) fail('cancellation audit');
+    }
+    if (!same(candidate.summary, summary(this._official, run))) fail('summary mismatch');
+    this._run = run;
+    return this.getSnapshot();
+  };
+
+  CampaignLaunchEngine.VERSION = VERSION;
+  CampaignLaunchEngine.EVENT_LIMIT = EVENT_LIMIT;
+  return CampaignLaunchEngine;
+}));
+</script>
+<script>
+(()=>{
+'use strict';
+const D=JSON.parse(document.getElementById('console-data').textContent);
+const $=id=>document.getElementById(id),fmt=n=>Math.round(n).toLocaleString('en-US'),sign=(n,k=3)=>(n>=0?'+':'')+Number(n).toFixed(k),short=t=>String(t).replace('tariff_','');
+const REPLAY_DURATION=10,REPLAY_SCALE=REPLAY_DURATION/40,QUARTER_START=26.5*REPLAY_SCALE,FINAL_START=29*REPLAY_SCALE,RESULT_TIME=35*REPLAY_SCALE;
+const PILOT_TIMES=[3,4.2,5.4,6.6,7.8,9,10.5,12,13.5,15,16.3,17.6,18.9,20.2,21.5,22.6,23.7,24.8,25.9].map(t=>t*REPLAY_SCALE);
+const FINAL_TIMES=D.campaigns.map((_,i)=>(29+i*.6)*REPLAY_SCALE),STOPS=[0,...PILOT_TIMES,27*REPLAY_SCALE,...FINAL_TIMES,RESULT_TIME,REPLAY_DURATION];
+const rows=D.log_only_map_rows,tariffs=Array.from({length:21},(_,i)=>'tariff_'+(i+1));
+let time=0,playing=false,lastFrame=0,speed=1,tab='replay',selectedCampaign=0,lastEventKey='',slide=location.pathname.endsWith('slide6.html')||location.hash.includes('slide')||new URLSearchParams(location.search).get('slide')==='1';
+let persistTimer=0;
+function setSlide(value){slide=value;document.body.classList.toggle('slide-mode',slide);$('slide-toggle').textContent=slide?'Standard view':'Compact view';requestAnimationFrame(render);}
+function current(){const p=D.pilots.filter((_,i)=>time+1e-5>=PILOT_TIMES[i]);const c=D.campaigns.filter((_,i)=>time+1e-5>=FINAL_TIMES[i]);return{pilots:p,campaigns:c,last:p.at(-1),cost:p.reduce((s,x)=>s+x.cost,0)+c.reduce((s,x)=>s+x.scored.cost,0),contacts:p.reduce((s,x)=>s+x.sample_size,0)+c.reduce((s,x)=>s+x.scored.contacts,0),final:time>=RESULT_TIME,quarter:time>=QUARTER_START&&time<FINAL_START};}
+function setPlaying(value){playing=value&&time<REPLAY_DURATION;$('play').textContent=playing?'Pause':'Play replay';lastFrame=0;if(playing)requestAnimationFrame(tick);}
+function seek(value,pause=true){time=Math.max(0,Math.min(REPLAY_DURATION,value));if(pause)setPlaying(false);render();}
+function step(direction){const stop=direction>0?STOPS.find(x=>x>time+.015):[...STOPS].reverse().find(x=>x<time-.015);seek(stop??(direction>0?REPLAY_DURATION:0));}
+function tick(stamp){if(!playing)return;if(lastFrame)time=Math.min(REPLAY_DURATION,time+(stamp-lastFrame)/1000*speed);lastFrame=stamp;render();if(time>=REPLAY_DURATION)setPlaying(false);else requestAnimationFrame(tick);}
+function setTab(value){if(!['replay','plan','execution'].includes(value))return;tab=value;if(tab!=='replay')setPlaying(false);['replay','plan','execution'].forEach(v=>{$(v+'-view').hidden=v!==tab;$('tab-'+v).setAttribute('aria-selected',String(v===tab));});if(tab==='replay')requestAnimationFrame(render);else if(tab==='plan')renderPlan();else renderCampaignLaunch();const hash=tab==='plan'?(workspaceView==='map'?'#map':'#plan'):'#'+tab;history.replaceState(null,'',hash);window.scrollTo({top:0,behavior:'auto'});}
+function routeConsole(){const hash=location.hash;if(hash==='#execution'||hash==='#launch')setTab('execution');else if(hash==='#map'||hash==='#plan'){workspaceView=hash==='#map'?'map':'table';setTab('plan');}else if(hash==='#replay'||!hash)setTab('replay');}
+function render(){const s=current();$('money-value').innerHTML=fmt(s.cost)+' <span>/ 100,000</span>';$('contacts-value').innerHTML=fmt(s.contacts)+' <span>/ 15,000</span>';$('counts-value').textContent=s.pilots.length+' / '+s.campaigns.length;$('money-fill').style.width=s.cost/1000+'%';$('contacts-fill').style.width=s.contacts/150+'%';$('count-note').textContent=s.final?'19 pilots + 10 final campaigns':s.quarter?'3,725 learning contacts · 14,900 cost':'20 pilots · 10 finals maximum';$('timeline').value=time;$('time-label').textContent='0:'+String(Math.floor(time)).padStart(2,'0')+' / 0:'+String(REPLAY_DURATION).padStart(2,'0');renderEvent(s);renderMatrix(s);renderChart(s);for(const [key,id] of [['beta','trust-beta'],['bias','trust-bias'],['tau','trust-tau'],['rho','trust-rho']])$(id).textContent=s.last?(key==='bias'?sign(s.last.trust_after[key]):s.last.trust_after[key].toFixed(key==='beta'||key==='rho'?2:3)):'—';}
+function renderEvent(s){let key=s.final?'final':s.campaigns.length?'campaign'+s.campaigns.length:s.quarter?'quarter':s.last?'pilot'+s.last.index:'intro';if(key===lastEventKey)return;lastEventKey=key;const el=$('event-content');$('event-panel').classList.remove('stage-flash');void $('event-panel').offsetWidth;$('event-panel').classList.add('stage-flash');
+if(s.final){$('phase-heading').textContent='Learning becomes a 10-campaign plan.';$('phase-subtitle').textContent='The existing evaluation, complete. Switch to Plan for the evidence.';$('event-kicker').textContent='Final scored result · synthetic units';el.innerHTML='<div class="final-result">+5,301,006</div><div class="event-body">Net modeled ARPU gain after all contact costs.<br/><strong>+3.519%</strong> against the synthetic baseline.</div><div class="event-stats"><div><small>Unique people</small><strong>12,098</strong></div><div><small>Budget left</small><strong>3,456</strong></div><div><small>Final campaigns</small><strong>10</strong></div></div><div class="effect-line">Replay complete. <button class="ghost small" id="inspect-plan">Inspect the plan →</button></div>';$('inspect-plan').addEventListener('click',()=>setTab('plan'));return;}
+if(s.campaigns.length){const c=s.campaigns.at(-1);$('phase-heading').textContent='Commit the remaining resources.';$('phase-subtitle').textContent='Campaigns are revealed in their recorded scoring order.';$('event-kicker').textContent='Final campaign '+c.index+' / 10';el.innerHTML='<div class="event-title">'+c.segment+' · '+c.source_tariffs.map(short).join(', ')+' → '+short(c.target_tariff)+'</div><p class="event-body">'+channel(c.channel)+' · actual scored, capped audience</p><div class="event-stats"><div><small>Contacts</small><strong>'+fmt(c.scored.contacts)+'</strong></div><div><small>Cost</small><strong>'+fmt(c.scored.cost)+'</strong></div><div><small>Planner estimate*</small><strong>'+fmt(c.planner_estimate_total_rounded)+'</strong></div></div><div class="effect-line">* Risk-adjusted proxy; not attributed scored profit.</div>';return;}
+if(s.quarter){$('phase-heading').textContent='A quarter of contact capacity, spent learning.';$('phase-subtitle').textContent='A limited experiment allowance leaves room to act.';$('event-kicker').textContent='Exploration closes after 19 pilots';el.innerHTML='<div class="quarter-result">24.8%</div><div class="event-body"><strong>3,725 of 15,000 contact events.</strong><br/>Pilots spent 14,900, or 14.9% of the money allowance.</div><div class="event-stats"><div><small>Final contact room</small><strong>11,275</strong></div><div><small>Money left</small><strong>85,100</strong></div><div><small>Unused pilot room</small><strong>25 contacts</strong></div></div>';return;}
+if(s.last){const p=s.last;$('phase-heading').textContent=p.index===3?'A noisy surprise changes the belief.':p.index>=7&&p.index<=14?'Recheck a promising, uncertain offer.':'Test. Observe. Update the next decision.';$('phase-subtitle').textContent='Only observations and checkpoints printed in the existing run are replayed.';$('event-kicker').textContent='Pilot '+String(p.index).padStart(2,'0')+' / 19 · '+p.sample_size+' SMS contacts';el.innerHTML='<div class="event-title">'+p.segment+' · '+short(p.source_tariff)+' → '+short(p.target_tariff)+'</div><p class="event-body">Belief '+sign(p.mean_before)+' → <strong>'+sign(p.mean_after)+'</strong><br/>The shared history model is recalibrated after feedback.</p><div class="event-stats"><div><small>Observed effect*</small><strong style="color:'+(p.observed_normalized_effect<0?'var(--red)':'var(--green)')+'">'+sign(p.observed_normalized_effect)+'</strong></div><div><small>Checkpoint ±1σ</small><strong>'+p.posterior_sd_after.toFixed(3)+'</strong></div><div><small>Pilot cost</small><strong>'+fmt(p.cost)+'</strong></div></div><div class="effect-line">* Channel-normalized noisy ratio; not profit or conversion.</div>';return;}
+$('phase-heading').textContent='540 hypotheses. One limited budget.';$('phase-subtitle').textContent='Watch observations change beliefs, then become a campaign plan.';$('event-kicker').textContent='A fixed record, replayed slowly';el.innerHTML='<div class="event-title">What is worth testing?</div><p class="event-body">27 audience cells. 21 tariffs. Each cell can consider 20 alternatives to its current tariff.</p><div class="event-stats"><div><small>Hypotheses</small><strong>540</strong></div><div><small>Contact limit</small><strong>15,000</strong></div><div><small>Budget</small><strong>100,000</strong></div></div><div class="effect-line">Neutral squares have no printed pilot checkpoint.</div>';}
+function renderMatrix(s){
+const svg=$('matrix'),box=svg.getBoundingClientRect();if(!box.width)return;
+const namedRows=rows.filter(cell=>cell.startsWith('tariff_')),otherCount=rows.length-namedRows.length,displayCount=namedRows.length+(otherCount?1:0);
+const w=box.width,h=box.height,l=w<550?99:119,t=25,r=9,b=4,cw=(w-l-r)/21,rh=(h-t-b)/displayCount;
+svg.setAttribute('viewBox','0 0 '+w+' '+h);
+const beliefs=new Map();s.pilots.forEach(p=>beliefs.set(p.cell_key+'|'+p.target_tariff,p));
+const finals=new Set();s.campaigns.forEach(c=>c.cell_keys.forEach(k=>finals.add(k+'|'+c.target_tariff)));
+let html='<title>Recorded pilot and final-offer map</title><desc>Twenty-seven audience cells and twenty-one tariff columns. Seventeen named cells are shown individually; ten cells not named in the recorded log share one gray summary row. Neutral squares do not imply known initial effects.</desc>';
+tariffs.forEach((v,i)=>{html+='<text x="'+(l+(i+.5)*cw)+'" y="14" text-anchor="middle" fill="#99aab8" font-size="11">'+(i+1)+'</text>';});
+namedRows.forEach((cell,ri)=>{const parts=cell.split('/'),label=parts[1]+' · '+short(parts[0]),active=s.last?.cell_key===cell&&time<QUARTER_START;
+html+='<text x="'+(l-9)+'" y="'+(t+(ri+.65)*rh)+'" text-anchor="end" fill="'+(active?'#f3cd46':'#aabac7')+'" font-size="'+(rh<16?10:11)+'">'+label+'</text>';
+tariffs.forEach((target,ci)=>{const x=l+ci*cw,y=t+ri*rh,key=cell+'|'+target,p=beliefs.get(key),fin=finals.has(key),self=parts[0]===target,isActive=active&&s.last.target_tariff===target;
+const fill=self?'#10171e':p?(p.mean_after<0?'#a9615e':'#558d77'):'#28353f',stroke=fin?'#f3cd46':isActive?'#edf4f7':'none';
+html+='<rect x="'+(x+1.2)+'" y="'+(y+1.2)+'" width="'+Math.max(2,cw-2.4)+'" height="'+Math.max(2,rh-2.4)+'" rx="2" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+(fin?2:1.4)+'"><title>'+label+' → '+short(target)+(self?': same tariff, excluded':p?': last logged mean '+sign(p.mean_after)+', sigma '+p.posterior_sd_after.toFixed(3):': no measurement printed')+(fin?'; selected final offer':'')+'</title></rect>';
+if(isActive)html+='<circle cx="'+(x+cw/2)+'" cy="'+(y+rh/2)+'" r="'+Math.max(2,Math.min(cw,rh)*.18)+'" fill="#f3cd46"/>';});});
+if(otherCount){const y=t+namedRows.length*rh;
+html+='<g class="map-summary-row" data-count="'+otherCount+'"><title>'+otherCount+' audience cells are included in the 27-cell total, but their identities and measurements are not printed in this recorded log. This band groups them; it is not an additional audience cell or a measured effect.</title><text x="'+(l-9)+'" y="'+(y+.65*rh)+'" text-anchor="end" fill="#81909b" font-size="10">'+otherCount+' other cells</text><rect x="'+(l+1.2)+'" y="'+(y+2)+'" width="'+(w-l-r-2.4)+'" height="'+(rh-4)+'" rx="3" fill="#1b252e" stroke="#34424b" stroke-dasharray="3 3"/><text x="'+(l+(w-l-r)/2)+'" y="'+(y+.65*rh)+'" text-anchor="middle" fill="#81909b" font-size="'+(rh<17?9:10)+'">Not named in recorded log</text></g>';}
+svg.innerHTML=html;
+}
+function renderChart(s){const svg=$('uncertainty-chart'),box=svg.getBoundingClientRect();if(!box.width)return;const w=box.width,h=box.height,l=35,r=10,t=9,b=19,all=D.pilots.filter(p=>p.cell_key==='tariff_8/HIGH'&&p.target_tariff==='tariff_20'),points=all.filter(p=>p.index<=s.pilots.length),x=i=>l+(i-7)/7*(w-l-r),y=v=>t+(.15-v)/.17*(h-t-b);svg.setAttribute('viewBox','0 0 '+w+' '+h);let html='<title>Repeated pilot checkpoints for HIGH 8 to 20</title><desc>Markers show posterior mean and whiskers show plus or minus one standard deviation only for recorded checkpoints.</desc>';
+[0,.1].forEach(v=>{html+='<line x1="'+l+'" x2="'+(w-r)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="#33424e" stroke-width="1"/><text x="'+(l-5)+'" y="'+(y(v)+3)+'" text-anchor="end" fill="#99aab8" font-size="9">'+v.toFixed(1)+'</text>';});html+='<text x="'+l+'" y="'+(h-2)+'" fill="#99aab8" font-size="9">Pilot 7</text><text x="'+(w-r)+'" y="'+(h-2)+'" text-anchor="end" fill="#99aab8" font-size="9">Pilot 14</text>';
+if(points.length>1)html+='<path d="'+points.map((p,i)=>(i?'L':'M')+x(p.index)+','+y(p.mean_after)).join(' ')+'" fill="none" stroke="#f3cd46" stroke-width="1.6"/>';
+points.forEach(p=>{html+='<line x1="'+x(p.index)+'" x2="'+x(p.index)+'" y1="'+y(p.mean_after-p.posterior_sd_after)+'" y2="'+y(p.mean_after+p.posterior_sd_after)+'" stroke="#83a593" stroke-width="2"/><circle cx="'+x(p.index)+'" cy="'+y(p.mean_after)+'" r="3" fill="#f3cd46"><title>Pilot '+p.index+': '+sign(p.mean_after)+' ± '+p.posterior_sd_after.toFixed(3)+'</title></circle>';});svg.innerHTML=html;$('chart-note').textContent=points.length>1?'Checkpoint σ: '+points[0].posterior_sd_after.toFixed(3)+' → '+points.at(-1).posterior_sd_after.toFixed(3)+' · bands are ±1 SD, not 95% confidence.':points.length?'First direct checkpoint: mean '+sign(points[0].mean_after)+' ± '+points[0].posterior_sd_after.toFixed(3):'Values appear only after their recorded pilot.';}
+function channel(v){return{sms:'SMS',push:'Push',digital_ads:'Digital ads',call:'Call'}[v]||v;}
+function evidenceText(c){return c.evidence_kind==='direct'?'Direct pilot':c.evidence_kind==='partial_direct'?'Partial direct':'Shared model';}
+function renderPlan(){const c=D.campaigns[selectedCampaign];$('campaign-rows').innerHTML=D.campaigns.map((x,i)=>'<tr class="'+(i===selectedCampaign?'selected':'')+'"><td><button class="row-button" data-campaign="'+i+'" aria-pressed="'+(i===selectedCampaign)+'">'+x.segment+' → '+short(x.target_tariff)+'</button><span class="source-tariffs">From '+x.source_tariffs.map(short).join(', ')+'</span></td><td><span class="channel">'+channel(x.channel)+'</span></td><td class="num">'+fmt(x.scored.contacts)+'</td><td class="num">'+fmt(x.scored.cost)+'</td><td class="num">'+fmt(x.planner_estimate_total_rounded)+'</td><td><span class="evidence-tag '+(x.evidence_kind==='no_direct'?'indirect':'')+'">'+evidenceText(x)+'</span></td></tr>').join('');$('campaign-rows').querySelectorAll('[data-campaign]').forEach(b=>b.addEventListener('click',()=>{selectedCampaign=Number(b.dataset.campaign);renderPlan();}));
+const last=c.last_direct_pilot_belief,pilots=c.direct_pilot_indices.map(i=>D.pilots[i-1]);let rationale='The planner returned this offer using historical priors and calibration shared across pilots.';if(pilots.length)rationale='Matching pilots measured '+c.direct_tested_source_tariffs.map(short).join(', ')+' / '+c.segment+' → '+short(c.target_tariff)+'. '+(c.evidence_kind==='partial_direct'?'That is direct evidence for part of this merged audience; other source cells rely on history and shared calibration.':'The final campaign also depends on shared historical calibration and channel transfer.');
+$('plan-detail').innerHTML=`
+<section class="panel detail-overview"><div class="eyebrow">Campaign ${c.index} / 10</div><div class="detail-title">${c.segment} · ${c.source_tariffs.map(short).join(', ')} → ${short(c.target_tariff)}</div><div class="detail-grid"><div class="detail-metric"><small>Scored contacts</small><strong>${fmt(c.scored.contacts)}</strong></div><div class="detail-metric"><small>Communication cost</small><strong>${fmt(c.scored.cost)}</strong></div><div class="detail-metric"><small>Planner estimate · risk adjusted</small><strong>${fmt(c.planner_estimate_total_rounded)}</strong></div><div class="detail-metric"><small>Last direct checkpoint σ</small><strong>${last?last.posterior_sd_after.toFixed(3):'Not logged'}</strong></div></div></section>
+<section class="panel detail-evidence"><div class="panel-head"><h3>Evidence behind the offer</h3><span class="evidence-tag ${c.evidence_kind==='no_direct'?'indirect':''}">${evidenceText(c)}</span></div><p>${rationale}</p><div class="pilot-links">${pilots.map(p=>'<button class="pilot-link ghost" data-pilot="'+p.index+'">Pilot #'+p.index+' ↗</button>').join('')}</div>${last?'<p class="checkpoint-note"><strong>Pilot #'+last.index+':</strong> mean '+sign(last.mean_after)+' ± '+last.posterior_sd_after.toFixed(3)+' (1 SD). Final uncertainty is not logged.</p>':'<p class="checkpoint-note"><strong>No matching direct pilot is printed.</strong> This offer relies on the shared model; no confidence percentage is available.</p>'}</section>
+<section class="panel detail-execution"><div class="panel-head"><h3>Channel & execution</h3><span class="channel">${channel(c.channel)}</span></div><p>${c.channel!=='sms'&&pilots.length?'Matching pilots used SMS; final-channel performance transfers through the model. ':c.channel==='sms'?'The planner selected SMS for this audience. ':'The planner selected this channel using the shared model. '}Competing channel rankings are not logged.</p><details class="source-disclosure"><summary>Scorer details & printed receipts</summary><p>${c.scored.reach_cap_applied?'Audience capped to '+fmt(c.scored.contacts)+' contacts. ':''}Scorer gross before customer deduplication: ${fmt(c.scored.gross_lift_before_cross_campaign_deduplication_rounded)}. This is not attributed net profit.</p><div class="receipt" id="campaign-receipt"></div></details></section>`;
+$('campaign-receipt').textContent=D.raw_log.split('\n')[c.source_line-1]+'\n\n'+D.raw_log.split('\n')[c.scored.source_line-1];
+$('plan-detail').querySelectorAll('[data-pilot]').forEach(b=>b.addEventListener('click',()=>{const i=Number(b.dataset.pilot);setTab('replay');seek(PILOT_TIMES[i-1]+.02);}));
+const aiButton=document.createElement('button');aiButton.className='ghost ai-detail-button';aiButton.disabled=aiBusy;aiButton.textContent='Ask OpenAI to explain this campaign ↓';aiButton.addEventListener('click',()=>{requestAI('campaign',c.index,'');$('ai-panel').scrollIntoView({behavior:'smooth',block:'start'});});$('plan-detail').querySelector('.detail-execution').append(aiButton);$('ai-explain-campaign').textContent='Explain campaign '+c.index;renderCampaignMap();}
+
+// A deterministic evidence layout. Coordinates carry no predictive meaning.
+let workspaceView=location.hash==='#map'?'map':'table',mapChannel='all',mapGaps=false,mapAllLinks=true,mapPilot=null;
+const campaignPositions=[[185,118],[335,88],[125,252],[145,392],[270,470],[405,478],[535,447],[610,347],[653,132],[744,265]].map(([x,y])=>[x,y/1.2]);
+const pilotPositions=Object.fromEntries(Object.entries({1:[55,395],2:[392,28],3:[492,45],4:[568,44],5:[43,207],6:[455,555],7:[783,115],8:[845,160],9:[867,227],10:[866,298],11:[107,53],12:[837,367],13:[781,415],14:[710,390],15:[65,502],16:[160,548],17:[565,555],18:[665,515],19:[833,500]}).map(([id,[x,y]])=>[id,[x,y/1.2]]));
+const modelPosition=[446,222.5];
+function visibleMapCampaigns(){return D.campaigns.filter(c=>(mapChannel==='all'||c.channel===mapChannel)&&(!mapGaps||c.evidence_kind==='no_direct'));}
+function setWorkspaceView(value){workspaceView=value;mapPilot=null;if(value==='map'&&!visibleMapCampaigns().some(c=>c.index===selectedCampaign+1)){mapChannel='all';mapGaps=false;}renderPlan();if(tab==='plan')history.replaceState(null,'',value==='map'?'#map':'#plan');}
+function selectMapCampaign(index){selectedCampaign=index;mapPilot=null;mapAllLinks=false;renderPlan();}
+function mapCurve(a,b,bend=0){const dx=b[0]-a[0],dy=b[1]-a[1];return 'M'+a.join(',')+' Q'+[(a[0]+b[0])/2-dy*bend,(a[1]+b[1])/2+dx*bend].join(',')+' '+b.join(',');}
+function renderCampaignMap(){
+  const mapActive=workspaceView==='map';
+  $('campaign-map-panel').hidden=!mapActive;
+  $('campaign-table-panel').hidden=mapActive;
+  $('plan-layout').classList.toggle('map-active',mapActive);
+  $('view-map').setAttribute('aria-pressed',String(mapActive));
+  $('view-table').setAttribute('aria-pressed',String(!mapActive));
+  $('plan-detail').hidden=false;
+  $('plan-layout').classList.remove('map-empty');
+  if(!mapActive)return;
+  const c=D.campaigns[selectedCampaign],visible=visibleMapCampaigns(),visibleIds=new Set(visible.map(x=>x.index));
+  const selectedPilotIds=new Set(c.direct_pilot_indices);
+  const visiblePilotIds=new Set(visible.flatMap(x=>x.direct_pilot_indices));
+  const filtered=mapChannel!=='all'||mapGaps;
+  $('plan-detail').hidden=!visible.length;
+  $('plan-layout').classList.toggle('map-empty',!visible.length);
+  $('map-empty-message').hidden=!!visible.length;
+  let context=$('map-context');
+  if(!context){context=document.createElement('section');context.id='map-context';context.className='panel map-context';context.innerHTML='<h3>Read the selected connections</h3><div class="map-selection-summary" id="map-selection-summary" aria-live="polite"></div><div id="map-pilot-detail" class="map-pilot-detail" hidden></div><div class="map-campaign-list" id="map-campaign-list" role="group" aria-label="Select a campaign in the network"></div>';$('plan-detail').append(context);}
+  const interactivePilots=filtered?visiblePilotIds:new Set(D.pilots.map(p=>p.index));
+  $('map-channel-filter').value=mapChannel;
+  $('map-gaps').setAttribute('aria-pressed',String(mapGaps));
+  $('map-connections').setAttribute('aria-pressed',String(mapAllLinks));
+  $('map-connections').textContent=mapAllLinks?'Focus selected campaign':'Show all connections';
+  $('map-filter-count').textContent=visible.length+' of 10 campaigns'+(mapGaps?' · no matching pilots':'');
+  let svg='<title>Campaign evidence network</title><desc>Ten campaign circles sized by scored contacts, nineteen small pilot nodes, and a shared-model hub. Solid links match source, segment and target; dashed links show shared model support. Select a campaign to inspect its recorded evidence.</desc>';
+  svg+='<g class="network-regions" aria-hidden="true"><ellipse cx="232" cy="147" rx="182" ry="123"/><ellipse cx="350" cy="367" rx="277" ry="98"/><ellipse cx="747" cy="218" rx="119" ry="160"/><text x="155" y="22">DIGITAL ADS</text><text x="256" y="300">SMS</text><text x="663" y="58">PUSH</text></g>';
+  // All pilots contributed calibration. These faint spokes are not direct validation.
+  svg+='<g aria-hidden="true">';
+  D.pilots.forEach(p=>{const pos=pilotPositions[p.index];svg+='<path class="network-calibration'+(interactivePilots.has(p.index)?'':' is-muted')+'" d="'+mapCurve(pos,modelPosition,.08)+'"/>';});
+  D.campaigns.forEach((x,i)=>{
+    const active=visibleIds.has(x.index)&&(mapAllLinks||i===selectedCampaign),p=campaignPositions[i];
+    svg+='<path class="network-edge is-shared '+(active?'is-active':'is-muted')+'" data-model-campaign="'+x.index+'" d="'+mapCurve(modelPosition,p,.1)+'"/>';
+    x.direct_pilot_indices.forEach(n=>svg+='<path class="network-edge '+(x.evidence_kind==='partial_direct'?'is-partial ':'')+(active?'is-active':'is-muted')+'" data-pilot-edge="'+n+'" data-edge-campaign="'+x.index+'" d="'+mapCurve(pilotPositions[n],p,.15)+'"/>');
+  });
+  svg+='</g><g class="network-model" transform="translate('+modelPosition.join(',')+')"><circle r="46"/><circle r="36" class="model-inner"/><text text-anchor="middle" y="-4">Shared</text><text text-anchor="middle" y="12">model</text><text text-anchor="middle" y="63" class="model-caption">History + 19 pilots</text></g>';
+  D.pilots.forEach(p=>{
+    const [x,y]=pilotPositions[p.index],linked=selectedPilotIds.has(p.index),active=interactivePilots.has(p.index)&&(mapAllLinks||linked);
+    svg+='<g class="network-pilot '+(active?'is-linked':'is-muted')+(p.observed_normalized_effect<0?' is-negative':'')+'" data-network-pilot="'+p.index+'" transform="translate('+x+','+y+')" role="button" tabindex="'+(interactivePilots.has(p.index)?'0':'-1')+'" '+(!interactivePilots.has(p.index)?'aria-hidden="true" ':'')+'aria-label="Inspect pilot '+p.index+', '+p.segment+' '+short(p.source_tariff)+' to '+short(p.target_tariff)+'"><title>Pilot #'+p.index+': '+p.segment+' '+short(p.source_tariff)+' → '+short(p.target_tariff)+', observed '+sign(p.observed_normalized_effect)+'</title><circle class="pilot-hit" r="19"/><circle r="7" class="pilot-core"/><text text-anchor="middle" y="24">P'+p.index+'</text></g>';
+  });
+  D.campaigns.forEach((x,i)=>{
+    const [px,py]=campaignPositions[i],r=Math.sqrt(x.scored.contacts/Math.PI)*1.05,shown=visibleIds.has(x.index),selected=i===selectedCampaign;
+    svg+='<g class="network-campaign '+(selected?'is-selected ':'')+(!shown?'is-filtered ':!mapAllLinks&&!selected?'is-muted ':'')+(x.evidence_kind==='no_direct'?'has-no-pilot':'')+'" data-network-campaign="'+i+'" transform="translate('+px+','+py+')" role="button" tabindex="'+(shown?'0':'-1')+'" '+(!shown?'aria-hidden="true" ':'')+'aria-pressed="'+selected+'" aria-label="Select campaign '+x.index+', '+x.segment+' to '+short(x.target_tariff)+', '+channel(x.channel)+', '+fmt(x.scored.contacts)+' contacts, '+evidenceText(x)+'"><title>Campaign '+x.index+': '+x.segment+' '+x.source_tariffs.map(short).join(', ')+' → '+short(x.target_tariff)+' · '+channel(x.channel)+' · '+evidenceText(x)+'</title><circle class="campaign-hit" r="'+Math.max(24,r+10)+'"/><circle class="campaign-halo" r="'+(r+8)+'"/><circle class="campaign-core" r="'+r+'"/><text class="campaign-id" text-anchor="middle" y="4">C'+x.index+'</text><text class="node-label" text-anchor="middle" y="'+(r+27)+'">'+x.segment+' → '+short(x.target_tariff)+'</text><text class="node-sub" text-anchor="middle" y="'+(r+42)+'">'+fmt(x.scored.contacts)+' contacts</text></g>';
+  });
+  $('campaign-network').innerHTML=svg;
+  function activateNode(node,action){node.addEventListener('click',action);node.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();const key=node.dataset.networkCampaign,pi=node.dataset.networkPilot;action();const selector=key!==undefined?'[data-network-campaign="'+key+'"]':'[data-network-pilot="'+pi+'"]';$('campaign-network').querySelector(selector)?.focus();}});}
+  $('campaign-network').querySelectorAll('[data-network-campaign]').forEach(node=>activateNode(node,()=>selectMapCampaign(Number(node.dataset.networkCampaign))));
+  $('campaign-network').querySelectorAll('[data-network-pilot]').forEach(node=>activateNode(node,()=>{mapPilot=Number(node.dataset.networkPilot);renderMapPilot();}));
+  const summary=$('map-selection-summary');summary.replaceChildren();
+  const heading=document.createElement('strong');heading.textContent='C'+c.index+' · '+c.segment+' '+c.source_tariffs.map(short).join(', ')+' → '+short(c.target_tariff);
+  const meaning=document.createElement('span');
+  meaning.textContent=c.evidence_kind==='no_direct'?'Shared-model support only. Validate this transition with a pilot.':c.evidence_kind==='partial_direct'?'Matching pilots cover '+c.direct_tested_source_tariffs.length+' of '+c.source_tariffs.length+' source tariffs; the rest use shared assumptions.':c.direct_pilot_indices.length+' matching '+(c.direct_pilot_indices.length===1?'pilot supports':'pilots support')+' this transition.';
+  summary.append(heading,meaning);
+  if(c.channel!=='sms'){const transfer=document.createElement('small');transfer.textContent='Final '+channel(c.channel)+' response is modeled; all pilots used SMS.';summary.append(transfer);}
+  $('map-campaign-list').replaceChildren();
+  visible.forEach(x=>{const button=document.createElement('button');button.type='button';button.textContent='C'+x.index;button.title=x.segment+' '+x.source_tariffs.map(short).join(', ')+' → '+short(x.target_tariff)+' · '+channel(x.channel);button.setAttribute('aria-label','Select campaign '+x.index);button.setAttribute('aria-pressed',String(x.index===c.index));button.addEventListener('click',()=>{const focused=document.activeElement===button;selectMapCampaign(x.index-1);if(focused)$('map-campaign-list').querySelector('[aria-label="Select campaign '+x.index+'"]')?.focus({preventScroll:true});});$('map-campaign-list').append(button);});
+  if(!visible.length){const empty=document.createElement('span');empty.className='small muted';empty.textContent='No campaigns match these filters. Change channel or turn off Evidence gaps.';$('map-campaign-list').append(empty);}
+  renderMapPilot();
+}
+function renderMapPilot(){
+  const panel=$('map-pilot-detail'),p=mapPilot?D.pilots[mapPilot-1]:null;panel.hidden=!p;panel.replaceChildren();if(!p)return;
+  const text=document.createElement('p');text.textContent='Pilot #'+p.index+' · '+p.segment+' '+short(p.source_tariff)+' → '+short(p.target_tariff)+' · '+fmt(p.sample_size)+' SMS contacts. Observed '+sign(p.observed_normalized_effect)+'; checkpoint '+sign(p.mean_after)+' ± '+p.posterior_sd_after.toFixed(3)+' (1 SD).';
+  const replay=document.createElement('button');replay.type='button';replay.className='ghost small';replay.textContent='Replay pilot #'+p.index+' ↗';replay.addEventListener('click',()=>{setTab('replay');seek(PILOT_TIMES[p.index-1]+.02);$('replay-view').scrollIntoView({behavior:'smooth',block:'start'});});
+  const close=document.createElement('button');close.type='button';close.className='ghost small';close.textContent='Close';close.setAttribute('aria-label','Close pilot details');close.addEventListener('click',()=>{mapPilot=null;renderMapPilot();});panel.append(text,replay,close);
+}
+function applyMapFilters(){const visible=visibleMapCampaigns();if(visible.length&&!visible.some(c=>c.index===selectedCampaign+1))selectedCampaign=visible[0].index-1;mapPilot=null;renderPlan();}
+$('view-map').addEventListener('click',()=>setWorkspaceView('map'));
+$('view-table').addEventListener('click',()=>setWorkspaceView('table'));
+$('map-channel-filter').addEventListener('change',event=>{mapChannel=event.target.value;applyMapFilters();});
+$('map-gaps').addEventListener('click',()=>{mapGaps=!mapGaps;if(mapGaps)mapAllLinks=true;applyMapFilters();});
+$('map-connections').addEventListener('click',()=>{mapAllLinks=!mapAllLinks;renderCampaignMap();});
+
+// Local demo orchestration only. This file contains no delivery-provider calls.
+let launchEngine=null,launchTimer=null,launchWarning='',launchInvalidStorage=false,launchLastRender='',launchRunDrafts=null;
+const launchStorageKey='pallipalli-demo-launch-v1:'+D.provenance.primary_source_sha256;
+const launchDraftKey='pallipalli-demo-drafts-v1:'+D.provenance.primary_source_sha256;
+const launchDrafts=Object.fromEntries(D.campaigns.map(c=>[c.id,defaultCampaignDraft(c)]));
+const launchVoiceScript='Hello, this is the PalliPalli automated assistant. This is a demo of an AI-assisted campaign call. Would you like to hear about an available tariff offer? In a real service, I would explain the approved offer terms, respect your choice to decline, and offer a human handoff. Thank you for your time.';
+function defaultCampaignDraft(c){const tariff=short(c.target_tariff);if(c.channel==='sms')return 'Hello {{first_name}}, you can review an offer for tariff '+tariff+' at {{offer_url}}. Read the full terms before choosing. {{opt_out_text}}';if(c.channel==='push')return 'Title: Review your tariff '+tariff+' offer\nBody: See the offer details and full terms in the app.\nDeep link: {{offer_deep_link}}';return 'Headline: Explore tariff '+tariff+'\nDescription: Review the available offer and its full terms.\nLanding page: {{offer_url}}\nCreative: {{approved_creative_asset}}';}
+function checkedLaunchDrafts(value){if(!value||typeof value!=='object'||Array.isArray(value))throw Error('Invalid drafts');const result={};for(const c of D.campaigns){if(typeof value[c.id]!=='string'||!value[c.id].trim()||value[c.id].length>1500)throw Error('Invalid draft');result[c.id]=value[c.id];}if(Object.keys(value).length!==D.campaigns.length)throw Error('Invalid draft ids');return result;}
+function launchNode(tag,text,className){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(className)e.className=className;return e;}
+function persistCampaignLaunch(){if(launchInvalidStorage)return;try{localStorage.setItem(launchStorageKey,JSON.stringify({version:1,mode:'demo',engine:launchEngine.getSnapshot(),runDrafts:launchRunDrafts}));}catch{launchWarning='Browser storage is unavailable. This demo progress is kept in this tab only.';}}
+function renderCampaignLaunch(){
+  if(!launchEngine)return;
+  const snapshot=launchEngine.getSnapshot(),run=snapshot.run,summary=launchEngine.getSummary(),running=run?.status==='running';
+  const stateKey=JSON.stringify([run?.id,run?.status,run?.campaigns.map(c=>c.status),run?.events.length,summary,launchWarning,launchInvalidStorage]);if(stateKey===launchLastRender)return;launchLastRender=stateKey;
+  const main=$('launch-all');main.disabled=launchInvalidStorage||!!run;
+  main.replaceChildren(document.createTextNode(running?'Simulating 10 campaigns ':run?.status==='complete'?'Demo launch complete ':run?'Demo launch stopped ':'Launch 10 campaigns '),launchNode('span','DEMO','launch-pill'));
+  $('launch-center').hidden=false;
+  $('launch-storage-warning').hidden=!launchWarning;$('launch-storage-warning').textContent=launchWarning;
+  const status=run?.status||'ready';$('launch-run-state').dataset.state=status;$('launch-run-state').textContent={ready:'Ready · demo',running:'Simulating dispatch',complete:'Simulation complete',cancelled:'Stopped · demo'}[status]||'Demo';
+  $('launch-completed').textContent=summary.simulatedCampaigns+' / '+summary.totalCampaigns;
+  $('launch-contacts').textContent=fmt(summary.simulatedContacts)+' / '+fmt(summary.totalContacts);
+  $('launch-pending').textContent=fmt(run?summary.pendingCampaigns:summary.totalCampaigns);
+  const percent=summary.totalCampaigns?Math.round(summary.simulatedCampaigns/summary.totalCampaigns*100):0;
+  $('launch-progress-fill').style.width=percent+'%';const progress=document.querySelector('.launch-progress');progress.dataset.state=status==='complete'?'simulated':status==='running'?'simulating':status;progress.setAttribute('role','progressbar');progress.setAttribute('aria-valuemin','0');progress.setAttribute('aria-valuemax','100');progress.setAttribute('aria-valuenow',String(percent));
+  $('launch-start-inside').hidden=!!run||launchInvalidStorage;$('launch-cancel').hidden=!running;$('launch-retry').hidden=status!=='cancelled'||!summary.cancelledCampaigns;$('launch-reset').disabled=running;$('launch-export').disabled=!run;
+  $('launch-run-label').textContent=run?'Local demo '+run.id+' · '+summary.simulatedCampaigns+' simulated'+(summary.cancelledCampaigns?' · '+summary.cancelledCampaigns+' stopped':''):'Ready: 10 final campaigns · 11,275 contact events.';
+  const jobs=new Map((run?.campaigns||[]).map(job=>[job.campaignId,job]));
+  $('launch-channels').replaceChildren();
+  for(const [key,label] of [['sms','SMS'],['push','Push'],['digital_ads','Digital ads'],['call','AI calls']]){
+    const campaigns=D.campaigns.filter(c=>c.channel===key),done=campaigns.filter(c=>jobs.get(c.id)?.status==='simulated').length,contacts=campaigns.reduce((s,c)=>s+c.scored.contacts,0);
+    const card=launchNode('section',undefined,'launch-channel');card.dataset.channel=key;card.append(launchNode('h3',label),launchNode('strong',campaigns.length?done+' / '+campaigns.length:'0 selected','count'),launchNode('small',campaigns.length?fmt(contacts)+' contact events':'No calls in submitted plan'),launchNode('span',key==='call'?'Script / voice preview':'Local demo adapter','channel-state'));
+    const preview=launchNode('button',key==='call'?'Preview AI calling':'Preview content','ghost small');preview.type='button';preview.addEventListener('click',()=>openLaunchPreview(campaigns[0]?.index||'call_preview'));card.append(preview);$('launch-channels').append(card);
+  }
+  const focusedRowButton=$('launch-rows').contains(document.activeElement)?document.activeElement.getAttribute('aria-label'):null;
+  $('launch-rows').replaceChildren();
+  for(const c of D.campaigns){const job=jobs.get(c.id),status=job?.status||'ready',row=document.createElement('tr'),audience=document.createElement('td');row.dataset.state=status;audience.append(launchNode('strong','C'+c.index+' · '+c.segment+' → '+short(c.target_tariff)),launchNode('small','From '+c.source_tariffs.map(short).join(', ')));row.append(audience,launchNode('td',channel(c.channel)),launchNode('td',fmt(c.scored.contacts),'num'));
+    const state=document.createElement('td'),badge=launchNode('span',{ready:'Ready for demo',queued:'Queued in demo',simulating:'Simulating dispatch',simulated:'Simulation complete',cancelled:'Stopped in demo'}[status]||'Demo','launch-status');badge.dataset.state=status;state.append(badge);row.append(state);const actions=document.createElement('td'),preview=launchNode('button','Preview','ghost small');preview.type='button';preview.setAttribute('aria-label','Preview campaign '+c.index+' content');preview.addEventListener('click',()=>openLaunchPreview(c.index));actions.append(preview);row.append(actions);$('launch-rows').append(row);}
+  if(focusedRowButton)$('launch-rows').querySelector('[aria-label="'+focusedRowButton+'"]')?.focus({preventScroll:true});
+  $('launch-event-count').textContent=run?'('+run.events.length+')':'';$('launch-audit').replaceChildren();
+  for(const event of [...(run?.events||[])].reverse()){const li=document.createElement('li'),stamp=new Date(event.at);li.append(launchNode('time',stamp.toLocaleTimeString('en-GB',{hour12:false})),launchNode('span',event.message));$('launch-audit').append(li);}
+}
+function tickCampaignLaunch(){if(!launchEngine)return;launchEngine.advance(Date.now());persistCampaignLaunch();renderCampaignLaunch();if(launchEngine.getSnapshot().run?.status!=='running'&&launchTimer){clearInterval(launchTimer);launchTimer=null;}}
+function watchCampaignLaunch(){if(launchTimer)clearInterval(launchTimer);if(launchEngine.getSnapshot().run?.status==='running')launchTimer=setInterval(tickCampaignLaunch,400);}
+function startCampaignLaunch(){if(launchInvalidStorage)return;if(!launchEngine.getSnapshot().run)launchRunDrafts={...launchDrafts};launchEngine.start(Date.now());persistCampaignLaunch();renderCampaignLaunch();watchCampaignLaunch();setTab('execution');$('launch-heading').focus({preventScroll:true});}
+function openLaunchPreview(index){$('launch-preview-campaign').value=String(index);renderLaunchPreview();$('launch-preview-dialog').showModal();}
+function renderLaunchPreview(){
+  if('speechSynthesis'in window)window.speechSynthesis.cancel();
+  const id=$('launch-preview-campaign').value,isCall=id==='call_preview',c=isCall?null:D.campaigns[Number(id)-1],run=launchEngine.getSnapshot().run;
+  $('launch-preview-heading').textContent=isCall?'AI calling preview':'Campaign '+c.index+' · '+channel(c.channel)+' content';
+  $('launch-message-editor').hidden=isCall;$('launch-call-preview').hidden=!isCall;$('launch-preview-facts').replaceChildren();
+  const facts=isCall?[['Selected calls','0'],['Phone connection','Not connected'],['Audio mode','Browser speech preview'],['Audience','No phone numbers']]:[['Audience',c.segment+' · '+c.source_tariffs.map(short).join(', ')+' → '+short(c.target_tariff)],['Contact events',fmt(c.scored.contacts)],['Recorded cost',fmt(c.scored.cost)+' case units'],['Delivery connection','Local demo adapter only']];
+  for(const [label,value]of facts){const cell=document.createElement('div');cell.append(launchNode('dt',label),launchNode('dd',value));$('launch-preview-facts').append(cell);}
+  if(c){$('launch-draft').value=(run?launchRunDrafts:launchDrafts)?.[c.id]||defaultCampaignDraft(c);$('launch-draft').readOnly=!!run;$('launch-save-draft').disabled=!!run;$('launch-draft-status').textContent=run?'Content snapshot locked for this demo run. Reset demo to edit.':'Editable draft · placeholders are resolved only in a future provider integration.';}
+  $('launch-call-script').textContent=launchVoiceScript;$('launch-listen').disabled=!('speechSynthesis'in window);$('launch-voice-status').textContent='Browser speech preview · no phone call.';
+}
+function exportCampaignLaunch(){const snapshot=launchEngine.getSnapshot();if(!snapshot.run)return;const manifest={schema_version:1,mode:'demo',no_real_delivery:true,generated_at:new Date().toISOString(),source_log_sha256:D.provenance.primary_source_sha256,scope:'10 final campaigns only; pilots excluded',summary:{contact_events:11275,unique_recipients:null,final_batch_synthetic_cost:81644,actual_spend:0,calls_selected:0},execution:snapshot,campaigns:D.campaigns.map(c=>({campaign_id:c.id,segment:c.segment,source_tariffs:c.source_tariffs,target_tariff:c.target_tariff,channel:c.channel,scored_contact_events:c.scored.contacts,draft_content:launchRunDrafts[c.id],real_provider:null}))};const url=URL.createObjectURL(new Blob([JSON.stringify(manifest,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='pallipalli-demo-launch-'+snapshot.run.id+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+function initCampaignLaunch(){
+  launchEngine=new window.CampaignLaunchEngine(D.campaigns,D.provenance.primary_source_sha256);
+  try{const drafts=localStorage.getItem(launchDraftKey);if(drafts)Object.assign(launchDrafts,checkedLaunchDrafts(JSON.parse(drafts)));}catch{launchWarning='Saved drafts are unavailable. The original demo templates are shown.';}
+  try{const raw=localStorage.getItem(launchStorageKey);if(raw){const saved=JSON.parse(raw);if(saved.version!==1||saved.mode!=='demo')throw Error('Invalid demo history');launchEngine.restore(saved.engine);launchRunDrafts=saved.engine.run?checkedLaunchDrafts(saved.runDrafts):null;}}catch{launchEngine.reset();launchRunDrafts=null;launchInvalidStorage=true;launchWarning='Saved demo history could not be verified. Use Reset demo to start a fresh local simulation.';}
+  $('launch-preview-campaign').replaceChildren(...D.campaigns.map(c=>{const option=launchNode('option','C'+c.index+' · '+c.segment+' → '+short(c.target_tariff)+' · '+channel(c.channel));option.value=String(c.index);return option;}),Object.assign(launchNode('option','AI calling · workflow preview (0 selected)'),{value:'call_preview'}));
+  $('launch-all').addEventListener('click',startCampaignLaunch);
+  $('launch-start-inside').addEventListener('click',startCampaignLaunch);
+  $('launch-preview-open').addEventListener('click',()=>openLaunchPreview(selectedCampaign+1));
+  $('execution-preview-open').addEventListener('click',()=>openLaunchPreview(selectedCampaign+1));
+  $('launch-preview-campaign').addEventListener('change',renderLaunchPreview);
+  document.querySelectorAll('[data-preview-channel]').forEach(button=>button.addEventListener('click',()=>{const key=button.dataset.previewChannel,c=D.campaigns.find(x=>x.channel===key);$('launch-preview-campaign').value=c?String(c.index):'call_preview';renderLaunchPreview();}));
+  $('launch-preview-close').addEventListener('click',()=>$('launch-preview-dialog').close());
+  $('launch-preview-dialog').addEventListener('close',()=>{if('speechSynthesis'in window)window.speechSynthesis.cancel();});
+  $('launch-save-draft').addEventListener('click',()=>{const c=D.campaigns[Number($('launch-preview-campaign').value)-1],text=$('launch-draft').value.trim();if(!c||launchEngine.getSnapshot().run)return;if(!text){$('launch-draft-status').textContent='Enter a draft before saving.';return;}launchDrafts[c.id]=text;try{localStorage.setItem(launchDraftKey,JSON.stringify(launchDrafts));$('launch-draft-status').textContent='Draft saved locally for the next demo launch.';}catch{$('launch-draft-status').textContent='Draft kept in this tab; browser storage is unavailable.';}});
+  $('launch-cancel').addEventListener('click',()=>{launchEngine.cancel(Date.now());persistCampaignLaunch();renderCampaignLaunch();watchCampaignLaunch();});
+  $('launch-retry').addEventListener('click',()=>{launchEngine.retryCancelled(Date.now());persistCampaignLaunch();renderCampaignLaunch();watchCampaignLaunch();});
+  $('launch-reset').addEventListener('click',()=>{if(launchEngine.getSnapshot().run?.status==='running')return;launchEngine.reset();launchRunDrafts=null;launchInvalidStorage=false;launchWarning='';launchLastRender='';persistCampaignLaunch();renderCampaignLaunch();});
+  $('launch-export').addEventListener('click',exportCampaignLaunch);
+  $('launch-listen').addEventListener('click',()=>{if(!('speechSynthesis'in window))return;window.speechSynthesis.cancel();const speech=new SpeechSynthesisUtterance(launchVoiceScript);speech.lang='en-US';speech.rate=.95;speech.onend=()=>$('launch-voice-status').textContent='Preview complete · no phone call was made.';speech.onerror=()=>$('launch-voice-status').textContent='Audio preview unavailable. The script remains visible.';$('launch-voice-status').textContent='Playing browser speech preview · no phone call.';window.speechSynthesis.speak(speech);});
+  $('launch-stop-voice').addEventListener('click',()=>{if('speechSynthesis'in window)window.speechSynthesis.cancel();$('launch-voice-status').textContent='Preview stopped · no phone call.';});
+  tickCampaignLaunch();watchCampaignLaunch();
+}
+
+
+let aiBusy=false,aiController=null,aiRequestId=0,aiConnected=false;
+function aiText(tag,text,className){const el=document.createElement(tag);el.textContent=text;if(className)el.className=className;return el;}
+function setAIBusy(value){aiBusy=value;['ai-explain-plan','ai-explain-campaign','ai-ask'].forEach(id=>$(id).disabled=value);document.querySelectorAll('[data-ai-question],.ai-detail-button').forEach(el=>el.disabled=value);$('ai-result').setAttribute('aria-busy',String(value));}
+async function checkAIConnection(){if(location.protocol==='file:'){$('ai-connection').textContent='Open Start Console.command to connect';$('ai-status').textContent='The recorded dashboard works offline. Live explanations need the included local server.';return;}try{const response=await fetch('/api/status',{cache:'no-store',signal:AbortSignal.timeout(5000)});if(!response.ok)throw Error();const state=await response.json();if(typeof state.configured!=='boolean'||typeof state.model!=='string')throw Error();aiConnected=true;$('ai-dot').classList.toggle('ready',state.configured);$('ai-connection').textContent=state.configured?'Connected · '+state.model:'API key needed · '+state.model;if(!aiBusy)$('ai-status').textContent=state.configured?'Ready to generate an evidence-based briefing.':'Start Console.command and enter your key in the hidden Terminal prompt. Matching saved OpenAI answers remain available.';}catch{aiConnected=false;$('ai-dot').classList.remove('ready');$('ai-connection').textContent='Local AI server is unavailable';if(!aiBusy)$('ai-status').textContent='Launch Start Console.command from the console folder, then refresh this connection.';}}
+function openAIEvidence(id){if(/^campaign:\d+$/.test(id)){mapChannel='all';mapGaps=false;const index=Number(id.split(':')[1])-1;if(D.campaigns[index]){selectedCampaign=index;renderPlan();$('plan-detail').scrollIntoView({behavior:'smooth',block:'start'});}}else if(/^pilot:\d+$/.test(id)){const index=Number(id.split(':')[1]);if(D.pilots[index-1]){setTab('replay');seek(PILOT_TIMES[index-1]+.02);$('replay-view').scrollIntoView({behavior:'smooth',block:'start'});}}else $('source-dialog').showModal();}
+function renderAIReport(data,scope,campaignId,question){const report=data.explanation,meta=data.meta;const output=$('ai-output');output.replaceChildren();const context=scope==='campaign'?'Campaign '+campaignId:'All 10 campaigns';const date=new Date(meta.generated_at);const stamp=Number.isNaN(date.valueOf())?String(meta.generated_at):date.toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'short'});output.append(aiText('p',(meta.cached?(meta.source_review?'Saved OpenAI draft · source reviewed':'Saved OpenAI answer'):'Generated by OpenAI')+' · '+meta.model+' · '+context+' · '+stamp,'ai-report-meta'));if(meta.source_review)output.append(aiText('p','Source review: '+meta.source_review.note,'ai-report-meta'));if(question)output.append(aiText('p','Question: '+question,'ai-report-meta'));output.append(aiText('h3',report.headline,'ai-report-title'),aiText('p',report.summary,'ai-report-summary'));if(report.answer)output.append(aiText('p',report.answer,'ai-answer'));const registry=new Map((data.evidence||[]).map(item=>[item.id,item.label]));for(const insight of report.insights){const card=aiText('section','','ai-insight');card.append(aiText('h4',insight.title),aiText('p',insight.meaning));const sources=aiText('div','','ai-sources');for(const id of insight.evidence_ids){const label=registry.get(id)||id;const button=aiText('button',label);button.type='button';button.addEventListener('click',()=>openAIEvidence(id));sources.append(button);}card.append(sources);output.append(card);}const bottom=aiText('div','','ai-report-bottom');for(const [title,items] of [['Keep in mind',report.cautions],['What to do next',report.next_actions]]){const col=document.createElement('section');col.append(aiText('h4',title));const list=document.createElement('ul');items.forEach(text=>list.append(aiText('li',text)));col.append(list);bottom.append(col);}output.append(bottom);$('ai-status').classList.remove('error');$('ai-status').textContent=meta.cached?'Showing a saved OpenAI response for this exact evidence and question.':'Briefing generated. Inspect the evidence links before acting.';}
+async function requestAI(scope,campaignId,question){if(aiBusy)return;if(location.protocol==='file:'){await checkAIConnection();$('ai-status').classList.add('error');$('ai-panel').scrollIntoView({behavior:'smooth',block:'start'});return;}const requestId=++aiRequestId;aiController=new AbortController();const timeout=setTimeout(()=>aiController?.abort(),100000);setAIBusy(true);$('ai-status').classList.remove('error');$('ai-status').textContent=(scope==='campaign'?'Reading campaign '+campaignId:'Reading all 10 campaigns')+' and the recorded evidence…';const pending=aiText('div','','ai-pending');pending.append(aiText('span','','ai-spinner'),aiText('span','Preparing your analyst briefing…'));$('ai-output').replaceChildren(pending);try{const response=await fetch('/api/explain',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({scope,campaign_id:campaignId,question}),signal:aiController.signal});let data;try{data=await response.json();}catch{throw Error('Cannot reach the local AI server. Launch Start Console.command and refresh the connection.');}if(!response.ok)throw Error(data.error?.message||(typeof data.error==='string'?data.error:'The explanation could not be generated.'));if(!data.explanation||!data.meta)throw Error('The server returned an incomplete briefing.');if(requestId!==aiRequestId)return;renderAIReport(data,scope,campaignId,question);}catch(error){if(requestId!==aiRequestId)return;$('ai-output').replaceChildren(aiText('div','No explanation was generated. The recorded campaign plan and evidence remain available above.','ai-placeholder'));$('ai-status').classList.add('error');$('ai-status').textContent=error.name==='AbortError'?'The request took too long. Try again when the connection is ready.':error.message==='Failed to fetch'?'Cannot reach the local AI server. Launch Start Console.command and refresh the connection.':String(error.message);}finally{clearTimeout(timeout);if(requestId===aiRequestId){setAIBusy(false);aiController=null;}}}
+$('ai-explain-plan').addEventListener('click',()=>requestAI('portfolio',null,''));$('ai-explain-campaign').addEventListener('click',()=>requestAI('campaign',selectedCampaign+1,''));$('ai-connect').addEventListener('click',checkAIConnection);$('ai-form').addEventListener('submit',event=>{event.preventDefault();const question=$('ai-question').value.trim();if(!question){$('ai-question').focus();return;}requestAI('portfolio',null,question);});document.querySelectorAll('[data-ai-question]').forEach(button=>button.addEventListener('click',()=>{$('ai-question').value=button.dataset.aiQuestion;requestAI('portfolio',null,button.dataset.aiQuestion);}));
+$('tab-replay').addEventListener('click',()=>setTab('replay'));$('tab-plan').addEventListener('click',()=>setTab('plan'));$('tab-execution').addEventListener('click',()=>setTab('execution'));$('play').addEventListener('click',()=>{if(time>=REPLAY_DURATION)seek(0);setPlaying(!playing);});$('restart').addEventListener('click',()=>seek(0));$('previous').addEventListener('click',()=>step(-1));$('next').addEventListener('click',()=>step(1));$('timeline').addEventListener('input',e=>seek(Number(e.target.value)));$('speed').addEventListener('change',e=>{speed=Number(e.target.value);lastFrame=0;});document.querySelectorAll('[data-time]').forEach(b=>b.addEventListener('click',()=>seek(Number(b.dataset.time))));$('slide-toggle').addEventListener('click',()=>{setSlide(!slide);setTab('replay');});$('open-source').addEventListener('click',()=>$('source-dialog').showModal());$('close-source').addEventListener('click',()=>$('source-dialog').close());$('source-dialog').addEventListener('click',e=>{if(e.target===$('source-dialog'))$('source-dialog').close();});$('fullscreen').addEventListener('click',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch{setSlide(true);}});
+document.addEventListener('keydown',e=>{if(['INPUT','SELECT','TEXTAREA','BUTTON'].includes(e.target.tagName)||document.querySelector('dialog[open]'))return;if(e.code==='Space'&&tab==='replay'){e.preventDefault();if(time>=REPLAY_DURATION)seek(0);setPlaying(!playing);}else if(e.key==='ArrowRight'&&tab==='replay'){e.preventDefault();step(1);}else if(e.key==='ArrowLeft'&&tab==='replay'){e.preventDefault();step(-1);}else if(e.key.toLowerCase()==='p')setTab('plan');else if(e.key.toLowerCase()==='r')setTab('replay');else if(e.key.toLowerCase()==='e')setTab('execution');else if(e.key.toLowerCase()==='f')$('fullscreen').click();});
+$('source-sha').textContent='Recorded log SHA-256: '+D.provenance.primary_source_sha256;$('raw-log').textContent=D.raw_log;new ResizeObserver(()=>{clearTimeout(persistTimer);persistTimer=setTimeout(render,50);}).observe($('app'));setSlide(slide);renderPlan();render();checkAIConnection();initCampaignLaunch();window.addEventListener('hashchange',routeConsole);routeConsole();if(tab==='replay'&&(location.pathname.endsWith('slide6.html')||new URLSearchParams(location.search).get('autoplay')==='1'))setPlaying(true);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+{
+  "provider": "OpenAI",
+  "model": "gpt-5.4-mini",
+  "generated_at": "2026-10-15T22:29:25+00:00",
+  "context_hash": "993b1fd4d98ef4eaf08e88784fb656bde83e2d1a94efcdc8ece2f189f5fb7563",
+  "prompt_version": "pallipalli-explanations-v4",
+  "request": {
+    "scope": "portfolio",
+    "campaign_id": null,
+    "question": "What does the net gain mean for a marketing analyst, and what should we do before a real rollout?"
+  },
+  "explanation": {
+    "answer": "The recorded portfolio shows a modeled synthetic net gain of 5,301,006 evaluation units versus a 150,641,084 synthetic ARPU baseline, or +3.519%. For an analyst, that means the submitted plan cleared the recorded scoring test and produced a positive deduplicated portfolio outcome, but it is not real revenue, accounting profit, or a guarantee of rollout results. Before any real launch, we should validate the no-direct-pilot campaigns, the non-SMS channels, and the cross-campaign deduplication assumptions with a controlled test plan.",
+    "cautions": [
+      "All money/gain figures are synthetic evaluation units, not real revenue or profit.",
+      "The log does not include the full rejected-candidate ranking or final posterior uncertainty, so it does not prove these were the only or best possible ten campaigns.",
+      "Digital-ads and push final campaigns rely on model-based channel transfer; all recorded pilots were SMS.",
+      "Campaign 10’s last direct mean (.026) is below its .031 SD; do not treat it as having passed the main threshold."
+    ],
+    "headline": "Recorded plan delivered positive synthetic net gain, but rollout still needs validation",
+    "insights": [
+      {
+        "evidence_ids": [
+          "policy"
+        ],
+        "meaning": "The planner uses conservative scoring, historical smoothing, channel-transfer logic, and a cap of ten final campaigns. That explains why a ten-campaign portfolio can be defensible from recorded signals without proving global optimality or revealing every rejected alternative.",
+        "title": "Planner policy explains the recorded selection logic"
+      },
+      {
+        "evidence_ids": [
+          "portfolio",
+          "limits",
+          "units",
+          "learning"
+        ],
+        "meaning": "The portfolio achieved a PASS with 96,544 total synthetic spend, 3,456 remaining, and 15,000 contact capacity fully used. Money remains after pilots, but the contact constraint is exhausted, so extra budget alone cannot reach more people under the same setup. The 5,301,006 figure is modeled synthetic net gain, not realized profit.",
+        "title": "Portfolio result is positive synthetic gain under contact limits"
+      },
+      {
+        "evidence_ids": [
+          "campaign:1",
+          "campaign:2",
+          "campaign:3"
+        ],
+        "meaning": "Campaigns 1–3 use digital ads and each has SMS pilot evidence for a source tariff, but the final channel effect is model-transferred rather than directly pilot-validated in digital ads. Coverage is full for C1’s source cell, partial for C2 and C3. This supports model use, not direct channel proof.",
+        "title": "Digital-ad campaigns rely on channel transfer, not direct final-channel tests"
+      },
+      {
+        "evidence_ids": [
+          "campaign:4",
+          "campaign:5",
+          "campaign:6"
+        ],
+        "meaning": "Campaigns 4 and 6 have matching SMS pilots; campaign 5 has no direct matching pilot. That mix means the plan combines directly observed transitions with a model-selected SMS move where evidence was absent, so C5 especially needs validation before rollout.",
+        "title": "SMS campaigns mix matching pilots and no-direct evidence"
+      },
+      {
+        "evidence_ids": [
+          "campaign:7",
+          "campaign:8",
+          "campaign:9",
+          "campaign:10",
+          "uncertainty"
+        ],
+        "meaning": "Campaigns 7–8 have no direct pilot, campaign 9 has no matching direct pilot and uses a push model transfer, and campaign 10 has direct SMS transition evidence for tariff_8→tariff_20 but its final push effect is still model-transferred. The repeated tariff_8→tariff_20 pilots narrowed uncertainty for that offer, but the final push channel was not directly tested.",
+        "title": "Late portfolio campaigns mostly depend on model transfer"
+      }
+    ],
+    "next_actions": [
+      "Build a pre-rollout test matrix that prioritizes the no-direct-pilot campaigns first, especially campaign 9 and campaigns 5, 7, and 8.",
+      "Run a channel-validation test for the final non-SMS channels, because all recorded pilots were SMS and digital-ads/push effects are transferred models.",
+      "Stress-test deduplication and overlap assumptions so the modeled portfolio gain is not overstated when customer-level collisions rise.",
+      "Treat campaign 10 as a candidate for closer review: it has repeated SMS transition evidence, but the final push effect still comes from model transfer."
+    ],
+    "summary": "The plan’s 5,301,006 synthetic net gain means the recorded scorer found a positive deduplicated portfolio outcome, not guaranteed real-world profit. The main next step is validation: especially no-direct-pilot campaigns, non-SMS channels, and overlap/deduplication assumptions before any rollout."
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "python.defaultInterpreterPath": "${workspaceFolder}/.venv/bin/python",
+  "git.openRepositoryInParentFolders": "never",
+  "git.autofetch": false,
+  "files.exclude": {
+    "**/.venv": true,
+    "**/__pycache__": true,
+    "**/*.pyc": true,
+    "**/.llm-cache": true,
+    "**/.DS_Store": true
+  },
+  "search.exclude": {
+    "**/.venv/**": true,
+    "**/__pycache__/**": true,
+    "**/*.pyc": true,
+    "**/.llm-cache/**": true,
+    "**/node_modules/**": true,
+    "**/.git/**": true,
+    "**/.env*": true
+  },
+  "files.watcherExclude": {
+    "**/.venv/**": true,
+    "**/__pycache__/**": true,
+    "**/.llm-cache/**": true,
+    "**/node_modules/**": true
+  }
+}

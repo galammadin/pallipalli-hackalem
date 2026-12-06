@@ -1,0 +1,1267 @@
+{
+  "schema_version": 1,
+  "provenance": {
+    "primary_source": "output/pallipalli_verified_demo_log.txt",
+    "primary_source_sha256": "db85fdf6f857cea43157ede183c03e8f2164f21c071c35238d2501d1bcac10d3",
+    "representation": "Deterministic parsed replay of an existing recorded run. No new agent execution.",
+    "seed": 42,
+    "seed_source": "Existing research/pallipalli_metrics.json identifies this matching run as seed 42; the text log itself does not print a seed.",
+    "precision": "All effect means, SDs, trust parameters, estimates and scorer outcomes below are rounded exactly as in the text log.",
+    "interpretation_source": "Read-only inspection of submitted agent.py explains units and risk-adjusted estimate semantics; no agent execution.",
+    "optional_static_metadata_source": "research/repos/pallipalli/customer_profile.csv, grouped by current_tariff/arpu_segment; group size>=60, matching submitted MIN_CELL_SIZE. This is metadata, not a fresh model run.",
+    "strict_log_only_rule": "If using only log observations, show 17 named rows plus 10 unlabelled eligible cells. Full 27 row labels require the separately disclosed static metadata."
+  },
+  "limits": {
+    "budget": 100000,
+    "contacts": 15000,
+    "max_pilots": 20,
+    "max_final_campaigns": 10,
+    "candidate_cells": 27,
+    "candidate_hypotheses": 540,
+    "tariff_columns": 21,
+    "pilot_contact_share_policy": 0.25
+  },
+  "units": {
+    "effect": "Normalized channel-independent lift ratio; logged observed values equal raw SMS pilot observation divided by the SMS multiplier 0.65.",
+    "sigma": "Posterior standard deviation after that pilot, in normalized effect-ratio units. Not 95% confidence or profit probability.",
+    "money": "Synthetic evaluation units, not accounting revenue, tenge, or realized business profit.",
+    "planner_estimate": "Rounded risk-adjusted net proxy from submitted planner; does not equal scorer gross or attributed realized campaign profit.",
+    "score_gross_campaign": "Rounded modeled campaign gross before cross-campaign deduplication; do not sum to portfolio gross.",
+    "final_uncertainty": "Not printed per campaign in this log. Last direct-pilot σ is historical, not final campaign σ."
+  },
+  "pilots": [
+    {
+      "index": 1,
+      "id": "pilot_1",
+      "source_tariff": "tariff_4",
+      "segment": "MID",
+      "target_tariff": "tariff_8",
+      "cell_key": "tariff_4/MID",
+      "channel": "sms",
+      "sample_size": 200,
+      "cost": 800,
+      "observed_normalized_effect": 0.149,
+      "mean_before": 0.176,
+      "mean_after": 0.152,
+      "posterior_sd_after": 0.08,
+      "trust_after": {
+        "beta": 0.72,
+        "bias": -0.001,
+        "tau": 0.087,
+        "rho": 0.7
+      },
+      "cumulative_pilot_contacts": 200,
+      "cumulative_pilot_cost": 800,
+      "budget_remaining_after_pilot": 99200,
+      "contacts_remaining_after_pilot": 14800,
+      "source_line": 2,
+      "score": {
+        "name": "pilot_1",
+        "channel": "sms",
+        "contacts": 200,
+        "cost": 800,
+        "gross_lift_before_cross_campaign_deduplication_rounded": 145131,
+        "negative_contacts": 0,
+        "reach_cap_applied": false,
+        "source_line": 46
+      }
+    },
+    {
+      "index": 2,
+      "id": "pilot_2",
+      "source_tariff": "tariff_13",
+      "segment": "MID",
+      "target_tariff": "tariff_8",
+      "cell_key": "tariff_13/MID",
+      "channel": "sms",
+      "sample_size": 200,
+      "cost": 800,
+      "observed_normalized_effect": 0.322,
+      "mean_before": 0.183,
+      "mean_after": 0.306,
+      "posterior_sd_after": 0.08,
+      "trust_after": {
+        "beta": 0.86,
+        "bias": 0.001,
+        "tau": 0.081,
+        "rho": 0.62
+      },
+      "cumulative_pilot_contacts": 400,
+      "cumulative_pilot_cost": 1600,
+      "budget_remaining_after_pilot": 98400,
+      "contacts_remaining_after_pilot": 14600,
+      "source_line": 3,
+      "score": {
+        "name": "pilot_2",
+        "channel": "sms",
+        "contacts": 200,
+        "cost": 800,
+        "gross_lift_before_cross_campaign_deduplication_rounded": 161060,
+        "negative_contacts": 0,
+        "reach_cap_applied": false,
+        "source_line": 47
+      }
+    },
+    {
+      "index": 3,
+      "id": "pilot_3",
+      "source_tariff": "tariff_8",
+      "segment": "HIGH",
+      "target_tariff": "tariff_14",
+      "cell_key": "tariff_8/HIGH",
+      "channel": "sms",
+      "sample_size": 200,
+      "cost": 800,
+      "observed_normalized_effect": -0.161,
+      "mean_before": 0.011,
+      "mean_after": -0.104,
+      "posterior_sd_after": 0.07,
+      "trust_after": {
+        "beta": 0.86,
+        "bias": -0.007,
+        "tau": 0.082,
+        "rho": 0.62
+      },
+      "cumulative_pilot_contacts": 600,
+      "cumulative_pilot_cost": 2400,
+      "budget_remaining_after_pilot": 97600,
+      "contacts_remaining_after_pilot": 14400,
+      "source_line": 4,
+      "score": {
+        "name": "pilot_3",
+        "channel": "sms",
+        "contacts": 200,
+        "cost": 800,
+        "gross_lift_before_cross_campaign_deduplication_rounded": 8982,
+        "negative_contacts": 0,
+        "reach_cap_applied": false,
+        "source_line": 48
+      }
+    },
+    {
+      "index": 4,
+      "id": "pilot_4",
+      "source_tariff": "tariff_8",
+      "segment": "HIGH",
+      "target_tariff": "tariff_19",
+      "cell_key": "tariff_8/HIGH",
+      "channel": "sms",
+      "sample_size": 200,
+      "cost": 800,
+      "observed_normalized_effect": -0.108,
+      "mean_before": -0.0,
+      "mean_after": -0.069,
+      "posterior_sd_after": 0.069,
+      "trust_after": {
+        "beta": 0.87,
+        "bias": -0.012,
+        "tau": 0.074,
+        "rho": 0.62
+      },
+      "cumulative_pilot_contacts": 800,
+      "cumulative_pilot_cost": 3200,
+      "budget_remaining_after_pilot": 96800,
+      "contacts_remaining_after_pilot": 14200,
+      "source_line": 5,
+      "score": {
+        "name": "pilot_4",
+        "channel": "sms",
+        "contacts": 200,
+        "cost": 800,
+        "gross_lift_before_cross_campaign_deduplication_rounded": 6104,
+        "negative_contacts": 0,
+        "reach_cap_applied": false,
+        "source_line": 49
+      }
+    },
+    {
+      "index": 5,
+      "id": "pilot_5",
+      "source_tariff": "tariff_8",
+      "segment": "LOW",
+      "target_tariff": "tariff_9",
+      "cell_key": "tariff_8/LOW",
+      "channel": "sms",
+      "sample_size": 200,
+      "cost": 800,
+      "observed_normalized_effect": 0.455,
+      "mean_before": 0.382,
+      "mean_after": 0.451,
+      "posterior_sd_after": 0.082,
+      "trust_after": {
+        "beta": 0.94,
+        "bias": -0.013,
+        "tau": 0.065,
+        "rho": 0.46
+      },
+      "cumulative_pilot_contacts": 1000,
+      "cumulative_pilot_cost": 4000,
+      "budget_remaining_after_pilot": 96000,
+      "contacts_remaining_after_pilot": 14000,
+      "source_line": 6,
+      "score": {
+        "name": "pilot_5",
+        "channel": "sms",
+        "contacts": 200,
+        "cost": 800,
+        "gross_lift_before_cross_campaign_deduplication_rounded": 182224,
+        "negative_contacts": 0,
+        "reach_cap_applied": false,
+        "source_line": 50
+      }
+    },
+    {
+      "index": 6,
+      "id": "pilot_6",
+      "source_tariff": "tariff_8",
+      "segment": "MID",
+      "target_tariff": "tariff_10",
+      "cell_key": "tariff_8/MID",
+      "channel": "sms",
+      "sample_size": 200,
+      "cost": 800,
+      "observed_normalized_effect": 0.095,
+      "mean_before": 0.077,
+      "mean_after": 0.086,
+      "posterior_sd_after": 0.057,
+      "trust_after": {
+        "beta": 0.96,
+        "bias": -0.012,
+        "tau": 0.054,
+        "rho": 0.41
+      },
+      "cumulative_pilot_contacts": 1200,
+      "cumulative_pilot_cost": 4800,
+      "budget_remaining_after_pilot": 95200,
+      "contacts_remaining_after_pilot": 13800,
+      "source_line": 7,
+      "score": {
+        "name": "pilot_6",
+        "channel": "sms",
+        "contacts": 200,
+        "cost": 800,
+        "gross_lift_before_cross_campaign_deduplication_rounded": 59293,
+        "negative_contacts": 0,
+        "reach_cap_applied": false,
+        "source_line": 51
+      }
+    },
+    {
+      "index": 7,
+      "id": "pilot_7",
+      "source_tariff": "tariff_8",
+      "segment": "HIGH",
+      "target_tariff": "tariff_20",
+      "cell_key": "tariff_8/HIGH",
+      "channel": "sms",
+      "sample_size": 200,
+      "cost": 800,
+      "observed_normalized_effect": 0.081,
+      "mean_before": -0.008,
+      "mean_after": 0.043,
+      "posterior_sd_after": 0.065,
+      "trust_after": {
+        "beta": 0.95,
+        "bias": -0.008,
+        "tau": 0.049,
+        "rho": 0.41
+      },
+      "cumulative_pilot_contacts": 1400,
+      "cumulative_pilot_cost": 5600,
+      "budget_remaining_after_pilot": 94400,
+      "contacts_remaining_after_pilot": 13600,
+      "source_line": 8,
+      "score": {
+        "name": "pilot_7",
+        "channel": "sms",
+        "contacts": 200,
+        "cost": 800,
+        "gross_lift_before_cross_campaign_deduplication_rounded": 4150,
+        "negative_contacts": 0,
+        "reach_cap_applied": false,
+        "source_line": 52
+      }
+    },
+    {
+      "index": 8,
+      "id": "pilot_8",
+      "source_tariff": "tariff_8",
+      "segment": "HIGH",
+      "target_tariff": "tariff_20",
+      "cell_key": "tariff_8/HIGH",
+      "channel": "sms",
+      "sample_size": 200,
+      "cost": 800,
+      "observed_normalized_effect": 0.072,
+      "mean_before": 0.043,
+      "mean_after": 0.054,
+      "posterior_sd_after": 0.052,
+      "trust_after": {
+        "beta": 0.95,
+        "bias": -0.007,
+        "tau": 0.049,
+        "rho": 0.41
+      },
+      "cumulative_pilot_contacts": 1600,
+      "cumulative_pilot_cost": 6400,
+      "budget_remaining_after_pilot": 93600,
+      "contacts_remaining_after_pilot": 13400,
+      "source_line": 9,
+      "score": {
+        "name": "pilot_8",
+        "channel": "sms",
+        "contacts": 200,
+        "cost": 800,
+        "gross_lift_before_cross_campaign_deduplication_rounded": 4068,
+        "negative_contacts": 0,
+        "reach_cap_applied": false,
+        "source_line": 53
+      }
+    },
+    {
+      "index": 9,
+      "id": "pilot_9",
+      "source_tariff": "tariff_8",
+      "segment": "HIGH",
+      "target_tariff": "tariff_20",
+      "cell_key": "tariff_8/HIGH",
+      "channel": "sms",
+      "sample_size": 200,
+      "cost": 800,
+      "observed_normalized_effect": 0.102,
+      "mean_before": 0.054,
+      "mean_after": 0.067,
+      "posterior_sd_after": 0.045,
+      "trust_after": {
+        "beta": 0.94,
+        "bias": -0.006,
+        "tau": 0.049,
+        "rho": 0.41
+      },
+      "cumulative_pilot_contacts": 1800,
+      "cumulative_pilot_cost": 7200,
+      "budget_remaining_after_pilot": 92800,
+      "contacts_remaining_after_pilot": 13200,
+      "source_line": 10,
+      "score": {
+        "name": "pilot_9",
+        "channel": "sms",
+        "contacts": 200,
+        "cost": 800,
+        "gross_lift_before_cross_campaign_deduplication_rounded": 3907,
+        "negative_contacts": 0,
+        "reach_cap_applied": false,
+        "source_line": 54
+      }
+    },
+    {
+      "index": 10,
+      "id": "pilot_10",
+      "source_tariff": "tariff_8",
+      "segment": "HIGH",
+      "target_tariff": "tariff_20",
+      "cell_key": "tariff_8/HIGH",
+      "channel": "sms",
+      "sample_size": 200,
+      "cost": 800,
+      "observed_normalized_effect": 0.045,
+      "mean_before": 0.067,
+      "mean_after": 0.062,
+      "posterior_sd_after": 0.04,
+      "trust_after": {
+        "beta": 0.94,
+        "bias": -0.006,
+        "tau": 0.049,
+        "rho": 0.41
+      },
+      "cumulative_pilot_contacts": 2000,
+      "cumulative_pilot_cost": 8000,
+      "budget_remaining_after_pilot": 92000,
+      "contacts_remaining_after_pilot": 13000,
+      "source_line": 11,
+      "score": {
+        "name": "pilot_10",
+        "channel": "sms",
+        "contacts": 200,
+        "cost": 800,
+        "gross_lift_before_cross_campaign_deduplication_rounded": 3878,
+        "negative_contacts": 0,
+        "reach_cap_applied": false,
+        "source_line": 55
+      }
+    },
+    {
+      "index": 11,
+      "id": "pilot_11",
+      "source_tariff": "tariff_13",
+      "segment": "LOW",
+      "target_tariff": "tariff_8",
+      "cell_key": "tariff_13/LOW",
+      "channel": "sms",
+      "sample_size": 125,
+      "cost": 500,
+      "observed_normalized_effect": 0.615,
+      "mean_before": 0.468,
+      "mean_after": 0.596,
+      "posterior_sd_after": 0.101,
+      "trust_after": {
+        "beta": 1.0,
+        "bias": -0.007,
+        "tau": 0.046,
+        "rho": 0.33
+      },
+      "cumulative_pilot_contacts": 2125,
+      "cumulative_pilot_cost": 8500,
+      "budget_remaining_after_pilot": 91500,
+      "contacts_remaining_after_pilot": 12875,
+      "source_line": 12,
+      "score": {
+        "name": "pilot_11",
+        "channel": "sms",
+        "contacts": 125,
+        "cost": 500,
+        "gross_lift_before_cross_campaign_deduplication_rounded": 145228,
+        "negative_contacts": 0,
+        "reach_cap_applied": false,
+        "source_line": 56
+      }
+    },
+    {
+      "index": 12,
+      "id": "pilot_12",
+      "source_tariff": "tariff_8",
+      "segment": "HIGH",
+      "target_tariff": "tariff_20",
+      "cell_key": "tariff_8/HIGH",
+      "channel": "sms",
+      "sample_size": 200,
+      "cost": 800,
+      "observed_normalized_effect": -0.08,
+      "mean_before": 0.062,
+      "mean_after": 0.037,
+      "posterior_sd_after": 0.036,
+      "trust_after": {
+        "beta": 1.0,
+        "bias": -0.009,
+        "tau": 0.044,
+        "rho": 0.33
+      },
+      "cumulative_pilot_contacts": 2325,
+      "cumulative_pilot_cost": 9300,
+      "budget_remaining_after_pilot": 90700,
+      "contacts_remaining_after_pilot": 12675,
+      "source_line": 13,
+      "score": {
+        "name": "pilot_12",
+        "channel": "sms",
+        "contacts": 200,
+        "cost": 800,
+        "gross_lift_before_cross_campaign_deduplication_rounded": 3971,
+        "negative_contacts": 0,
+        "reach_cap_applied": false,
+        "source_line": 57
+      }
+    },
+    {
+      "index": 13,
+      "id": "pilot_13",
+      "source_tariff": "tariff_8",
+      "segment": "HIGH",
+      "target_tariff": "tariff_20",
+      "cell_key": "tariff_8/HIGH",
+      "channel": "sms",
+      "sample_size": 200,
+      "cost": 800,
+      "observed_normalized_effect": -0.0,
+      "mean_before": 0.037,
+      "mean_after": 0.031,
+      "posterior_sd_after": 0.033,
+      "trust_after": {
+        "beta": 1.0,
+        "bias": -0.01,
+        "tau": 0.043,
+        "rho": 0.33
+      },
+      "cumulative_pilot_contacts": 2525,
+      "cumulative_pilot_cost": 10100,
+      "budget_remaining_after_pilot": 89900,
+      "contacts_remaining_after_pilot": 12475,
+      "source_line": 14,
+      "score": {
+        "name": "pilot_13",
+        "channel": "sms",
+        "contacts": 200,
+        "cost": 800,
+        "gross_lift_before_cross_campaign_deduplication_rounded": 4121,
+        "negative_contacts": 0,
+        "reach_cap_applied": false,
+        "source_line": 58
+      }
+    },
+    {
+      "index": 14,
+      "id": "pilot_14",
+      "source_tariff": "tariff_8",
+      "segment": "HIGH",
+      "target_tariff": "tariff_20",
+      "cell_key": "tariff_8/HIGH",
+      "channel": "sms",
+      "sample_size": 200,
+      "cost": 800,
+      "observed_normalized_effect": -0.012,
+      "mean_before": 0.031,
+      "mean_after": 0.026,
+      "posterior_sd_after": 0.031,
+      "trust_after": {
+        "beta": 1.01,
+        "bias": -0.01,
+        "tau": 0.043,
+        "rho": 0.33
+      },
+      "cumulative_pilot_contacts": 2725,
+      "cumulative_pilot_cost": 10900,
+      "budget_remaining_after_pilot": 89100,
+      "contacts_remaining_after_pilot": 12275,
+      "source_line": 15,
+      "score": {
+        "name": "pilot_14",
+        "channel": "sms",
+        "contacts": 200,
+        "cost": 800,
+        "gross_lift_before_cross_campaign_deduplication_rounded": 4031,
+        "negative_contacts": 0,
+        "reach_cap_applied": false,
+        "source_line": 59
+      }
+    },
+    {
+      "index": 15,
+      "id": "pilot_15",
+      "source_tariff": "tariff_8",
+      "segment": "HIGH",
+      "target_tariff": "tariff_18",
+      "cell_key": "tariff_8/HIGH",
+      "channel": "sms",
+      "sample_size": 200,
+      "cost": 800,
+      "observed_normalized_effect": 0.109,
+      "mean_before": -0.008,
+      "mean_after": 0.057,
+      "posterior_sd_after": 0.064,
+      "trust_after": {
+        "beta": 0.99,
+        "bias": -0.005,
+        "tau": 0.041,
+        "rho": 0.33
+      },
+      "cumulative_pilot_contacts": 2925,
+      "cumulative_pilot_cost": 11700,
+      "budget_remaining_after_pilot": 88300,
+      "contacts_remaining_after_pilot": 12075,
+      "source_line": 16,
+      "score": {
+        "name": "pilot_15",
+        "channel": "sms",
+        "contacts": 200,
+        "cost": 800,
+        "gross_lift_before_cross_campaign_deduplication_rounded": 2013,
+        "negative_contacts": 0,
+        "reach_cap_applied": false,
+        "source_line": 60
+      }
+    },
+    {
+      "index": 16,
+      "id": "pilot_16",
+      "source_tariff": "tariff_8",
+      "segment": "HIGH",
+      "target_tariff": "tariff_18",
+      "cell_key": "tariff_8/HIGH",
+      "channel": "sms",
+      "sample_size": 200,
+      "cost": 800,
+      "observed_normalized_effect": -0.012,
+      "mean_before": 0.057,
+      "mean_after": 0.032,
+      "posterior_sd_after": 0.051,
+      "trust_after": {
+        "beta": 1.0,
+        "bias": -0.007,
+        "tau": 0.039,
+        "rho": 0.33
+      },
+      "cumulative_pilot_contacts": 3125,
+      "cumulative_pilot_cost": 12500,
+      "budget_remaining_after_pilot": 87500,
+      "contacts_remaining_after_pilot": 11875,
+      "source_line": 17,
+      "score": {
+        "name": "pilot_16",
+        "channel": "sms",
+        "contacts": 200,
+        "cost": 800,
+        "gross_lift_before_cross_campaign_deduplication_rounded": 1987,
+        "negative_contacts": 0,
+        "reach_cap_applied": false,
+        "source_line": 61
+      }
+    },
+    {
+      "index": 17,
+      "id": "pilot_17",
+      "source_tariff": "tariff_8",
+      "segment": "HIGH",
+      "target_tariff": "tariff_18",
+      "cell_key": "tariff_8/HIGH",
+      "channel": "sms",
+      "sample_size": 200,
+      "cost": 800,
+      "observed_normalized_effect": -0.029,
+      "mean_before": 0.032,
+      "mean_after": 0.016,
+      "posterior_sd_after": 0.044,
+      "trust_after": {
+        "beta": 1.0,
+        "bias": -0.008,
+        "tau": 0.038,
+        "rho": 0.33
+      },
+      "cumulative_pilot_contacts": 3325,
+      "cumulative_pilot_cost": 13300,
+      "budget_remaining_after_pilot": 86700,
+      "contacts_remaining_after_pilot": 11675,
+      "source_line": 18,
+      "score": {
+        "name": "pilot_17",
+        "channel": "sms",
+        "contacts": 200,
+        "cost": 800,
+        "gross_lift_before_cross_campaign_deduplication_rounded": 2007,
+        "negative_contacts": 0,
+        "reach_cap_applied": false,
+        "source_line": 62
+      }
+    },
+    {
+      "index": 18,
+      "id": "pilot_18",
+      "source_tariff": "tariff_8",
+      "segment": "HIGH",
+      "target_tariff": "tariff_5",
+      "cell_key": "tariff_8/HIGH",
+      "channel": "sms",
+      "sample_size": 200,
+      "cost": 800,
+      "observed_normalized_effect": 0.047,
+      "mean_before": -0.008,
+      "mean_after": 0.021,
+      "posterior_sd_after": 0.063,
+      "trust_after": {
+        "beta": 1.0,
+        "bias": -0.006,
+        "tau": 0.035,
+        "rho": 0.32
+      },
+      "cumulative_pilot_contacts": 3525,
+      "cumulative_pilot_cost": 14100,
+      "budget_remaining_after_pilot": 85900,
+      "contacts_remaining_after_pilot": 11475,
+      "source_line": 19,
+      "score": {
+        "name": "pilot_18",
+        "channel": "sms",
+        "contacts": 200,
+        "cost": 800,
+        "gross_lift_before_cross_campaign_deduplication_rounded": 0,
+        "negative_contacts": 0,
+        "reach_cap_applied": false,
+        "source_line": 63
+      }
+    },
+    {
+      "index": 19,
+      "id": "pilot_19",
+      "source_tariff": "tariff_8",
+      "segment": "HIGH",
+      "target_tariff": "tariff_5",
+      "cell_key": "tariff_8/HIGH",
+      "channel": "sms",
+      "sample_size": 200,
+      "cost": 800,
+      "observed_normalized_effect": 0.036,
+      "mean_before": 0.021,
+      "mean_after": 0.026,
+      "posterior_sd_after": 0.051,
+      "trust_after": {
+        "beta": 0.99,
+        "bias": -0.006,
+        "tau": 0.035,
+        "rho": 0.32
+      },
+      "cumulative_pilot_contacts": 3725,
+      "cumulative_pilot_cost": 14900,
+      "budget_remaining_after_pilot": 85100,
+      "contacts_remaining_after_pilot": 11275,
+      "source_line": 20,
+      "score": {
+        "name": "pilot_19",
+        "channel": "sms",
+        "contacts": 200,
+        "cost": 800,
+        "gross_lift_before_cross_campaign_deduplication_rounded": 0,
+        "negative_contacts": 0,
+        "reach_cap_applied": false,
+        "source_line": 64
+      }
+    }
+  ],
+  "campaigns": [
+    {
+      "index": 1,
+      "id": "low_tariff_13_to_tariff_8_digital_ads",
+      "segment": "LOW",
+      "source_tariffs": [
+        "tariff_13"
+      ],
+      "target_tariff": "tariff_8",
+      "channel": "digital_ads",
+      "cell_keys": [
+        "tariff_13/LOW"
+      ],
+      "planner_estimate_per_contact_rounded": 1246,
+      "planner_estimate_total_rounded": 312657,
+      "direct_pilot_indices": [
+        11
+      ],
+      "direct_tested_source_tariffs": [
+        "tariff_13"
+      ],
+      "source_tariffs_without_matching_pilot": [],
+      "evidence_kind": "direct",
+      "last_direct_pilot_belief": {
+        "index": 11,
+        "mean_after": 0.596,
+        "posterior_sd_after": 0.101
+      },
+      "confidence_display": "Direct pilot · σ at pilot #11",
+      "final_posterior_sd": null,
+      "evidence_explanation": "Matching pilot evidence: #11. Pilots used SMS; the selected channel uses model-based channel transfer. The printed planner estimate is risk-adjusted; the log does not expose final per-campaign uncertainty or a complete choice rationale.",
+      "source_line": 21,
+      "scored": {
+        "name": "low_tariff_13_to_tariff_8_digital_ads",
+        "channel": "digital_ads",
+        "contacts": 251,
+        "cost": 5522,
+        "gross_lift_before_cross_campaign_deduplication_rounded": 369062,
+        "negative_contacts": 0,
+        "reach_cap_applied": false,
+        "source_line": 65
+      }
+    },
+    {
+      "index": 2,
+      "id": "mid_tariff_13_tariff_3_tariff_12_tariff_15_tariff_9_to_tariff_8_digital_ads",
+      "segment": "MID",
+      "source_tariffs": [
+        "tariff_13",
+        "tariff_3",
+        "tariff_12",
+        "tariff_15",
+        "tariff_9"
+      ],
+      "target_tariff": "tariff_8",
+      "channel": "digital_ads",
+      "cell_keys": [
+        "tariff_13/MID",
+        "tariff_3/MID",
+        "tariff_12/MID",
+        "tariff_15/MID",
+        "tariff_9/MID"
+      ],
+      "planner_estimate_per_contact_rounded": 744,
+      "planner_estimate_total_rounded": 1189649,
+      "direct_pilot_indices": [
+        2
+      ],
+      "direct_tested_source_tariffs": [
+        "tariff_13"
+      ],
+      "source_tariffs_without_matching_pilot": [
+        "tariff_3",
+        "tariff_12",
+        "tariff_15",
+        "tariff_9"
+      ],
+      "evidence_kind": "partial_direct",
+      "last_direct_pilot_belief": {
+        "index": 2,
+        "mean_after": 0.306,
+        "posterior_sd_after": 0.08
+      },
+      "confidence_display": "Direct pilot · σ at pilot #2",
+      "final_posterior_sd": null,
+      "evidence_explanation": "Matching pilot evidence: #2. Direct testing covers T13 only; the other source tariffs have no matching pilot in the log. Pilots used SMS; the selected channel uses model-based channel transfer. The printed planner estimate is risk-adjusted; the log does not expose final per-campaign uncertainty or a complete choice rationale.",
+      "source_line": 22,
+      "scored": {
+        "name": "mid_tariff_13_tariff_3_tariff_12_tariff_15_tariff_9_to_tariff_8_digital_ads",
+        "channel": "digital_ads",
+        "contacts": 1598,
+        "cost": 35156,
+        "gross_lift_before_cross_campaign_deduplication_rounded": 1623083,
+        "negative_contacts": 0,
+        "reach_cap_applied": false,
+        "source_line": 66
+      }
+    },
+    {
+      "index": 3,
+      "id": "low_tariff_8_tariff_14_tariff_4_to_tariff_9_digital_ads",
+      "segment": "LOW",
+      "source_tariffs": [
+        "tariff_8",
+        "tariff_14",
+        "tariff_4"
+      ],
+      "target_tariff": "tariff_9",
+      "channel": "digital_ads",
+      "cell_keys": [
+        "tariff_8/LOW",
+        "tariff_14/LOW",
+        "tariff_4/LOW"
+      ],
+      "planner_estimate_per_contact_rounded": 714,
+      "planner_estimate_total_rounded": 704665,
+      "direct_pilot_indices": [
+        5
+      ],
+      "direct_tested_source_tariffs": [
+        "tariff_8"
+      ],
+      "source_tariffs_without_matching_pilot": [
+        "tariff_14",
+        "tariff_4"
+      ],
+      "evidence_kind": "partial_direct",
+      "last_direct_pilot_belief": {
+        "index": 5,
+        "mean_after": 0.451,
+        "posterior_sd_after": 0.082
+      },
+      "confidence_display": "Direct pilot · σ at pilot #5",
+      "final_posterior_sd": null,
+      "evidence_explanation": "Matching pilot evidence: #5. Direct testing covers T8 only; the other source tariffs have no matching pilot in the log. Pilots used SMS; the selected channel uses model-based channel transfer. The printed planner estimate is risk-adjusted; the log does not expose final per-campaign uncertainty or a complete choice rationale.",
+      "source_line": 23,
+      "scored": {
+        "name": "low_tariff_8_tariff_14_tariff_4_to_tariff_9_digital_ads",
+        "channel": "digital_ads",
+        "contacts": 987,
+        "cost": 21714,
+        "gross_lift_before_cross_campaign_deduplication_rounded": 1141237,
+        "negative_contacts": 0,
+        "reach_cap_applied": false,
+        "source_line": 67
+      }
+    },
+    {
+      "index": 4,
+      "id": "mid_tariff_4_tariff_11_to_tariff_8_sms",
+      "segment": "MID",
+      "source_tariffs": [
+        "tariff_4",
+        "tariff_11"
+      ],
+      "target_tariff": "tariff_8",
+      "channel": "sms",
+      "cell_keys": [
+        "tariff_4/MID",
+        "tariff_11/MID"
+      ],
+      "planner_estimate_per_contact_rounded": 280,
+      "planner_estimate_total_rounded": 473432,
+      "direct_pilot_indices": [
+        1
+      ],
+      "direct_tested_source_tariffs": [
+        "tariff_4"
+      ],
+      "source_tariffs_without_matching_pilot": [
+        "tariff_11"
+      ],
+      "evidence_kind": "partial_direct",
+      "last_direct_pilot_belief": {
+        "index": 1,
+        "mean_after": 0.152,
+        "posterior_sd_after": 0.08
+      },
+      "confidence_display": "Direct pilot · σ at pilot #1",
+      "final_posterior_sd": null,
+      "evidence_explanation": "Matching pilot evidence: #1. Direct testing covers T4 only; the other source tariffs have no matching pilot in the log. The printed planner estimate is risk-adjusted; the log does not expose final per-campaign uncertainty or a complete choice rationale.",
+      "source_line": 24,
+      "scored": {
+        "name": "mid_tariff_4_tariff_11_to_tariff_8_sms",
+        "channel": "sms",
+        "contacts": 1691,
+        "cost": 6764,
+        "gross_lift_before_cross_campaign_deduplication_rounded": 1040362,
+        "negative_contacts": 0,
+        "reach_cap_applied": false,
+        "source_line": 68
+      }
+    },
+    {
+      "index": 5,
+      "id": "low_tariff_10_to_tariff_9_sms",
+      "segment": "LOW",
+      "source_tariffs": [
+        "tariff_10"
+      ],
+      "target_tariff": "tariff_9",
+      "channel": "sms",
+      "cell_keys": [
+        "tariff_10/LOW"
+      ],
+      "planner_estimate_per_contact_rounded": 169,
+      "planner_estimate_total_rounded": 62511,
+      "direct_pilot_indices": [],
+      "direct_tested_source_tariffs": [],
+      "source_tariffs_without_matching_pilot": [
+        "tariff_10"
+      ],
+      "evidence_kind": "no_direct",
+      "last_direct_pilot_belief": null,
+      "confidence_display": "No direct pilot · final σ not logged",
+      "final_posterior_sd": null,
+      "evidence_explanation": "No pilot in this log directly tests this audience-to-target transition. The printed planner estimate is risk-adjusted; the log does not expose final per-campaign uncertainty or a complete choice rationale.",
+      "source_line": 25,
+      "scored": {
+        "name": "low_tariff_10_to_tariff_9_sms",
+        "channel": "sms",
+        "contacts": 370,
+        "cost": 1480,
+        "gross_lift_before_cross_campaign_deduplication_rounded": 163512,
+        "negative_contacts": 0,
+        "reach_cap_applied": false,
+        "source_line": 69
+      }
+    },
+    {
+      "index": 6,
+      "id": "mid_tariff_8_to_tariff_10_sms",
+      "segment": "MID",
+      "source_tariffs": [
+        "tariff_8"
+      ],
+      "target_tariff": "tariff_10",
+      "channel": "sms",
+      "cell_keys": [
+        "tariff_8/MID"
+      ],
+      "planner_estimate_per_contact_rounded": 127,
+      "planner_estimate_total_rounded": 217961,
+      "direct_pilot_indices": [
+        6
+      ],
+      "direct_tested_source_tariffs": [
+        "tariff_8"
+      ],
+      "source_tariffs_without_matching_pilot": [],
+      "evidence_kind": "direct",
+      "last_direct_pilot_belief": {
+        "index": 6,
+        "mean_after": 0.086,
+        "posterior_sd_after": 0.057
+      },
+      "confidence_display": "Direct pilot · σ at pilot #6",
+      "final_posterior_sd": null,
+      "evidence_explanation": "Matching pilot evidence: #6. The printed planner estimate is risk-adjusted; the log does not expose final per-campaign uncertainty or a complete choice rationale.",
+      "source_line": 26,
+      "scored": {
+        "name": "mid_tariff_8_to_tariff_10_sms",
+        "channel": "sms",
+        "contacts": 1720,
+        "cost": 6880,
+        "gross_lift_before_cross_campaign_deduplication_rounded": 504524,
+        "negative_contacts": 0,
+        "reach_cap_applied": false,
+        "source_line": 70
+      }
+    },
+    {
+      "index": 7,
+      "id": "low_tariff_11_to_tariff_8_sms",
+      "segment": "LOW",
+      "source_tariffs": [
+        "tariff_11"
+      ],
+      "target_tariff": "tariff_8",
+      "channel": "sms",
+      "cell_keys": [
+        "tariff_11/LOW"
+      ],
+      "planner_estimate_per_contact_rounded": 126,
+      "planner_estimate_total_rounded": 48639,
+      "direct_pilot_indices": [],
+      "direct_tested_source_tariffs": [],
+      "source_tariffs_without_matching_pilot": [
+        "tariff_11"
+      ],
+      "evidence_kind": "no_direct",
+      "last_direct_pilot_belief": null,
+      "confidence_display": "No direct pilot · final σ not logged",
+      "final_posterior_sd": null,
+      "evidence_explanation": "No pilot in this log directly tests this audience-to-target transition. The printed planner estimate is risk-adjusted; the log does not expose final per-campaign uncertainty or a complete choice rationale.",
+      "source_line": 27,
+      "scored": {
+        "name": "low_tariff_11_to_tariff_8_sms",
+        "channel": "sms",
+        "contacts": 387,
+        "cost": 1548,
+        "gross_lift_before_cross_campaign_deduplication_rounded": 196589,
+        "negative_contacts": 0,
+        "reach_cap_applied": false,
+        "source_line": 71
+      }
+    },
+    {
+      "index": 8,
+      "id": "mid_tariff_10_to_tariff_11_sms",
+      "segment": "MID",
+      "source_tariffs": [
+        "tariff_10"
+      ],
+      "target_tariff": "tariff_11",
+      "channel": "sms",
+      "cell_keys": [
+        "tariff_10/MID"
+      ],
+      "planner_estimate_per_contact_rounded": 85,
+      "planner_estimate_total_rounded": 55139,
+      "direct_pilot_indices": [],
+      "direct_tested_source_tariffs": [],
+      "source_tariffs_without_matching_pilot": [
+        "tariff_10"
+      ],
+      "evidence_kind": "no_direct",
+      "last_direct_pilot_belief": null,
+      "confidence_display": "No direct pilot · final σ not logged",
+      "final_posterior_sd": null,
+      "evidence_explanation": "No pilot in this log directly tests this audience-to-target transition. The printed planner estimate is risk-adjusted; the log does not expose final per-campaign uncertainty or a complete choice rationale.",
+      "source_line": 28,
+      "scored": {
+        "name": "mid_tariff_10_to_tariff_11_sms",
+        "channel": "sms",
+        "contacts": 645,
+        "cost": 2580,
+        "gross_lift_before_cross_campaign_deduplication_rounded": 192631,
+        "negative_contacts": 0,
+        "reach_cap_applied": false,
+        "source_line": 72
+      }
+    },
+    {
+      "index": 9,
+      "id": "mid_tariff_14_to_tariff_9_push",
+      "segment": "MID",
+      "source_tariffs": [
+        "tariff_14"
+      ],
+      "target_tariff": "tariff_9",
+      "channel": "push",
+      "cell_keys": [
+        "tariff_14/MID"
+      ],
+      "planner_estimate_per_contact_rounded": 63,
+      "planner_estimate_total_rounded": 47936,
+      "direct_pilot_indices": [],
+      "direct_tested_source_tariffs": [],
+      "source_tariffs_without_matching_pilot": [
+        "tariff_14"
+      ],
+      "evidence_kind": "no_direct",
+      "last_direct_pilot_belief": null,
+      "confidence_display": "No direct pilot · final σ not logged",
+      "final_posterior_sd": null,
+      "evidence_explanation": "No pilot in this log directly tests this audience-to-target transition. The printed planner estimate is risk-adjusted; the log does not expose final per-campaign uncertainty or a complete choice rationale.",
+      "source_line": 29,
+      "scored": {
+        "name": "mid_tariff_14_to_tariff_9_push",
+        "channel": "push",
+        "contacts": 755,
+        "cost": 0,
+        "gross_lift_before_cross_campaign_deduplication_rounded": 98120,
+        "negative_contacts": 0,
+        "reach_cap_applied": false,
+        "source_line": 73
+      }
+    },
+    {
+      "index": 10,
+      "id": "high_tariff_8_to_tariff_20_push",
+      "segment": "HIGH",
+      "source_tariffs": [
+        "tariff_8"
+      ],
+      "target_tariff": "tariff_20",
+      "channel": "push",
+      "cell_keys": [
+        "tariff_8/HIGH"
+      ],
+      "planner_estimate_per_contact_rounded": 41,
+      "planner_estimate_total_rounded": 100267,
+      "direct_pilot_indices": [
+        7,
+        8,
+        9,
+        10,
+        12,
+        13,
+        14
+      ],
+      "direct_tested_source_tariffs": [
+        "tariff_8"
+      ],
+      "source_tariffs_without_matching_pilot": [],
+      "evidence_kind": "direct",
+      "last_direct_pilot_belief": {
+        "index": 14,
+        "mean_after": 0.026,
+        "posterior_sd_after": 0.031
+      },
+      "confidence_display": "Direct pilot · σ at pilot #14",
+      "final_posterior_sd": null,
+      "evidence_explanation": "Matching pilot evidence: #7, #8, #9, #10, #12, #13, #14. Pilots used SMS; the selected channel uses model-based channel transfer. The printed planner estimate is risk-adjusted; the log does not expose final per-campaign uncertainty or a complete choice rationale.",
+      "source_line": 30,
+      "scored": {
+        "name": "high_tariff_8_to_tariff_20_push",
+        "channel": "push",
+        "contacts": 2871,
+        "cost": 0,
+        "gross_lift_before_cross_campaign_deduplication_rounded": 43762,
+        "negative_contacts": 0,
+        "reach_cap_applied": true,
+        "source_line": 74
+      }
+    }
+  ],
+  "summary": {
+    "status": "PASS",
+    "pilot_count": 19,
+    "final_campaign_count": 10,
+    "scorer_campaign_count_including_pilots": 29,
+    "pilot_contacts": 3725,
+    "pilot_cost": 14900,
+    "final_contacts": 11275,
+    "final_campaign_cost": 81644,
+    "total_contacts": 15000,
+    "unique_customers_targeted": 12098,
+    "coverage_pct_rounded": 51.6,
+    "baseline_arpu_rounded": 150641084,
+    "gross_lift_deduplicated_rounded": 5397550,
+    "total_cost": 96544,
+    "net_gain_rounded": 5301006,
+    "growth_vs_baseline_pct_rounded": 3.519,
+    "budget_used_pct": 96.544,
+    "budget_remaining_after_pilots": 85100,
+    "budget_remaining_after_all_campaigns": 3456,
+    "risk_score_pct_mock": 0.0,
+    "distinct_tested_hypotheses": 10,
+    "distinct_tested_cells": 6,
+    "named_cells_in_log": 17,
+    "planner_estimate_total_sum_rounded": 3212856
+  },
+  "contact_quarter_moment": {
+    "title": "A quarter of contact capacity spent learning",
+    "pilot_contacts": 3725,
+    "contact_capacity": 15000,
+    "share_pct": 24.833333333333332,
+    "pilot_budget_share_pct": 14.9,
+    "max_policy_contacts": 3750,
+    "unused_policy_allowance_contacts": 25,
+    "safe_script": "Nineteen pilots used 3,725 contact events — 24.8% of contact capacity — and 14,900 synthetic budget units. That leaves 11,275 contacts for the final plan.",
+    "unsupported": "The log does not show a quarter of revenue, a 25% revenue increase, or 25% of money spent on pilots."
+  },
+  "known_cell_keys": [
+    "tariff_10/LOW",
+    "tariff_10/MID",
+    "tariff_11/LOW",
+    "tariff_11/MID",
+    "tariff_12/MID",
+    "tariff_13/LOW",
+    "tariff_13/MID",
+    "tariff_14/LOW",
+    "tariff_14/MID",
+    "tariff_15/MID",
+    "tariff_3/MID",
+    "tariff_4/LOW",
+    "tariff_4/MID",
+    "tariff_8/HIGH",
+    "tariff_8/LOW",
+    "tariff_8/MID",
+    "tariff_9/MID"
+  ],
+  "log_only_map_rows": [
+    "tariff_10/LOW",
+    "tariff_10/MID",
+    "tariff_11/LOW",
+    "tariff_11/MID",
+    "tariff_12/MID",
+    "tariff_13/LOW",
+    "tariff_13/MID",
+    "tariff_14/LOW",
+    "tariff_14/MID",
+    "tariff_15/MID",
+    "tariff_3/MID",
+    "tariff_4/LOW",
+    "tariff_4/MID",
+    "tariff_8/HIGH",
+    "tariff_8/LOW",
+    "tariff_8/MID",
+    "tariff_9/MID",
+    "Unnamed eligible cell 1",
+    "Unnamed eligible cell 2",
+    "Unnamed eligible cell 3",
+    "Unnamed eligible cell 4",
+    "Unnamed eligible cell 5",
+    "Unnamed eligible cell 6",
+    "Unnamed eligible cell 7",
+    "Unnamed eligible cell 8",
+    "Unnamed eligible cell 9",
+    "Unnamed eligible cell 10"
+  ],
+  "uncertainty_examples": [
+    {
+      "cell_key": "tariff_8/HIGH",
+      "target_tariff": "tariff_20",
+      "first_pilot": 7,
+      "last_direct_pilot": 14,
+      "first_sd": 0.065,
+      "last_sd": 0.031,
+      "relative_sd_reduction_pct": 52.307692307692314,
+      "title": "Repeat measurement narrows this offer’s uncertainty",
+      "caveat": "Measured from first logged posterior for this offer, not from initial prior. Other hypotheses’ SDs are not logged."
+    },
+    {
+      "cell_key": "tariff_8/HIGH",
+      "target_tariff": "tariff_20",
+      "pilot": 12,
+      "observation": -0.08,
+      "mean_before": 0.062,
+      "mean_after": 0.037,
+      "sd_before": 0.04,
+      "sd_after": 0.036,
+      "title": "A disappointing pilot changes the decision evidence"
+    }
+  ],
+  "presentation_caveats": [
+    "Prototype analyst console; replay of an existing synthetic mock evaluation, not a live production run.",
+    "The logging reveals observations and estimates, not private chain-of-thought. Say watch the agent update, test, and plan.",
+    "Log-only matrix state must not fabricate540initial beliefs or values for unobserved cells. Untested/unlogged is neutral.",
+    "Final campaign evidence links are exact transition matches in this log, not an assertion that those pilots alone caused the campaign.",
+    "A pilot with negative noisy observation can still have positive retrospective true mock gross; do not conflate the two.",
+    "Do not infer chronological revenue accumulation by adding per-campaign gross: unique subscribers are deduplicated at portfolio scoring.",
+    "The printed remaining budget85,100is the post-pilot environment balance. Final scorer spend is96,544and final unused balance3,456.",
+    "The high8-to20push planner total and contacts are not perfectly aligned with executed counts: a previously verified audit found planned2,417vs scored2,871. Use actual scored contacts and label planner estimate clearly.",
+    "Exact final per-campaign confidence percentages and full counterfactual ranking are not available in the recorded text log."
+  ],
+  "raw_log": "[agent] ячеек: 27, гипотез для разведки: 540\n[agent] пилот tariff_4/MID → tariff_8 n=200: наблюдали +0.149, оценка +0.176 → +0.152 ± 0.080; доверие к истории β=0.72 b=-0.001 τ=0.087 ρ=0.70\n[agent] пилот tariff_13/MID → tariff_8 n=200: наблюдали +0.322, оценка +0.183 → +0.306 ± 0.080; доверие к истории β=0.86 b=+0.001 τ=0.081 ρ=0.62\n[agent] пилот tariff_8/HIGH → tariff_14 n=200: наблюдали -0.161, оценка +0.011 → -0.104 ± 0.070; доверие к истории β=0.86 b=-0.007 τ=0.082 ρ=0.62\n[agent] пилот tariff_8/HIGH → tariff_19 n=200: наблюдали -0.108, оценка -0.000 → -0.069 ± 0.069; доверие к истории β=0.87 b=-0.012 τ=0.074 ρ=0.62\n[agent] пилот tariff_8/LOW → tariff_9 n=200: наблюдали +0.455, оценка +0.382 → +0.451 ± 0.082; доверие к истории β=0.94 b=-0.013 τ=0.065 ρ=0.46\n[agent] пилот tariff_8/MID → tariff_10 n=200: наблюдали +0.095, оценка +0.077 → +0.086 ± 0.057; доверие к истории β=0.96 b=-0.012 τ=0.054 ρ=0.41\n[agent] пилот tariff_8/HIGH → tariff_20 n=200: наблюдали +0.081, оценка -0.008 → +0.043 ± 0.065; доверие к истории β=0.95 b=-0.008 τ=0.049 ρ=0.41\n[agent] пилот tariff_8/HIGH → tariff_20 n=200: наблюдали +0.072, оценка +0.043 → +0.054 ± 0.052; доверие к истории β=0.95 b=-0.007 τ=0.049 ρ=0.41\n[agent] пилот tariff_8/HIGH → tariff_20 n=200: наблюдали +0.102, оценка +0.054 → +0.067 ± 0.045; доверие к истории β=0.94 b=-0.006 τ=0.049 ρ=0.41\n[agent] пилот tariff_8/HIGH → tariff_20 n=200: наблюдали +0.045, оценка +0.067 → +0.062 ± 0.040; доверие к истории β=0.94 b=-0.006 τ=0.049 ρ=0.41\n[agent] пилот tariff_13/LOW → tariff_8 n=125: наблюдали +0.615, оценка +0.468 → +0.596 ± 0.101; доверие к истории β=1.00 b=-0.007 τ=0.046 ρ=0.33\n[agent] пилот tariff_8/HIGH → tariff_20 n=200: наблюдали -0.080, оценка +0.062 → +0.037 ± 0.036; доверие к истории β=1.00 b=-0.009 τ=0.044 ρ=0.33\n[agent] пилот tariff_8/HIGH → tariff_20 n=200: наблюдали -0.000, оценка +0.037 → +0.031 ± 0.033; доверие к истории β=1.00 b=-0.010 τ=0.043 ρ=0.33\n[agent] пилот tariff_8/HIGH → tariff_20 n=200: наблюдали -0.012, оценка +0.031 → +0.026 ± 0.031; доверие к истории β=1.01 b=-0.010 τ=0.043 ρ=0.33\n[agent] пилот tariff_8/HIGH → tariff_18 n=200: наблюдали +0.109, оценка -0.008 → +0.057 ± 0.064; доверие к истории β=0.99 b=-0.005 τ=0.041 ρ=0.33\n[agent] пилот tariff_8/HIGH → tariff_18 n=200: наблюдали -0.012, оценка +0.057 → +0.032 ± 0.051; доверие к истории β=1.00 b=-0.007 τ=0.039 ρ=0.33\n[agent] пилот tariff_8/HIGH → tariff_18 n=200: наблюдали -0.029, оценка +0.032 → +0.016 ± 0.044; доверие к истории β=1.00 b=-0.008 τ=0.038 ρ=0.33\n[agent] пилот tariff_8/HIGH → tariff_5 n=200: наблюдали +0.047, оценка -0.008 → +0.021 ± 0.063; доверие к истории β=1.00 b=-0.006 τ=0.035 ρ=0.32\n[agent] пилот tariff_8/HIGH → tariff_5 n=200: наблюдали +0.036, оценка +0.021 → +0.026 ± 0.051; доверие к истории β=0.99 b=-0.006 τ=0.035 ρ=0.32\n[agent] кампания low_tariff_13_to_tariff_8_digital_ads: ~1,246/контакт, ~312,657 итого\n[agent] кампания mid_tariff_13_tariff_3_tariff_12_tariff_15_tariff_9_to_tariff_8_digital_ads: ~744/контакт, ~1,189,649 итого\n[agent] кампания low_tariff_8_tariff_14_tariff_4_to_tariff_9_digital_ads: ~714/контакт, ~704,665 итого\n[agent] кампания mid_tariff_4_tariff_11_to_tariff_8_sms: ~280/контакт, ~473,432 итого\n[agent] кампания low_tariff_10_to_tariff_9_sms: ~169/контакт, ~62,511 итого\n[agent] кампания mid_tariff_8_to_tariff_10_sms: ~127/контакт, ~217,961 итого\n[agent] кампания low_tariff_11_to_tariff_8_sms: ~126/контакт, ~48,639 итого\n[agent] кампания mid_tariff_10_to_tariff_11_sms: ~85/контакт, ~55,139 итого\n[agent] кампания mid_tariff_14_to_tariff_9_push: ~63/контакт, ~47,936 итого\n[agent] кампания high_tariff_8_to_tariff_20_push: ~41/контакт, ~100,267 итого\n=== Результат команды: local ===\nСтатус: PASS\nBaseline ARPU (без кампаний):      150,641,084\nПрирост ARPU (gross):                5,397,550\nЗатраты на коммуникацию:                96,544\nЧИСТЫЙ РЕЗУЛЬТАТ (net):              5,301,006   (+3.519% к baseline)\nARPU после кампаний:               155,942,090\n\nКампаний: 29  |  контактов: 15,000  |  уникальных абонентов: 12,098 (51.6%)\nСредний чистый прирост на абонента: 438.2\nROI (gross lift / затраты): 55.91\nRisk score (% абонентов с отрицательным эффектом): 0.0%\nБюджет: 96,544 из 100,000 у.е. (96.5%)\n\nПо кампаниям (gross, до дедупликации между кампаниями):\n  - pilot_1 [sms]: контактов=200  cost=800  gross_lift=145,131  negative=0\n  - pilot_2 [sms]: контактов=200  cost=800  gross_lift=161,060  negative=0\n  - pilot_3 [sms]: контактов=200  cost=800  gross_lift=8,982  negative=0\n  - pilot_4 [sms]: контактов=200  cost=800  gross_lift=6,104  negative=0\n  - pilot_5 [sms]: контактов=200  cost=800  gross_lift=182,224  negative=0\n  - pilot_6 [sms]: контактов=200  cost=800  gross_lift=59,293  negative=0\n  - pilot_7 [sms]: контактов=200  cost=800  gross_lift=4,150  negative=0\n  - pilot_8 [sms]: контактов=200  cost=800  gross_lift=4,068  negative=0\n  - pilot_9 [sms]: контактов=200  cost=800  gross_lift=3,907  negative=0\n  - pilot_10 [sms]: контактов=200  cost=800  gross_lift=3,878  negative=0\n  - pilot_11 [sms]: контактов=125  cost=500  gross_lift=145,228  negative=0\n  - pilot_12 [sms]: контактов=200  cost=800  gross_lift=3,971  negative=0\n  - pilot_13 [sms]: контактов=200  cost=800  gross_lift=4,121  negative=0\n  - pilot_14 [sms]: контактов=200  cost=800  gross_lift=4,031  negative=0\n  - pilot_15 [sms]: контактов=200  cost=800  gross_lift=2,013  negative=0\n  - pilot_16 [sms]: контактов=200  cost=800  gross_lift=1,987  negative=0\n  - pilot_17 [sms]: контактов=200  cost=800  gross_lift=2,007  negative=0\n  - pilot_18 [sms]: контактов=200  cost=800  gross_lift=0  negative=0\n  - pilot_19 [sms]: контактов=200  cost=800  gross_lift=0  negative=0\n  - low_tariff_13_to_tariff_8_digital_ads [digital_ads]: контактов=251  cost=5,522  gross_lift=369,062  negative=0\n  - mid_tariff_13_tariff_3_tariff_12_tariff_15_tariff_9_to_tariff_8_digital_ads [digital_ads]: контактов=1,598  cost=35,156  gross_lift=1,623,083  negative=0\n  - low_tariff_8_tariff_14_tariff_4_to_tariff_9_digital_ads [digital_ads]: контактов=987  cost=21,714  gross_lift=1,141,237  negative=0\n  - mid_tariff_4_tariff_11_to_tariff_8_sms [sms]: контактов=1,691  cost=6,764  gross_lift=1,040,362  negative=0\n  - low_tariff_10_to_tariff_9_sms [sms]: контактов=370  cost=1,480  gross_lift=163,512  negative=0\n  - mid_tariff_8_to_tariff_10_sms [sms]: контактов=1,720  cost=6,880  gross_lift=504,524  negative=0\n  - low_tariff_11_to_tariff_8_sms [sms]: контактов=387  cost=1,548  gross_lift=196,589  negative=0\n  - mid_tariff_10_to_tariff_11_sms [sms]: контактов=645  cost=2,580  gross_lift=192,631  negative=0\n  - mid_tariff_14_to_tariff_9_push [push]: контактов=755  cost=0  gross_lift=98,120  negative=0\n  - high_tariff_8_to_tariff_20_push [push]: контактов=2,871  cost=0  gross_lift=43,762  negative=0  [обрезано общим лимитом охвата]\n\nПилотов проведено: 19 из 20\nОсталось бюджета: 85,100 из 100,000\nОсталось охвата:  11,275 из 15,000\n"
+}

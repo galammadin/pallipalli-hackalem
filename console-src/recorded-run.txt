@@ -1,0 +1,78 @@
+[agent] ячеек: 27, гипотез для разведки: 540
+[agent] пилот tariff_4/MID → tariff_8 n=200: наблюдали +0.149, оценка +0.176 → +0.152 ± 0.080; доверие к истории β=0.72 b=-0.001 τ=0.087 ρ=0.70
+[agent] пилот tariff_13/MID → tariff_8 n=200: наблюдали +0.322, оценка +0.183 → +0.306 ± 0.080; доверие к истории β=0.86 b=+0.001 τ=0.081 ρ=0.62
+[agent] пилот tariff_8/HIGH → tariff_14 n=200: наблюдали -0.161, оценка +0.011 → -0.104 ± 0.070; доверие к истории β=0.86 b=-0.007 τ=0.082 ρ=0.62
+[agent] пилот tariff_8/HIGH → tariff_19 n=200: наблюдали -0.108, оценка -0.000 → -0.069 ± 0.069; доверие к истории β=0.87 b=-0.012 τ=0.074 ρ=0.62
+[agent] пилот tariff_8/LOW → tariff_9 n=200: наблюдали +0.455, оценка +0.382 → +0.451 ± 0.082; доверие к истории β=0.94 b=-0.013 τ=0.065 ρ=0.46
+[agent] пилот tariff_8/MID → tariff_10 n=200: наблюдали +0.095, оценка +0.077 → +0.086 ± 0.057; доверие к истории β=0.96 b=-0.012 τ=0.054 ρ=0.41
+[agent] пилот tariff_8/HIGH → tariff_20 n=200: наблюдали +0.081, оценка -0.008 → +0.043 ± 0.065; доверие к истории β=0.95 b=-0.008 τ=0.049 ρ=0.41
+[agent] пилот tariff_8/HIGH → tariff_20 n=200: наблюдали +0.072, оценка +0.043 → +0.054 ± 0.052; доверие к истории β=0.95 b=-0.007 τ=0.049 ρ=0.41
+[agent] пилот tariff_8/HIGH → tariff_20 n=200: наблюдали +0.102, оценка +0.054 → +0.067 ± 0.045; доверие к истории β=0.94 b=-0.006 τ=0.049 ρ=0.41
+[agent] пилот tariff_8/HIGH → tariff_20 n=200: наблюдали +0.045, оценка +0.067 → +0.062 ± 0.040; доверие к истории β=0.94 b=-0.006 τ=0.049 ρ=0.41
+[agent] пилот tariff_13/LOW → tariff_8 n=125: наблюдали +0.615, оценка +0.468 → +0.596 ± 0.101; доверие к истории β=1.00 b=-0.007 τ=0.046 ρ=0.33
+[agent] пилот tariff_8/HIGH → tariff_20 n=200: наблюдали -0.080, оценка +0.062 → +0.037 ± 0.036; доверие к истории β=1.00 b=-0.009 τ=0.044 ρ=0.33
+[agent] пилот tariff_8/HIGH → tariff_20 n=200: наблюдали -0.000, оценка +0.037 → +0.031 ± 0.033; доверие к истории β=1.00 b=-0.010 τ=0.043 ρ=0.33
+[agent] пилот tariff_8/HIGH → tariff_20 n=200: наблюдали -0.012, оценка +0.031 → +0.026 ± 0.031; доверие к истории β=1.01 b=-0.010 τ=0.043 ρ=0.33
+[agent] пилот tariff_8/HIGH → tariff_18 n=200: наблюдали +0.109, оценка -0.008 → +0.057 ± 0.064; доверие к истории β=0.99 b=-0.005 τ=0.041 ρ=0.33
+[agent] пилот tariff_8/HIGH → tariff_18 n=200: наблюдали -0.012, оценка +0.057 → +0.032 ± 0.051; доверие к истории β=1.00 b=-0.007 τ=0.039 ρ=0.33
+[agent] пилот tariff_8/HIGH → tariff_18 n=200: наблюдали -0.029, оценка +0.032 → +0.016 ± 0.044; доверие к истории β=1.00 b=-0.008 τ=0.038 ρ=0.33
+[agent] пилот tariff_8/HIGH → tariff_5 n=200: наблюдали +0.047, оценка -0.008 → +0.021 ± 0.063; доверие к истории β=1.00 b=-0.006 τ=0.035 ρ=0.32
+[agent] пилот tariff_8/HIGH → tariff_5 n=200: наблюдали +0.036, оценка +0.021 → +0.026 ± 0.051; доверие к истории β=0.99 b=-0.006 τ=0.035 ρ=0.32
+[agent] кампания low_tariff_13_to_tariff_8_digital_ads: ~1,246/контакт, ~312,657 итого
+[agent] кампания mid_tariff_13_tariff_3_tariff_12_tariff_15_tariff_9_to_tariff_8_digital_ads: ~744/контакт, ~1,189,649 итого
+[agent] кампания low_tariff_8_tariff_14_tariff_4_to_tariff_9_digital_ads: ~714/контакт, ~704,665 итого
+[agent] кампания mid_tariff_4_tariff_11_to_tariff_8_sms: ~280/контакт, ~473,432 итого
+[agent] кампания low_tariff_10_to_tariff_9_sms: ~169/контакт, ~62,511 итого
+[agent] кампания mid_tariff_8_to_tariff_10_sms: ~127/контакт, ~217,961 итого
+[agent] кампания low_tariff_11_to_tariff_8_sms: ~126/контакт, ~48,639 итого
+[agent] кампания mid_tariff_10_to_tariff_11_sms: ~85/контакт, ~55,139 итого
+[agent] кампания mid_tariff_14_to_tariff_9_push: ~63/контакт, ~47,936 итого
+[agent] кампания high_tariff_8_to_tariff_20_push: ~41/контакт, ~100,267 итого
+=== Результат команды: local ===
+Статус: PASS
+Baseline ARPU (без кампаний):      150,641,084
+Прирост ARPU (gross):                5,397,550
+Затраты на коммуникацию:                96,544
+ЧИСТЫЙ РЕЗУЛЬТАТ (net):              5,301,006   (+3.519% к baseline)
+ARPU после кампаний:               155,942,090
+
+Кампаний: 29  |  контактов: 15,000  |  уникальных абонентов: 12,098 (51.6%)
+Средний чистый прирост на абонента: 438.2
+ROI (gross lift / затраты): 55.91
+Risk score (% абонентов с отрицательным эффектом): 0.0%
+Бюджет: 96,544 из 100,000 у.е. (96.5%)
+
+По кампаниям (gross, до дедупликации между кампаниями):
+  - pilot_1 [sms]: контактов=200  cost=800  gross_lift=145,131  negative=0
+  - pilot_2 [sms]: контактов=200  cost=800  gross_lift=161,060  negative=0
+  - pilot_3 [sms]: контактов=200  cost=800  gross_lift=8,982  negative=0
+  - pilot_4 [sms]: контактов=200  cost=800  gross_lift=6,104  negative=0
+  - pilot_5 [sms]: контактов=200  cost=800  gross_lift=182,224  negative=0
+  - pilot_6 [sms]: контактов=200  cost=800  gross_lift=59,293  negative=0
+  - pilot_7 [sms]: контактов=200  cost=800  gross_lift=4,150  negative=0
+  - pilot_8 [sms]: контактов=200  cost=800  gross_lift=4,068  negative=0
+  - pilot_9 [sms]: контактов=200  cost=800  gross_lift=3,907  negative=0
+  - pilot_10 [sms]: контактов=200  cost=800  gross_lift=3,878  negative=0
+  - pilot_11 [sms]: контактов=125  cost=500  gross_lift=145,228  negative=0
+  - pilot_12 [sms]: контактов=200  cost=800  gross_lift=3,971  negative=0
+  - pilot_13 [sms]: контактов=200  cost=800  gross_lift=4,121  negative=0
+  - pilot_14 [sms]: контактов=200  cost=800  gross_lift=4,031  negative=0
+  - pilot_15 [sms]: контактов=200  cost=800  gross_lift=2,013  negative=0
+  - pilot_16 [sms]: контактов=200  cost=800  gross_lift=1,987  negative=0
+  - pilot_17 [sms]: контактов=200  cost=800  gross_lift=2,007  negative=0
+  - pilot_18 [sms]: контактов=200  cost=800  gross_lift=0  negative=0
+  - pilot_19 [sms]: контактов=200  cost=800  gross_lift=0  negative=0
+  - low_tariff_13_to_tariff_8_digital_ads [digital_ads]: контактов=251  cost=5,522  gross_lift=369,062  negative=0
+  - mid_tariff_13_tariff_3_tariff_12_tariff_15_tariff_9_to_tariff_8_digital_ads [digital_ads]: контактов=1,598  cost=35,156  gross_lift=1,623,083  negative=0
+  - low_tariff_8_tariff_14_tariff_4_to_tariff_9_digital_ads [digital_ads]: контактов=987  cost=21,714  gross_lift=1,141,237  negative=0
+  - mid_tariff_4_tariff_11_to_tariff_8_sms [sms]: контактов=1,691  cost=6,764  gross_lift=1,040,362  negative=0
+  - low_tariff_10_to_tariff_9_sms [sms]: контактов=370  cost=1,480  gross_lift=163,512  negative=0
+  - mid_tariff_8_to_tariff_10_sms [sms]: контактов=1,720  cost=6,880  gross_lift=504,524  negative=0
+  - low_tariff_11_to_tariff_8_sms [sms]: контактов=387  cost=1,548  gross_lift=196,589  negative=0
+  - mid_tariff_10_to_tariff_11_sms [sms]: контактов=645  cost=2,580  gross_lift=192,631  negative=0
+  - mid_tariff_14_to_tariff_9_push [push]: контактов=755  cost=0  gross_lift=98,120  negative=0
+  - high_tariff_8_to_tariff_20_push [push]: контактов=2,871  cost=0  gross_lift=43,762  negative=0  [обрезано общим лимитом охвата]
+
+Пилотов проведено: 19 из 20
+Осталось бюджета: 85,100 из 100,000
+Осталось охвата:  11,275 из 15,000

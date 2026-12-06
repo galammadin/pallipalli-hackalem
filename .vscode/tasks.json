@@ -1,0 +1,69 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Setup optimizer environment (optional)",
+      "type": "process",
+      "command": "/bin/zsh",
+      "args": ["${workspaceFolder}/scripts/project_python.sh", "${workspaceFolder}/scripts/setup_macos.py"],
+      "options": {"cwd": "${workspaceFolder}"},
+      "detail": "Create the optional optimizer virtual environment and install its requirements. The dashboard does not need it.",
+      "presentation": {"reveal": "always", "panel": "dedicated", "focus": true},
+      "problemMatcher": []
+    },
+    {
+      "label": "Build dashboard",
+      "type": "process",
+      "command": "/bin/zsh",
+      "args": ["${workspaceFolder}/scripts/project_python.sh", "${workspaceFolder}/scripts/build_dashboard.py"],
+      "options": {"cwd": "${workspaceFolder}"},
+      "detail": "Build the dashboard from the editable console sources and existing evidence. Does not run the optimizer.",
+      "group": {"kind": "build", "isDefault": true},
+      "presentation": {"reveal": "always", "panel": "shared"},
+      "problemMatcher": []
+    },
+    {
+      "label": "Start dashboard",
+      "type": "process",
+      "command": "/bin/zsh",
+      "args": ["${workspaceFolder}/scripts/project_python.sh", "${workspaceFolder}/scripts/start_dashboard.py"],
+      "options": {"cwd": "${workspaceFolder}"},
+      "detail": "Open the local dashboard on port 8770. Enter an optional key privately in this terminal; leave the terminal open.",
+      "presentation": {"reveal": "always", "panel": "dedicated", "focus": true},
+      "runOptions": {"instanceLimit": 1},
+      "problemMatcher": []
+    },
+    {
+      "label": "Test dashboard backend (offline)",
+      "type": "process",
+      "command": "/bin/zsh",
+      "args": ["${workspaceFolder}/scripts/project_python.sh", "${workspaceFolder}/console-src/test_console_server.py"],
+      "options": {"cwd": "${workspaceFolder}"},
+      "detail": "Run the offline API-contract and evidence tests without contacting OpenAI.",
+      "group": "test",
+      "presentation": {"reveal": "always", "panel": "shared"},
+      "problemMatcher": []
+    },
+    {
+      "label": "Test launch engine (Node, optional)",
+      "type": "process",
+      "command": "node",
+      "args": ["${workspaceFolder}/console-src/test_launch_engine.js"],
+      "options": {"cwd": "${workspaceFolder}"},
+      "detail": "Run local launch-engine tests. Node is needed only for this development check.",
+      "group": "test",
+      "presentation": {"reveal": "always", "panel": "shared"},
+      "problemMatcher": []
+    },
+    {
+      "label": "Evaluate optimizer (manual)",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": ["${workspaceFolder}/local_eval.py"],
+      "options": {"cwd": "${workspaceFolder}"},
+      "detail": "Manually run the submitted optimizer evaluation after optional environment setup. Never runs as a build or startup task.",
+      "presentation": {"reveal": "always", "panel": "dedicated", "focus": true},
+      "problemMatcher": []
+    }
+  ]
+}

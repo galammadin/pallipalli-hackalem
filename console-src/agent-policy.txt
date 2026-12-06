@@ -1,0 +1,113 @@
+PalliPalli LLM dashboard: evidence and explanation contract
+Reviewed 2026-10-16. Read-only review; no agent runs or credentials accessed.
+
+1. Sources and scope
+
+The authentic decision implementation is research/repos/pallipalli/agent.py.
+agent_template.py is the organizer baseline and must NOT be used to describe
+PalliPalli's submitted strategy. Existing output/pallipalli-console/replay-data.json is already
+strict log-only: unlike research/console_evidence.json it excludes optional
+static cell metadata. Prefer that output payload for request context.
+
+The LLM can explain the recorded plan and help an analyst interpret evidence.
+It did not select these ten historical campaigns. Do not claim that adding
+this explanation panel retroactively fulfills 'LLM in the decision loop'.
+A future approval/review or recomputed planning path would be a separate change.
+
+2. Source-backed planner policy to send with the recorded data
+
+- It builds historical effect priors, smooths small history groups, and uses a
+  broad price-based prior when a transition has no history. agent.py 130-187.
+- Pilot measurements update shared trust in history and transition-specific
+  beliefs; learning can change untested candidates too. agent.py 189-228.
+- Main planning chooses the best target for each cell using mean minus one
+  posterior SD. Main cells must have a positive lower score and positive
+  cost-adjusted value. agent.py 230-231, 312-330.
+- Per-contact value is mean predicted ARPU times conservative effect times
+  channel multiplier, minus contact cost. This is a model score, not cash.
+  agent.py 325-326.
+- It starts with the best of the two cheapest channels and allocates scarce
+  contacts/money to higher per-contact scores first. agent.py 309-310,327-347.
+- It upgrades a fully covered cell to a more expensive channel only when the
+  modeled incremental gain and remaining money justify it. Upgrades are sorted
+  by gain per added unit of cost. agent.py 349-366.
+- Spare contact allowance can go through the zero-cost channel using the
+  softer mean minus 0.5 SD threshold. Free channel still consumes contacts.
+  agent.py 368-392.
+- Cells with the same target tariff, channel, and ARPU segment are merged,
+  with a 5,000-per-campaign cap. If more than ten campaigns result, it keeps
+  ten by total modeled value, then orders by per-contact score. agent.py 394-419.
+- Ten is the submission limit and the recorded plan fills it. The log cannot
+  establish why exactly ten was better than nine, whether truncation occurred,
+  or whether this heuristic is globally optimal. Do not invent a counterfactual.
+
+Plain explanation of why these ten: The planner found positive, risk-adjusted
+opportunities for specific audience-to-tariff transitions, prioritized value
+under scarce contacts and money, chose channels by their added value/cost,
+and grouped compatible audiences into at most ten operational campaigns.
+Attach recorded evidence and limitations for each individual campaign.
+
+3. Campaign evidence contract
+
+C1 LOW T13 -> T8, digital ads: direct transition pilot #11; last direct mean
+0.596 and SD 0.101. Channel uplift transfers from SMS via model.
+C2 MID T13/T3/T12/T15/T9 -> T8, digital ads: partial direct pilot #2 covers
+T13 only; last direct mean 0.306 and SD 0.080. Other four origins untested in
+this log; SMS-to-ads channel transfer is modeled.
+C3 LOW T8/T14/T4 -> T9, digital ads: partial direct pilot #5 covers T8 only;
+mean 0.451 and SD 0.082. Other two origins untested; channel transfer modeled.
+C4 MID T4/T11 -> T8, SMS: partial direct pilot #1 covers T4 only; mean 0.152
+and SD 0.080. T11 has no matching pilot in this recorded log.
+C5 LOW T10 -> T9, SMS: no direct pilot; history/shared model evidence only.
+C6 MID T8 -> T10, SMS: direct pilot #6; mean 0.086 and SD 0.057.
+C7 LOW T11 -> T8, SMS: no direct pilot; history/shared model evidence only.
+C8 MID T10 -> T11, SMS: no direct pilot; history/shared model evidence only.
+C9 MID T14 -> T9, push: no direct pilot, zero contact cost; model based.
+C10 HIGH T8 -> T20, push: direct transition pilots #7,8,9,10,12,13,14; last
+direct mean 0.026 and SD 0.031. SD falls from 0.065 at pilot #7 to 0.031 at
+#14, a 52.3% reduction for this offer. It is NOT an across-portfolio confidence
+improvement. Do NOT say C10 passes mean minus one SD at that checkpoint: it
+doesn't. Push has the softer threshold and final belief is not recorded.
+
+Totals: 3 campaigns with direct transition coverage across all listed origins;
+3 with partial direct coverage; 4 with no direct pilot. Direct transition is
+not direct evidence for the final non-SMS channel. Final per-campaign SDs
+and final confidence probabilities are absent for ALL campaigns.
+
+4. Meaning of the metrics
+
+19 pilots tested 10 distinct transition hypotheses in 6 cells. They used 3,725
+contact events (24.8% of 15,000 capacity), 14,900 money units (14.9% of allowance).
+Pilot limit was 20, but exploration stops based on useful experiments and
+remaining contact allowance too. Do not say 'ran all 20 pilots'.
+
+Ten final campaigns then used 11,275 contact events and 81,644 money units.
+Whole run: 15,000 contact events, 12,098 distinct people, total cost 96,544,
+unused money 3,456. Full contact allowance is the operational bottleneck in
+this scored run; unused money cannot automatically reach extra people without
+more contact allowance or redesign. Contacts and people differ due to repeat
+contacts. A high contact count alone does not establish customer satisfaction.
+
+The scored modeled gross after portfolio deduplication is 5,397,550, and net
+after contact costs is 5,301,006 (printed rounded), 3.519% of the 150,641,084
+baseline. This is synthetic modeled incremental ARPU, not actual company profit,
+cash, currency-specific revenue, monthly contracted revenue, or a real-world
+causal experiment. Per-campaign scored gross must NOT be summed: it is before
+cross-campaign deduplication. Pilots themselves also enter the final scorer.
+
+The planner's ten risk-adjusted total estimates sum to 3,212,856. This is a
+different quantity from the retrospective score, not an error and not a proven
+65% forecasting improvement. Estimates may cover a different partial allocation
+from serialized/scored filters; known last push was planned for 2,417 but scored
+for 2,871. Show actual scored audience counts alongside clearly named planner
+estimates; do not multiply/divide them to fabricate unit economics.
+
+Pilot observed effect is raw SMS observed_lift_ratio divided by 0.65; it is a
+normalized noisy effect, not conversion percentage. A negative noisy pilot can
+coexist with a positive hidden-truth mock scorer gross. +/- is one posterior
+standard deviation at that checkpoint, not 95% confidence, not P(profit), and
+not final campaign uncertainty. A mock risk score of 0.0% is not zero real risk.
+
+
+Implementation SHA-256: 13cc8960ccf201ac4b46ccc52bf7128d82c005f9b718a3a1bfadf7d83bedba9d
+Official implementation: https://github.com/BAITC-Hacks/hack-573aa7a4-pallipalli/blob/main/agent.py

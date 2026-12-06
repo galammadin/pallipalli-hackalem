@@ -1,0 +1,34 @@
+PalliPalli Mac portability validation
+
+Official source: BAITC-Hacks/hack-573aa7a4-pallipalli
+Commit: 3ae1e6d8ec990d7eb384a53414bfe92d8c3b16b9
+All 21 official tracked files match their recorded SHA-256 and Git commit blobs.
+Official README and .gitignore are preserved under the paths in SOURCE.json.
+The original repository remains clean. No commit or push was performed.
+
+Local validation environment: macOS, Python 3.13.7
+Optimizer dependencies installed from requirements.txt with requirements-macos.lock.
+Dashboard uses Python standard library; no Node runtime is needed for delivery.
+
+Checks passed:
+- 22 dashboard backend tests, offline (no OpenAI requests).
+- 11 launch engine checks (Node is optional, test-only).
+- 4 Python resolver checks, including Finder-like PATH and paths with spaces.
+- zsh launcher syntax and executable permissions.
+- One manual official optimizer evaluation, seed 42: synthetic net gain 5,301,006
+  (+3.519%), 19 pilots, 10 final campaigns, total communication cost 96,544.
+  This is a synthetic evaluation result, not actual revenue or profit.
+- Archive integrity and exclusions: no Git metadata, virtual environment,
+  real environment file, runtime history or credential literal detected.
+- Archive extracted to a temporary directory with spaces: dashboard rebuilt,
+  local server started, Replay/Plan/Execution served and a curated portfolio
+  explanation returned with no API key. Temporary server and folder removed.
+- Three curated aggregate explanation files included for offline presentation.
+
+On another Mac, install Python 3.11+ if necessary and keep the extracted folder
+intact. Start Dashboard.command runs the dashboard. Setup Mac.command recreates
+.venv when optimizer execution is needed. The virtual environment is deliberately
+excluded from the portable archive because it is specific to this Mac.
+
+Real SMS, push, advertising and calling provider delivery is not implemented:
+Execution remains the explicitly requested local Demo Day simulation.
